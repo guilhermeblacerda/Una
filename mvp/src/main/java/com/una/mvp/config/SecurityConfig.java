@@ -8,16 +8,16 @@ import org.springframework.security.web.SecurityFilterChain;
 
 @Configuration
 @EnableWebSecurity
-public class SecutiryConfig {
+public class SecurityConfig {
 	
 	@Bean
 	public SecurityFilterChain securiryFilterChain(HttpSecurity http) throws Exception{
 		http.authorizeHttpRequests(auth -> 
-			auth.requestMatchers("/","/index.html","/error").permitAll().anyRequest().authenticated()
+			auth.requestMatchers("/","/index.html","/error","/images/**","/css/**","/favicon.svg","/favicon.ico").permitAll().anyRequest().authenticated()
 		)
 		.formLogin(login -> login.disable())
 		.httpBasic(basic -> basic.disable());
-		
+				
 		return http.build();
 	}
 }
