@@ -13,7 +13,7 @@ public class SecurityConfig {
 	@Bean
 	public SecurityFilterChain securiryFilterChain(HttpSecurity http) throws Exception{
 		http.authorizeHttpRequests(auth -> 
-			auth.requestMatchers("/","/index.html","/error","/images/**","/css/**","/favicon.svg","/favicon.ico").permitAll().anyRequest().authenticated()
+			auth.requestMatchers("/","/index.html","/dev","/error","/images/**","/css/**","/favicon.svg","/favicon.ico").permitAll().anyRequest().authenticated()
 		)
 		.formLogin(login -> login.disable())
 		.httpBasic(basic -> basic.disable());

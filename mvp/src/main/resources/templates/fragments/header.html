@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<header th:fragment="header" class="header">
+			<div class="header__start">
+				<th:block th:replace="~{fragments/brand :: brand}"></th:block>
+				<nav class="header__nav">
+					<a th:href="@{/}" class="header__link">
+						<img th:src="@{/images/home.svg}" alt="" class="header__icon">
+						<span class="header__label"><strong>Início</strong></span>
+					</a>
+					<a th:href="@{/jornada}" class="header__link">
+						<img th:src="@{/images/sign.svg}" alt="" class="header__icon">
+						<span class="header__label"><strong>Minha jornada</strong></span>
+					</a>
+					<a th:href="@{/consultas}" class="header__link">
+						<img th:src="@{/images/calendar.svg}" alt="" class="header__icon">
+						<span class="header__label"><strong>Consultas</strong></span>
+					</a>
+					<a th:href="@{/prevencao}" class="header__link">
+						<img th:src="@{/images/clipboard.svg}" alt="" class="header__icon">
+						<span class="header__label"><strong>Prevenção</strong></span>
+					</a>
+					<a th:href="@{/unidades}" class="header__link">
+						<img th:src="@{/images/pin.svg}" alt="" class="header__icon">
+						<span class="header__label"><strong>Unidades</strong></span>
+					</a>
+				</nav>
+			</div>
+			 <div class="header__actions">
+				<a th:href="@{/edit}" class="header__action">
+					<img th:src="@{/images/alphabet.svg}" alt="" class="header__action-icon">
+					<span class="header__action-label"><strong>Letras e cores</strong></span>
+				</a>
+				<a th:href="@{/avisos}"class="header__action">
+					<img th:src="@{/images/bell.svg}" alt="" class="header__action-icon">
+					<span class="header__action-label"><strong>Avisos</strong></span>
+					<span class="header__badge"></span>
+				</a>
+				<button type="button" class="header__action header__action--profile">
+					<img th:src="@{/images/maria.svg}" alt="" class="header__action-icon">
+					<span class="header__action-label"><strong>Maria</strong></span>
+				</button>
+			</div>
+		</header>
+	</body>
+</html>
