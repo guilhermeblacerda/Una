@@ -25,8 +25,8 @@
 					<a href="/privacidade" class="header__link"><strong>Privacidade</strong></a>
 				</nav>
 				<div class="header__actions">
-					<a href="/login" class="btn btn--primary"><strong>Entrar</strong></a>
-					<a href="/cadastro" class="btn btn--secondary"><strong>Criar conta</strong></a>
+					<a href="/login" id="btnEntrar" class="btn btn--primary"><strong>Entrar</strong></a>
+					<a href="/cadastro" id="btnCadastro" class="btn btn--secondary"><strong>Criar conta</strong></a>
 				</div>
 			</div>
 		</header>
@@ -164,5 +164,33 @@
 				</div>
 			</div>
 		</footer>
+
+		<script>
+		fetch('/api/me', { cache: 'no-store' })
+			.then(r => r.json())
+			.then(me => {
+				if (!me.autenticado) return;
+
+				const btn = document.getElementById('btnEntrar');
+				const cadastro = document.getElementById('btnCadastro');
+				if (cadastro) cadastro.style.display = 'none';
+
+				btn.querySelector('strong').textContent = 'Sair';
+				btn.addEventListener('click', e => {
+					e.preventDefault();
+					const f = document.createElement('form');
+					f.method = 'post';
+					f.action = '/logout';
+					const i = document.createElement('input');
+					i.type = 'hidden';
+					i.name = me.csrfParam;
+					i.value = me.csrf;
+					f.appendChild(i);
+					document.body.appendChild(f);
+					f.submit();
+				});
+			})
+			.catch(() => {});
+		</script>
 	</body>
 </html>
