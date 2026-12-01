@@ -38,7 +38,7 @@ public class SecurityConfig {
             throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-            		.requestMatchers("/","/index.html","/dev","/error","/images/**","/css/**","/favicon.svg","/favicon.ico").permitAll()
+            		.requestMatchers("/","/index.html","/login","/dev","/error","/images/**","/css/**","/favicon.svg","/favicon.ico").permitAll()
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form

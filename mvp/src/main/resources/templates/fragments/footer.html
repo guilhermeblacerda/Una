@@ -1,21 +1,54 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-	<footer th:fragment="footer" class="footer">
-		<div class="footer_main">
-			<div class="footer__brand">
-				<div>
-					<th:block th:replace="~{fragments/brand :: brand}"></th:block>
-					<p class="footer__description">Sua jornada de saúde, organizada..</p>
+	<body>
+		<footer th:fragment="footer" class="footer">
+			<div class="footer__main">
+				<div class="footer__brand">
+					<div class="footer__info">
+						<th:block th:replace="~{fragments/brand :: brand}"></th:block>
+						<p class="footer__description">Sua jornada de saúde, organizada..</p>
+					</div>
+					<div class="footer__socials">
+						<a class="footer__socials-link"><img th:src="@{/images/instagram.svg}" alt="instagram" class="footer__social-icon"></a>
+						<a class="footer__socials-link"><img th:src="@{/images/tiktok.svg}" alt="tiktok" class="footer__social-icon"></a>
+						<a class="footer__socials-link"><img th:src="@{/images/twitter.svg}" alt="twitter" class="footer__social-icon"></a>
+					</div>
 				</div>
-				<div>
-					<a><img></a>
-					<a><img></a>
-					<a><img></a>
+				<div class="footer__nav">
+					<div class="footer__column">
+						<span class="footer__title"><strong>NAVEGAR</strong></span>
+						<ul class="footer__list">
+							<li class="footer__item"><a class="footer__link">Inicio</a></li>
+							<li class="footer__item"><a class="footer__link">Minha Jornada</a></li>
+							<li class="footer__item"><a class="footer__link">Consulta</a></li>
+							<li class="footer__item"><a class="footer__link">Prevençã</a></li>
+							<li class="footer__item"><a class="footer__link">Unidades</a></li>
+						</ul>
+					</div>
+					<div class="footer__column">
+						<span class="footer__title"><strong>UNA</strong></span>
+						<ul class="footer__list">
+							<li class="footer__item"><a class="footer__link">Sobre o UNA</a></li>
+							<li class="footer__item"><a class="footer__link">Ajuda e FAQ</a></li>
+							<li class="footer__item"><a class="footer__link">Privacidade</a></li>
+							<li class="footer__item"><a class="footer__link">Termos de uso</a></li>
+							<li class="footer__item"><a class="footer__link">Busca</a></li>
+						</ul>
+					</div>
+					<div class="footer__column">
+						<span class="footer__title"><strong>CONTATO</strong></span>
+						<ul class="footer__list">
+							<li class="footer__item"><a class="footer__link">contato@una.com.br</a></li>
+							<li class="footer__item"><a class="footer__link">Recife, Pernambuco</a></li>
+							<li class="footer__item"><a class="footer__link">Central de ajuda</a></li>
+							<li class="footer__item"><a class="footer__link">Denunciar conteúdo</a></li>
+						</ul>
+					</div>
 				</div>
-			</div>	
-		</div>
-		<div class="footer__bottom">
-			<span class="footer__copy">&copy; 2026 UNA · Sistema digital único de saúde pública · Grupo 13 · CESAR School</span>
-		</div>
-	</footer>
+			</div>
+			<div class="footer__bottom">
+				<span class="footer__copy">&copy; 2026 UNA · Sistema digital único de saúde pública · Grupo 13 · CESAR School</span>
+			</div>
+		</footer>
+	</body>
 </html>

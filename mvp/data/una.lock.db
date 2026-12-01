@@ -1,0 +1,6 @@
+#FileLock
+#Tue Dec 01 20:35:13 GMT-03:00 2026
+hostName=192.168.0.27
+id=1a233f65dca967d1558c9299cdfe26c7903ab9741d5
+method=file
+server=192.168.0.27\:43935
