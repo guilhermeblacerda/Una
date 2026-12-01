@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UNA | Entrar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+<main class="layout">
+
+  <!-- Painel esquerdo -->
+  <section class="hero">
+    <button type="button" class="btn-fonte" id="btnFonte" aria-pressed="false">
+      <span class="aa">Aa</span> <strong>Aumentar letra</strong>
+    </button>
+
+    <div class="hero-conteudo">
+      <div class="logo" aria-label="UNA">
+        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
+          <rect width="26" height="26" rx="6" fill="#2fd6b5"/>
+          <path d="M10.5 5h5v5.5H21v5h-5.5V21h-5v-5.5H5v-5h5.5z" fill="#fff"/>
+        </svg>
+        <span>UNA</span>
+      </div>
+
+      <h1>Sua jornada de saúde,<br>organizada.</h1>
+      <p class="sub">Consultas, exames e avisos da rede pública do Recife em um só lugar.</p>
+
+      <ul class="beneficios">
+        <li><span class="ico">
+          <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+        </span>Veja quando e onde é sua próxima consulta</li>
+        <li><span class="ico">
+          <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>
+        </span>Acompanhe a fila do seu encaminhamento</li>
+        <li><span class="ico">
+          <svg viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 14l2 2 3-4"/></svg>
+        </span>Entenda o resultado dos seus exames</li>
+        <li><span class="ico">
+          <svg viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg>
+        </span>Receba avisos para não perder nada</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Painel direito -->
+  <section class="painel">
+<form class="card" id="formLogin" th:action="@{/login}" method="post" novalidate>      <h2>Entrar</h2>
+
+      <label for="email">Seu e-mail</label>
+      <div class="campo">
+        <svg class="ico-campo" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+        <input type="email" id="email" name="email" autocomplete="username" required>
+      </div>
+
+      <label for="senha">Sua senha</label>
+      <div class="campo">
+        <svg class="ico-campo" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+        <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+        <button type="button" class="mostrar" id="btnMostrar" aria-label="Mostrar senha">
+          <svg viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="txtMostrar">mostrar</span>
+        </button>
+      </div>
+
+      <div class="consentimento">
+        <input type="checkbox" id="consentimento" name="consentimento">
+        <label for="consentimento">
+          <strong>Eu concordo</strong> que a UNA use meus dados de saúde para organizar meus atendimentos e me avisar.
+        </label>
+      </div>
+
+      <button type="button" class="link-ajuda" id="btnAjuda" aria-expanded="false" aria-controls="ajuda">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+        O que isso quer dizer?
+      </button>
+      <p class="ajuda" id="ajuda" hidden>
+        Seus dados de saúde são usados apenas para mostrar suas consultas, exames e filas,
+        e para enviar avisos. Você pode retirar a autorização quando quiser.
+      </p>
+
+	  <p class="erro" id="erro" role="alert" th:hidden="${param.erro == null}">E-mail ou senha incorretos.</p>
+	  <p class="ok" th:if="${param.saiu}">Você saiu da sua conta.</p>
+      <button type="submit" class="btn-entrar" id="btnEntrar">Entrar</button>
+    </form>
+  </section>
+
+</main>
+<script th:src="@{/js/login.js}"></script>
+</body>
+</html>
