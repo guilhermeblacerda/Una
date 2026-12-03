@@ -1,14 +1,8 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<th:block th:replace="~{fragments/head :: common}"></th:block>
 	<title>Dev - Teste</title>
-	<link rel="icon" type="image/svg+xml" th:href="@{/images/favicon.svg}">
-	<link rel="stylesheet" th:href="@{/css/base.css}">
-	<link rel="stylesheet" th:href="@{/css/brand.css}">
-	<link rel="stylesheet" th:href="@{/css/header.css}">
-	<link rel="stylesheet" th:href="@{/css/footer.css}">
 </head>
 <body>
 	<th:block th:replace="~{fragments/header :: header}"></th:block>
