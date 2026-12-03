@@ -3,6 +3,7 @@ package com.una.mvp.appointment;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
@@ -36,5 +37,11 @@ public class AppointmentSession {
 	
 	public void reschedule(long id, LocalDateTime newDateTime) {
 		appointments.computeIfPresent(id,(key,a) -> a.withDateTime(newDateTime));
+	}
+	public Optional<Appointment> findLatestWithPrescription() {
+		return appointments.values().stream()
+				.filter(a -> a.status() == AppointmentStatus.COMPLETED)
+				.filter(a -> a.prescription() != null)
+				.max(Comparator.comparing(Appointment::dateTime));
 	}
 }
