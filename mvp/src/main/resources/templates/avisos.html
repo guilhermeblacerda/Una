@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<th:block th:replace="~{fragments/head :: common}"></th:block>
+	<title>Avisos · UNA</title>
+</head>
+<body>
+	<th:block th:replace="~{fragments/header :: header}"></th:block>
+	<main class="notices">
+		<div class="notices__top">
+			<div>
+				<a href="javascript:history.back()" class="notices__back"><strong>‹ Voltar</strong></a>
+				<h1 class="notices__title">Avisos</h1>
+				<p class="notices__subtitle">Clique em um aviso para abrir direto no assunto</p>
+			</div>
+			<button type="button" class="notices__listen" id="btnOuvir"><img><strong>Ouvir</strong></button>
+		</div>
+		<div class="notices__layout">
+			<section class="notices__list" aria-label = "Lista de avisos">
+				<a th:each="n : ${notices}"
+				   th:href="@{/avisos/{id}(id=${n.id})}"
+				   class="notice" th:classappend="${!n.read} ? 'notice--unread'">
+
+					<span class="notice__icon">
+						<img th:src="@{'/images/' + ${n.type.icon}}" alt="">
+					</span>
+
+					<span class="notice__body">
+						<strong class="notice__title" th:text="${n.title}"></strong>
+						<span class="notice__text" th:text="${n.description}"></span>
+						<span class="notice__meta">
+							<span class="notice__new" th:if="${!n.read}">
+								<img th:src="@{/images/bell.svg}" alt=""> Novo
+							</span>
+							<span th:text="${n.whenLabel()}"></span>
+						</span>
+					</span>
+					<span class="notice__arrow" aria-hidden="true">›</span>
+				</a>
+			</section>
+			<aside class="notices__side">
+				<section class="notices__privacy">
+					<h2 class="side__title">
+						<img th:src="@{/images/lock.svg}">Sua privacidade
+					</h2>
+					<img th:src="@{/images/lockscreen.svg}" class="privacy__phone"
+						alt="Exemplo da tela bloqueada do celular: aparece só 'UNA: Você tem um aviso novo. Abra o app para ver.'">
+					<p>Na tela bloqueada do celular aparece só isso. Nomes de exames, médicos ou doenças nunca aparecem.</p>
+				</section>
+
+				<section class="prefs">
+					<h2 class="side__title">
+						<img th:src="@{/images/bell.svg}" alt="">Quando avisar
+					</h2>
+					<ul class="prefs__list">
+						<li class="pref">
+							<div>
+								<strong class="pref__title">1 dia antes da consulta</strong>
+								<p class="pref__text">Para você se preparar</p>
+							</div>
+							<form th:action="@{/avisos/preferencias/dia-antes}" method="post">
+								<button type="submit" class="switch" role="switch"
+									aria-label="1 dia antes da consulta"
+									th:attr="aria-checked=${prefs.remindDayBefore}"
+									th:classappend="${prefs.remindDayBefore} ? 'switch--on'">
+									<span class="switch__track"><span class="switch__thumb"></span></span>
+									<strong class="switch__label" th:text="${prefs.remindDayBefore} ? 'Ligado' : 'Desligado'"></strong>
+								</button>
+							</form>
+						</li>
+						<li class="pref">
+							<div>
+								<strong class="pref__title">No dia da consulta</strong>
+								<p class="pref__text">2 horas antes do horário</p>
+							</div>
+							<form th:action="@{/avisos/preferencias/no-dia}" method="post">
+								<button type="submit" class="switch" role="switch"
+									aria-label="No dia da consulta"
+									th:attr="aria-checked=${prefs.remindSameDay}"
+									th:classappend="${prefs.remindSameDay} ? 'switch--on'">
+									<span class="switch__track"><span class="switch__thumb"></span></span>
+									<strong class="switch__label" th:text="${prefs.remindSameDay} ? 'Ligado' : 'Desligado'"></strong>
+								</button>
+							</form>
+						</li>
+						<li class="pref">
+							<div>
+								<strong class="pref__title">Quando o encaminhamento mudar de etapa</strong>
+								<p class="pref__text">Para acompanhar a fila</p>
+							</div>
+							<form th:action="@{/avisos/preferencias/encaminhamento}" method="post">
+								<button type="submit" class="switch" role="switch"
+									aria-label="Quando o encaminhamento mudar de etapa"
+									th:attr="aria-checked=${prefs.notifyReferralStage}"
+									th:classappend="${prefs.notifyReferralStage} ? 'switch--on'">
+									<span class="switch__track"><span class="switch__thumb"></span></span>
+									<strong class="switch__label" th:text="${prefs.notifyReferralStage} ? 'Ligado' : 'Desligado'"></strong>
+								</button>
+							</form>
+						</li>
+					</ul>
+				</section>
+			</aside>
+		</div>
+	</main>
+	<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+</body>
+</html>

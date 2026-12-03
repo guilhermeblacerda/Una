@@ -35,7 +35,7 @@
 				<a th:href="@{/avisos}"class="header__action">
 					<img th:src="@{/images/bell.svg}" alt="" class="header__action-icon">
 					<span class="header__action-label"><strong>Avisos</strong></span>
-					<span class="header__badge"></span>
+					<span class="header__badge" th:if="${unreadNotices != null and unreadNotices > 0}"><strong th:text="${unreadNotices}"></strong></span>
 				</a>
 				<button type="button" class="header__action header__action--profile" th:if="${user != null}">
 					<span class="header__avatar"><strong th:text="${user.initials}"></strong></span>
