@@ -37,9 +37,9 @@
 					<span class="header__action-label"><strong>Avisos</strong></span>
 					<span class="header__badge"></span>
 				</a>
-				<button type="button" class="header__action header__action--profile">
-					<img th:src="@{/images/maria.svg}" alt="" class="header__action-icon">
-					<span class="header__action-label"><strong>Maria</strong></span>
+				<button type="button" class="header__action header__action--profile" th:if="${user != null}">
+					<span class="header__avatar"><strong th:text="${user.initials}"></strong></span>
+					<span class="header__action-label"><strong th:text="${user.firstName}"></strong></span>
 				</button>
 			</div>
 		</header>
