@@ -34,23 +34,33 @@ public class NoticeSession {
 	public Optional<Notice> open(long id){
 		return Optional.ofNullable(notices.computeIfPresent(id,(key,n) -> n.markRead()));
 	}
-	public void togglePreference(String key) {
+	public void setPreference(String key,boolean preference) {
 		switch (key) {
 		case "dia-antes": {
-			remindDayBefore = !remindDayBefore;
+			this.setRemindDayBefore(preference);
 			break;
 		}
 		case "no-dia":{
-			remindSameDay = !remindSameDay;
+			this.setRemindSameDay(preference);
 			break;
 		}
 		case "encaminhamento":{
-			notifyReferralStage = !notifyReferralStage;
+			this.setNotifyReferralStage(preference);
 			break;
 		}
 		default:
-			throw new IllegalArgumentException("Unexpected value: " + key);
+			throw new IllegalArgumentException("Unexpected value: " + key);	
 		}
+	}
+	
+	public void setRemindDayBefore(boolean remindDayBefore) {
+		this.remindDayBefore = remindDayBefore;
+	}
+	public void setRemindSameDay(boolean remindSameDay) {
+		this.remindSameDay = remindSameDay;
+	}
+	public void setNotifyReferralStage(boolean notifyReferralStage) {
+		this.notifyReferralStage = notifyReferralStage;
 	}
 	
 	public boolean isRemindDayBefore() {

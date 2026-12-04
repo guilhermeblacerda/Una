@@ -4,7 +4,7 @@ public enum NoticeType {
 	APPOINTMENT("calendar.svg"),
 	REFERRAL("list.svg"),
 	EXAM_RESULT("document.svg"),
-	CAMPAIGN("vaccine.svg");
+	CAMPAIGN("clipboard.svg");
 	
 	private final String icon;
 	private NoticeType(String icon) {

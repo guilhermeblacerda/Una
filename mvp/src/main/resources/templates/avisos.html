@@ -59,6 +59,7 @@
 								<p class="pref__text">Para você se preparar</p>
 							</div>
 							<form th:action="@{/avisos/preferencias/dia-antes}" method="post">
+								<input type="hidden" name="on" th:value="${!prefs.remindDayBefore}">
 								<button type="submit" class="switch" role="switch"
 									aria-label="1 dia antes da consulta"
 									th:attr="aria-checked=${prefs.remindDayBefore}"
@@ -74,6 +75,7 @@
 								<p class="pref__text">2 horas antes do horário</p>
 							</div>
 							<form th:action="@{/avisos/preferencias/no-dia}" method="post">
+								<input type="hidden" name="on" th:value="${!prefs.remindSameDay}">
 								<button type="submit" class="switch" role="switch"
 									aria-label="No dia da consulta"
 									th:attr="aria-checked=${prefs.remindSameDay}"
@@ -89,6 +91,7 @@
 								<p class="pref__text">Para acompanhar a fila</p>
 							</div>
 							<form th:action="@{/avisos/preferencias/encaminhamento}" method="post">
+								<input type="hidden" name="on" th:value="${!prefs.notifyReferralStage}">
 								<button type="submit" class="switch" role="switch"
 									aria-label="Quando o encaminhamento mudar de etapa"
 									th:attr="aria-checked=${prefs.notifyReferralStage}"
@@ -104,5 +107,6 @@
 		</div>
 	</main>
 	<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+	<script th:src="@{/js/avisos.js}"></script>
 </body>
 </html>
