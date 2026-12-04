@@ -13,7 +13,7 @@
 				<h1 class="notices__title">Avisos</h1>
 				<p class="notices__subtitle">Clique em um aviso para abrir direto no assunto</p>
 			</div>
-			<button type="button" class="notices__listen" id="btnOuvir"><img><strong>Ouvir</strong></button>
+			<button type="button" class="notices__listen" id="btnOuvir"><img th:src="@{/images/speaker.svg}" alt=""><strong>Ouvir</strong></button>
 		</div>
 		<div class="notices__layout">
 			<section class="notices__list" aria-label = "Lista de avisos">
@@ -41,7 +41,7 @@
 			<aside class="notices__side">
 				<section class="notices__privacy">
 					<h2 class="side__title">
-						<img th:src="@{/images/lock.svg}">Sua privacidade
+						<img th:src="@{/images/lock.svg}" alt="">Sua privacidade
 					</h2>
 					<img th:src="@{/images/lockscreen.svg}" class="privacy__phone"
 						alt="Exemplo da tela bloqueada do celular: aparece só 'UNA: Você tem um aviso novo. Abra o app para ver.'">
