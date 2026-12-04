@@ -1,39 +1,23 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Prevenção · UNA</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" th:href="@{/css/header.css}">
-  <link rel="stylesheet" th:href="@{/css/footer.css}">
+  <th:block th:replace="~{fragments/head :: common}"></th:block>
   <link rel="stylesheet" th:href="@{/css/prevencao.css}">
+  <title>Prevenção · UNA</title>
 </head>
 <body class="prevention-page">
 
   <header th:replace="~{fragments/header :: header}"></header>
 
   <main class="prevention">
-    <a class="prevention__back" th:href="@{/}">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
-      Voltar ao início
-    </a>
-
-    <div class="prevention__top">
-      <div>
-        <h1>Prevenção</h1>
-        <p class="prevention__subtitle">Cuide da sua saúde: acompanhe campanhas, vacinas e seus próximos cuidados.</p>
-      </div>
-      <button type="button" class="prevention__button prevention__button--outline prevention__button--small" id="btn-duvidas" aria-haspopup="dialog">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5M12 17h.01"/></svg>
-        Dúvidas
-      </button>
-    </div>
+    <th:block th:replace="~{fragments/page-top :: pageTop(
+      title='Prevenção',
+      subtitle='Cuide da sua saúde: acompanhe campanhas, vacinas e seus próximos cuidados.',
+      back=@{/},
+      actions=~{fragments/page-top :: listen})}"></th:block>
 
     <!-- CAMPANHAS -->
-    <section aria-labelledby="t-campanhas" class="prevention__section">
+    <section aria-labelledby="t-campanhas" class="prevention__section" data-listen>
       <h2 id="t-campanhas" class="prevention__section-title">Campanhas ativas</h2>
       <p class="prevention__subtitle">Veja quando participar, para quem é e onde encontrar atendimento.</p>
 
@@ -127,14 +111,9 @@
     <p class="prevention__disclaimer">Conteúdo demonstrativo · Campanhas, datas e situações ilustrativas.<br>Confirme os detalhes e a disponibilidade na sua unidade de saúde.</p>
   </main>
 
-  <dialog id="dialogo-duvidas" class="prevention__dialog">
-    <h2>Dúvidas sobre prevenção</h2>
-    <p>Os cuidados listados são sugestões. Converse com sua equipe de saúde para confirmar o que é indicado para você.</p>
-    <form method="dialog"><button class="prevention__button prevention__button--primary prevention__button--small">Entendi</button></form>
-  </dialog>
-
   <footer th:replace="~{fragments/footer :: footer}"></footer>
 
   <script th:src="@{/js/prevencao.js}"></script>
+  <script th:src="@{/js/listen.js}"></script>
 </body>
 </html>

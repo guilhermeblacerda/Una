@@ -1,10 +1,6 @@
 (() => {
   "use strict";
 
-  // ---- Diálogo de dúvidas ----
-  const dialogo = document.getElementById("dialogo-duvidas");
-  document.getElementById("btn-duvidas")?.addEventListener("click", () => dialogo.showModal());
-
   // ---- Lembrete de vacina ----
   const form = document.getElementById("form-lembrete");
   const aviso = document.getElementById("aviso-form");

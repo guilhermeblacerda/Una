@@ -14,21 +14,19 @@
   --fonte: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
-/* Tudo escopado em .prevention/.prevention__dialog para não interferir no header e footer globais */
-.prevention, .prevention *, .prevention *::before, .prevention *::after,
-.prevention__dialog, .prevention__dialog * { box-sizing: border-box; }
+/* Tudo escopado em .prevention para não interferir no header e footer globais */
+.prevention, .prevention *, .prevention *::before, .prevention *::after { box-sizing: border-box; }
 
 .prevention-page { background: var(--fundo); }
 
-.prevention, .prevention__dialog {
+.prevention {
   font-family: var(--fonte);
   color: var(--texto);
   font-size: 15px;
   line-height: 1.45;
 }
 
-.prevention h1, .prevention h2, .prevention h3, .prevention p,
-.prevention__dialog h2, .prevention__dialog p { margin: 0; }
+.prevention h1, .prevention h2, .prevention h3, .prevention p { margin: 0; }
 
 :focus-visible { outline: 3px solid var(--azul-600); outline-offset: 2px; }
 
@@ -158,12 +156,6 @@ select, input[type="date"] {
 .prevention__privacy h3 { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--azul-900); margin-bottom: 4px; }
 
 .prevention__disclaimer { text-align: left; font-size: 11px; color: var(--mudo); margin-top: 24px; }
-
-/* Diálogo */
-.prevention__dialog { border: 0; border-radius: var(--raio); padding: 24px; max-width: 420px; box-shadow: 0 20px 50px rgba(12, 31, 92, .3); }
-.prevention__dialog::backdrop { background: rgba(12, 31, 92, .45); }
-.prevention__dialog h2 { font-size: 18px; margin-bottom: 8px; color: var(--azul-900); }
-.prevention__dialog p { color: var(--mudo); margin-bottom: 16px; }
 
 /* Responsivo */
 @media (max-width: 860px) {
