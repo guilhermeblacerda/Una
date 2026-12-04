@@ -1,0 +1,12 @@
+target/
+bin/
+data/
+.git/
+.idea/
+.vscode/
+*.iml
+.settings/
+.classpath
+.project
+Dockerfile
+.dockerignore
