@@ -22,7 +22,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 
 .layout { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
 
-/* ---------- Painel esquerdo ---------- */
 .hero {
   position: relative;
   overflow: hidden;
@@ -32,7 +31,6 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
   align-items: center;
   background: linear-gradient(160deg, #1b2a6b 0%, #1f3f8f 45%, #1888a8 80%, #14a89a 100%);
 }
-/* formas decorativas ao fundo */
 .hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.07); }
 .hero::before { width: 14rem; height: 14rem; right: 6%; bottom: 14%; }
 .hero::after  { width: 5rem; height: 5rem; right: 10%; bottom: 4%; background: rgba(255,255,255,.18); }
@@ -66,7 +64,6 @@ h1 { font-size: 2.3rem; line-height: 1.2; margin: 0 0 1rem; font-weight: 700; }
 }
 .ico svg { width: 1.1rem; height: 1.1rem; }
 
-/* ---------- Painel direito ---------- */
 .painel { display: grid; place-items: center; padding: 2rem; }
 
 .card {
@@ -135,13 +132,19 @@ h1 { font-size: 2.3rem; line-height: 1.2; margin: 0 0 1rem; font-weight: 700; }
 
 :focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
 
-/* ---------- Responsivo ---------- */
 @media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; }
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .painel { grid-template-columns: minmax(0, 1fr); }
+  .campo input { width: 0; }
   .hero { padding: 4.5rem 1.5rem 2.5rem; }
   h1 { font-size: 1.8rem; }
   .beneficios { display: none; }
   .btn-fonte { top: 1rem; right: 1rem; }
+}
+
+@media (max-width: 400px) {
+  .painel { padding: 1rem; }
+  .card { padding: 1.5rem 1.2rem; }
 }
 
 .ok { color: #1b6b3a; font-size: .85rem; font-weight: 500; margin: 1rem 0 0; }

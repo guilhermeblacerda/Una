@@ -6,7 +6,6 @@
   const erro = document.getElementById('erro');
   const btnEntrar = document.getElementById('btnEntrar');
 
-  /* Aumentar letra (lembra a escolha) */
   const btnFonte = document.getElementById('btnFonte');
   const aplicarFonte = (grande) => {
     document.body.classList.toggle('fonte-grande', grande);
@@ -20,7 +19,6 @@
     aplicarFonte(grande);
   });
 
-  /* Mostrar / ocultar senha */
   const btnMostrar = document.getElementById('btnMostrar');
   const txtMostrar = document.getElementById('txtMostrar');
   btnMostrar.addEventListener('click', () => {
@@ -30,7 +28,6 @@
     btnMostrar.setAttribute('aria-label', visivel ? 'Mostrar senha' : 'Ocultar senha');
   });
 
-  /* "O que isso quer dizer?" */
   const btnAjuda = document.getElementById('btnAjuda');
   const ajuda = document.getElementById('ajuda');
   btnAjuda.addEventListener('click', () => {
@@ -38,8 +35,6 @@
     btnAjuda.setAttribute('aria-expanded', String(!ajuda.hidden));
   });
 
-  /* Validação antes de enviar. Se estiver tudo certo, o formulário
-     segue o envio normal para o Spring Security (POST /login). */
   form.addEventListener('submit', (e) => {
     erro.hidden = true;
     document.querySelectorAll('.invalido').forEach(el => el.classList.remove('invalido'));
