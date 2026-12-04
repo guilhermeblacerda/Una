@@ -2,14 +2,15 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
 	<th:block th:replace="~{fragments/head :: common}"></th:block>
+	<link rel="stylesheet" th:href="@{/css/avisos.css}">
 	<title>Avisos · UNA</title>
 </head>
 <body>
 	<th:block th:replace="~{fragments/header :: header}"></th:block>
 	<main class="notices">
 		<div class="notices__top">
-			<div>
-				<a href="javascript:history.back()" class="notices__back"><strong>‹ Voltar</strong></a>
+			<div class="notices__intro">
+				<a href="javascript:history.back()" class="notices__back"><img th:src="@{/images/chevron-left.svg}" alt=""><strong>Voltar</strong></a>
 				<h1 class="notices__title">Avisos</h1>
 				<p class="notices__subtitle">Clique em um aviso para abrir direto no assunto</p>
 			</div>
@@ -21,21 +22,20 @@
 				   th:href="@{/avisos/{id}(id=${n.id})}"
 				   class="notice" th:classappend="${!n.read} ? 'notice--unread'">
 
-					<span class="notice__icon">
-						<img th:src="@{'/images/' + ${n.type.icon}}" alt="">
-					</span>
-
-					<span class="notice__body">
-						<strong class="notice__title" th:text="${n.title}"></strong>
-						<span class="notice__text" th:text="${n.description}"></span>
-						<span class="notice__meta">
-							<span class="notice__new" th:if="${!n.read}">
-								<img th:src="@{/images/bell.svg}" alt=""> Novo
+					<span class="notice__content">
+						<img class="notice__icon" th:src="@{'/images/' + ${n.type.icon}}" alt="">
+						<span class="notice__body">
+							<strong class="notice__title" th:text="${n.title}"></strong>
+							<span class="notice__text" th:text="${n.description}"></span>
+							<span class="notice__meta">
+								<span class="notice__new" th:if="${!n.read}">
+									<img th:src="@{/images/bell.svg}" alt=""> Novo
+								</span>
+								<span th:text="${n.whenLabel()}"></span>
 							</span>
-							<span th:text="${n.whenLabel()}"></span>
 						</span>
 					</span>
-					<span class="notice__arrow" aria-hidden="true">›</span>
+					<img th:src="@{/images/chevron-right.svg}" class="notice__arrow" alt="">
 				</a>
 			</section>
 			<aside class="notices__side">
@@ -45,7 +45,7 @@
 					</h2>
 					<img th:src="@{/images/lockscreen.svg}" class="privacy__phone"
 						alt="Exemplo da tela bloqueada do celular: aparece só 'UNA: Você tem um aviso novo. Abra o app para ver.'">
-					<p>Na tela bloqueada do celular aparece só isso. Nomes de exames, médicos ou doenças nunca aparecem.</p>
+					<p class="side__subtitle">Na tela bloqueada do celular aparece só isso. Nomes de exames,<br> médicos ou doenças nunca aparecem.</p>
 				</section>
 
 				<section class="prefs">
@@ -54,14 +54,15 @@
 					</h2>
 					<ul class="prefs__list">
 						<li class="pref">
-							<div>
+							<div class="pref__info">
 								<strong class="pref__title">1 dia antes da consulta</strong>
-								<p class="pref__text">Para você se preparar</p>
+								<p class="pref__subtitle" id="pref-dia-antes">Para você se preparar</p>
 							</div>
 							<form th:action="@{/avisos/preferencias/dia-antes}" method="post">
 								<input type="hidden" name="on" th:value="${!prefs.remindDayBefore}">
 								<button type="submit" class="switch" role="switch"
 									aria-label="1 dia antes da consulta"
+									aria-describedby="pref-dia-antes"
 									th:attr="aria-checked=${prefs.remindDayBefore}"
 									th:classappend="${prefs.remindDayBefore} ? 'switch--on'">
 									<span class="switch__track"><span class="switch__thumb"></span></span>
@@ -70,14 +71,15 @@
 							</form>
 						</li>
 						<li class="pref">
-							<div>
+							<div class="pref__info">
 								<strong class="pref__title">No dia da consulta</strong>
-								<p class="pref__text">2 horas antes do horário</p>
+								<p class="pref__subtitle" id="pref-no-dia">2 horas antes do horário</p>
 							</div>
 							<form th:action="@{/avisos/preferencias/no-dia}" method="post">
 								<input type="hidden" name="on" th:value="${!prefs.remindSameDay}">
 								<button type="submit" class="switch" role="switch"
 									aria-label="No dia da consulta"
+									aria-describedby="pref-no-dia"
 									th:attr="aria-checked=${prefs.remindSameDay}"
 									th:classappend="${prefs.remindSameDay} ? 'switch--on'">
 									<span class="switch__track"><span class="switch__thumb"></span></span>
@@ -86,14 +88,15 @@
 							</form>
 						</li>
 						<li class="pref">
-							<div>
+							<div class="pref__info">
 								<strong class="pref__title">Quando o encaminhamento mudar de etapa</strong>
-								<p class="pref__text">Para acompanhar a fila</p>
+								<p class="pref__subtitle" id="pref-encaminhamento">Para acompanhar a fila</p>
 							</div>
 							<form th:action="@{/avisos/preferencias/encaminhamento}" method="post">
 								<input type="hidden" name="on" th:value="${!prefs.notifyReferralStage}">
 								<button type="submit" class="switch" role="switch"
 									aria-label="Quando o encaminhamento mudar de etapa"
+									aria-describedby="pref-encaminhamento"
 									th:attr="aria-checked=${prefs.notifyReferralStage}"
 									th:classappend="${prefs.notifyReferralStage} ? 'switch--on'">
 									<span class="switch__track"><span class="switch__thumb"></span></span>
