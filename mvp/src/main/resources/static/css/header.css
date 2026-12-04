@@ -75,3 +75,55 @@
   color: #FFF;
   font-size: 14px;
 }
+
+@media (max-width: 1336px){
+  .header{
+    padding: 12px 16px;
+    gap: 8px;
+  }
+  .header__label,
+  .header__action-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .header__action.header__action--profile {
+    padding: 2px;
+    border: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .brand-text {
+    height: 20px;
+    width: auto;
+  }
+  .header__actions {
+    gap: 8px;
+  }
+  .header__nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 100;
+    justify-content: space-around;
+    gap: 0;
+    background-color: #FFF;
+    border-top: 1px solid #F0DFB4;
+    padding: 4px 0;
+  }
+  .header__link {
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    padding: 6px 2px;
+    min-width: 0;
+  }
+  body {
+    padding-bottom: 72px;
+  }
+}
