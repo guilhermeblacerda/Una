@@ -212,3 +212,37 @@
   min-width: 9ch;
   text-align: left;
 }
+@media (max-width: 768px) {
+  .notices {
+    padding: 24px 16px;
+  }
+  .notices__top {
+    flex-direction: column;
+    gap: 16px;
+  }
+  .notices__listen {
+    align-self: flex-start;
+  }
+  .notices__layout {
+    flex-direction: column;
+  }
+  .notices__side {
+    flex: none;
+    width: 100%;
+  }
+  .notice {
+    max-width: none;
+  }
+  .privacy__phone {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@media (max-width: 498px){
+  .pref{
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  }
+}
