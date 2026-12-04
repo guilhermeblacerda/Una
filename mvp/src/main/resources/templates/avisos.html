@@ -8,19 +8,16 @@
 <body>
 	<th:block th:replace="~{fragments/header :: header}"></th:block>
 	<main class="notices">
-		<div class="notices__top">
-			<div class="notices__intro">
-				<a href="javascript:history.back()" class="notices__back"><img th:src="@{/images/chevron-left.svg}" alt=""><strong>Voltar</strong></a>
-				<h1 class="notices__title">Avisos</h1>
-				<p class="notices__subtitle">Clique em um aviso para abrir direto no assunto</p>
-			</div>
-			<button type="button" class="notices__listen" id="btnOuvir"><img th:src="@{/images/speaker.svg}" alt=""><strong>Ouvir</strong></button>
-		</div>
+		<th:block th:replace="~{fragments/page-top :: pageTop(
+			title='Avisos',
+			subtitle='Clique em um aviso para abrir direto no assunto',
+			back='javascript:history.back()',
+			actions=~{fragments/page-top :: listen})}"></th:block>
 		<div class="notices__layout">
 			<section class="notices__list" aria-label = "Lista de avisos">
 				<a th:each="n : ${notices}"
 				   th:href="@{/avisos/{id}(id=${n.id})}"
-				   class="notice" th:classappend="${!n.read} ? 'notice--unread'">
+				   class="notice" th:classappend="${!n.read} ? 'notice--unread'" data-listen>
 
 					<span class="notice__content">
 						<img class="notice__icon" th:src="@{'/images/' + ${n.type.icon}}" alt="">
@@ -111,5 +108,6 @@
 	</main>
 	<th:block th:replace="~{fragments/footer :: footer}"></th:block>
 	<script th:src="@{/js/avisos.js}"></script>
+	<script th:src="@{/js/listen.js}"></script>
 </body>
 </html>

@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+	<body>
+		<div th:fragment="pageTop" class="page-top">
+			<div class="page-top__intro">
+				<a th:if="${back}" th:href="${back}" class="page-top__back"><img th:src="@{/images/chevron-left.svg}" alt=""><strong>Voltar</strong></a>
+				<h1 class="page-top__title" th:text="${title}" data-listen></h1>
+				<p class="page-top__subtitle" th:if="${subtitle}" th:text="${subtitle}"></p>
+			</div>
+			<th:block th:if="${actions != null}">
+				<div class="page-top__actions" th:insert="${actions}"></div>
+			</th:block>
+		</div>
+
+		<button th:fragment="listen" type="button" class="page-top__listen" data-listen-button aria-pressed="false"><img th:src="@{/images/speaker.svg}" alt=""><strong>Ouvir</strong></button>
+	</body>
+</html>
