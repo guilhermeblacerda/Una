@@ -129,6 +129,7 @@
   color: #737373;
   gap: 8px;
   align-items: center;
+  cursor: pointer;
 }
 .switch__track {
   width: 58px;
