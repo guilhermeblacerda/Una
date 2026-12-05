@@ -1,168 +1,320 @@
-:root {
-  --azul-900: #0c1f5c;
-  --azul-700: #14398f;
-  --azul-600: #1d4fc4;
-  --verde: #12a58f;
-  --verde-claro: #e3f6f1;
-  --ambar-claro: #eef0f6;
-  --fundo: #fffdf6;
-  --papel: #ffffff;
-  --texto: #14213d;
-  --mudo: #5b6785;
-  --borda: #e3e6ee;
-  --raio: 12px;
-  --fonte: "Outfit", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-
-/* Tudo escopado em .prevention para não interferir no header e footer globais */
-.prevention, .prevention *, .prevention *::before, .prevention *::after { box-sizing: border-box; }
-
-.prevention-page { background: var(--fundo); }
-
+/* Layout da página */
 .prevention {
-  font-family: var(--fonte);
-  color: var(--texto);
-  font-size: 15px;
-  line-height: 1.45;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  padding: 32px 64px;
+  color: var(--text-color);
+}
+.prevention__content {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.prevention__columns {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+}
+.prevention__section {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+}
+.prevention__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.prevention__title {
+  font-size: 20px;
+  color: var(--primary-color);
+}
+.prevention__subtitle {
+  font-size: 16px;
+  color: #737373;
+}
+.prevention__sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.prevention__disclaimer {
+  font-size: 14px;
+  color: #404040;
 }
 
-.prevention h1, .prevention h2, .prevention h3, .prevention p { margin: 0; }
+/* Estilos compartilhados entre blocos */
 
-:focus-visible { outline: 3px solid var(--azul-600); outline-offset: 2px; }
-
-.prevention {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 24px 24px 40px;
+/* Cards */
+.calendar,
+.care-tip,
+.reminder {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1px solid #F0DFB4;
+  border-radius: 16px;
+  box-shadow: 0px 2px 12px 0px #0F235E12;
 }
-
-.prevention__back {
-  display: inline-flex; align-items: center; gap: 6px;
-  color: var(--azul-700); font-size: 13px; text-decoration: none;
+.care-tip__title,
+.reminder__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
+  color: var(--primary-color);
 }
-.prevention__back:hover { text-decoration: underline; }
-
-.prevention__top {
-  display: flex; justify-content: space-between; align-items: flex-start;
-  gap: 16px; margin: 12px 0 28px;
-}
-.prevention h1 { font-size: 30px; font-weight: 700; color: var(--azul-900); }
-.prevention__subtitle { color: var(--mudo); font-size: 13px; margin-top: 4px; }
-
-.prevention__section { margin-bottom: 28px; }
-.prevention__section-title { font-size: 16px; font-weight: 600; color: var(--azul-900); }
 
 /* Botões */
-.prevention__button {
-  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  font: 600 14px var(--fonte);
-  padding: 10px 20px; border-radius: 999px;
-  border: 1.5px solid transparent; cursor: pointer; text-decoration: none;
+.campaign__button,
+.care-tip__button,
+.reminder__button {
+  display: flex;
+  justify-content: center;
+  max-width: 248px;
+  padding: 16px;
+  border: 1px solid var(--primary-color);
+  border-radius: 28px;
+  background: transparent;
+  color: var(--primary-color);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
   transition: background .15s, color .15s;
 }
-.prevention__button--block { display: flex; width: 100%; }
-.prevention__button--small { padding: 6px 16px; font-size: 13px; }
-.prevention__button--primary { background: var(--azul-900); color: #fff; }
-.prevention__button--primary:hover { background: var(--azul-700); }
-.prevention__button--outline { background: transparent; color: var(--azul-700); border-color: var(--azul-700); }
-.prevention__button--outline:hover { background: #eef2ff; }
-.prevention__button--light { background: #fff; color: var(--azul-900); }
-.prevention__button--light:hover { background: #e8eeff; }
+.care-tip__button:hover {
+  background: #EEF2FF;
+}
+
+/* Etiquetas */
+.campaign__tag,
+.calendar__status {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 8px;
+  border-radius: 20px;
+  font-size: 14px;
+  white-space: nowrap;
+}
+.campaign__tag,
+.calendar__status--ok {
+  background: #EEF8F2;
+  color: #06895A;
+}
+
+/* Textos secundários */
+.calendar__description,
+.calendar__note,
+.care-tip__text,
+.reminder__text,
+.reminder__hint,
+.privacy__text {
+  max-width: 79ch;
+  color: #737373;
+  font-size: 16px;
+}
+.reminder__hint,
+.privacy__text {
+  font-size: 14px;
+}
 
 /* Campanhas */
-.campaigns { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 14px; }
-
+.campaigns {
+  display: flex;
+  justify-content: space-between;
+  gap: 112px;
+}
 .campaign {
-  position: relative; overflow: hidden;
-  color: #fff; padding: 20px; border-radius: var(--raio);
-  background: linear-gradient(135deg, var(--azul-900) 0%, var(--azul-600) 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #0C1F5C 0%, #1D4FC4 100%);
+  color: #FFFFFF;
 }
 .campaign::after { /* forma decorativa */
-  content: ""; position: absolute; right: -30px; top: 30px;
-  width: 140px; height: 190px; border-radius: 60px 60px 80px 20px;
-  background: rgba(255, 255, 255, .07); transform: rotate(-12deg);
+  content: "";
+  position: absolute;
+  top: 30px;
+  right: -30px;
+  width: 140px;
+  height: 190px;
+  border-radius: 60px 60px 80px 20px;
+  background: rgba(255, 255, 255, .07);
+  transform: rotate(-12deg);
   pointer-events: none;
 }
-.campaign > * { position: relative; z-index: 1; }
-.campaign__title { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
-
-.campaign__tag {
-  display: inline-block; margin: 12px 0;
-  background: #fff; color: var(--verde);
-  border: 1px solid var(--verde);
-  font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 999px;
+.campaign > * {
+  position: relative;
+  z-index: 1;
+}
+.campaign__title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 20px;
+}
+.campaign__icon {
+  filter: brightness(0) invert(1); /* deixa o ícone branco */
+}
+.campaign__data {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.campaign__item {
+  display: flex;
+  gap: 16px;
+}
+.campaign__item dt {
+  font-weight: 600;
+}
+.campaign__item dd {
+  opacity: .9;
+}
+.campaign__button {
+  justify-content: flex-start;
+  max-width: none;
+  background: #FFFFFF;
+}
+.campaign__button:hover {
+  background: #E8EEFF;
 }
 
-.campaign__data { margin: 0 0 16px; font-size: 12.5px; }
-.campaign__data div { display: grid; grid-template-columns: 72px 1fr; gap: 8px; margin-bottom: 6px; }
-.campaign__data dt { font-weight: 600; }
-.campaign__data dd { margin: 0; opacity: .9; }
-
-/* Layout duas colunas */
-.prevention__columns { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px; align-items: start; }
-
-.prevention__card {
-  background: var(--papel); border: 1px solid var(--borda);
-  border-radius: var(--raio); padding: 16px 20px;
-  box-shadow: 0 1px 3px rgba(12, 31, 92, .06);
+/* Calendário de cuidados */
+.calendar__table {
+  width: 100%;
+  border-collapse: collapse;
 }
-.prevention__card--table { margin-top: 14px; padding: 8px 20px 12px; }
-.prevention__card--cta { margin-top: 24px; display: grid; gap: 8px; justify-items: start; }
-.prevention__card--cta h3, .prevention__card-title { font-size: 14px; font-weight: 600; color: var(--azul-900); }
-.prevention__card-title { display: flex; align-items: center; gap: 8px; }
-
-/* Tabela */
-.care-table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.care-table th { text-align: left; font-weight: 600; padding: 10px 8px; border-bottom: 1px solid var(--borda); }
-.care-table td { padding: 12px 8px; border-bottom: 1px solid var(--borda); vertical-align: top; }
-.care-table tbody tr:last-child td { border-bottom: 0; }
-.care-table strong { display: block; font-weight: 600; }
-.prevention__muted { color: var(--mudo); font-size: 12.5px; }
-.prevention__muted--small { font-size: 11.5px; }
-td .prevention__muted { display: block; }
-
-.prevention__badge {
-  display: inline-block; font-size: 11px; font-weight: 600;
-  padding: 3px 12px; border-radius: 999px; white-space: nowrap;
+.calendar__table th,
+.calendar__table td {
+  padding: 16px 0;
+  border-bottom: 1px solid #F0DFB4;
+  text-align: left;
+  vertical-align: top;
 }
-.prevention__badge--warning { background: var(--ambar-claro); color: var(--azul-900); }
-.prevention__badge--ok { background: var(--verde-claro); color: #0b7a69; }
-
-.prevention__note { font-size: 11.5px; color: var(--mudo); padding: 10px 0 2px; border-top: 1px solid var(--borda); }
-
-/* Formulário */
-.prevention__card--form { display: grid; gap: 10px; }
-.prevention__label { font-size: 12.5px; font-weight: 600; margin-top: 6px; display: block; padding: 0; }
-
-select, input[type="date"] {
-  width: 100%; font: inherit; font-size: 13px;
-  padding: 9px 12px; border: 1px solid var(--borda); border-radius: 8px; background: #fff;
+.calendar__table th {
+  padding-top: 0;
+  font-size: 18px;
+  color: var(--primary-color);
+}
+.calendar__name {
+  display: block;
+  font-weight: 600;
+}
+.calendar__description {
+  display: block;
+}
+.calendar__status {
+  min-width: 150px;
+}
+.calendar__status--warning {
+  background: var(--background-color);
+  color: var(--primary-color);
+}
+.calendar__note {
+  max-width: 45ch;
 }
 
-.prevention__options { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
-.prevention__option {
-  display: flex; align-items: center; gap: 8px; font-size: 13px;
-  padding: 9px 12px; border: 1px solid var(--borda); border-radius: 8px; cursor: pointer;
+/* Lembrete de vacina */
+.reminder__label {
+  margin-bottom: 16px;
+  color: var(--primary-color);
+  font-size: 18px;
+  font-weight: 600;
 }
-.prevention__option:has(input:checked) { border-color: var(--azul-700); background: #f1f5ff; }
-.prevention__option input { accent-color: var(--azul-900); }
+.reminder__field {
+  padding: 14px;
+  border: 1px solid #F0DFB4;
+  border-radius: 12px;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+}
+.reminder__question {
+  border: 0;
+}
+.reminder__options {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.reminder__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #E3E6EE;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.reminder__option:has(input:checked) {
+  border-color: var(--primary-color);
+  background: #F1F5FF;
+}
+.reminder__option input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary-color);
+}
+.reminder__button {
+  justify-content: flex-start;
+  max-width: none;
+  background: var(--primary-color);
+  color: #FFFFFF;
+}
+.reminder__button:hover {
+  background: #162A61;
+}
+.reminder__status {
+  min-height: 1em;
+  font-size: 12.5px;
+}
+.reminder__status--ok {
+  color: #06895A;
+}
+.reminder__status--error {
+  color: #B3261E;
+}
 
-.prevention__status { font-size: 12.5px; min-height: 1em; }
-.prevention__status--ok { color: #0b7a69; }
-.prevention__status--error { color: #b3261e; }
-
-.prevention__sidebar { display: grid; gap: 16px; }
-.prevention__privacy { padding: 4px 8px; }
-.prevention__privacy h3 { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--azul-900); margin-bottom: 4px; }
-
-.prevention__disclaimer { text-align: left; font-size: 11px; color: var(--mudo); margin-top: 24px; }
+/* Privacidade */
+.privacy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 28ch;
+  padding: 4px 8px;
+}
+.privacy__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary-color);
+}
 
 /* Responsivo */
 @media (max-width: 860px) {
-  .campaigns, .prevention__columns { grid-template-columns: 1fr; }
-  .prevention__card--table { overflow-x: auto; }
+  .campaigns,
+  .prevention__columns {
+    flex-direction: column;
+    gap: 24px;
+  }
 }
 @media (max-width: 520px) {
-  .prevention { padding: 16px; }
-  .prevention h1 { font-size: 24px; }
+  .prevention {
+    padding: 16px;
+  }
 }

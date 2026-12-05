@@ -11,7 +11,7 @@
 
   const mostrar = (msg, tipo) => {
     aviso.textContent = msg;
-    aviso.className = `prevention__status prevention__status--${tipo}`;
+    aviso.className = `reminder__status reminder__status--${tipo}`;
   };
 
   form?.addEventListener("submit", async (e) => {
