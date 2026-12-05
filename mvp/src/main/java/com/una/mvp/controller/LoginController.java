@@ -13,10 +13,7 @@ import java.util.Map;
 public class LoginController {
 
     @GetMapping("/login")
-    public String login(Authentication auth) {
-        if (estaLogado(auth)) {
-            return "redirect:/";
-        }
+    public String login() {
         return "login";
     }
 
