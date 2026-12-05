@@ -9,23 +9,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" th:href="@{/css/brand.css}">
   <link rel="stylesheet" th:href="@{/css/login.css}">
 </head>
 <body>
 <main class="layout">
 
   <section class="hero">
+    <img th:src="@{/images/favicon.svg}" alt="" class="hero__mark">
     <button type="button" class="btn-fonte" id="btnFonte" aria-pressed="false">
       <span class="aa">Aa</span> <strong>Aumentar letra</strong>
     </button>
 
     <div class="hero-conteudo">
-      <div class="logo" aria-label="UNA">
-        <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true">
-          <rect width="26" height="26" rx="6" fill="#2fd6b5"/>
-          <path d="M10.5 5h5v5.5H21v5h-5.5V21h-5v-5.5H5v-5h5.5z" fill="#fff"/>
-        </svg>
-        <span>UNA</span>
+      <div class="logo">
+        <th:block th:replace="~{fragments/brand :: brand}"></th:block>
       </div>
 
       <h1>Sua jornada de saúde,<br>organizada.</h1>

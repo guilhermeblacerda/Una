@@ -31,9 +31,15 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
   align-items: center;
   background: linear-gradient(160deg, #1b2a6b 0%, #1f3f8f 45%, #1888a8 80%, #14a89a 100%);
 }
-.hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.07); }
-.hero::before { width: 14rem; height: 14rem; right: 6%; bottom: 14%; }
-.hero::after  { width: 5rem; height: 5rem; right: 10%; bottom: 4%; background: rgba(255,255,255,.18); }
+.hero__mark {
+  position: absolute;
+  width: 720px;
+  height: auto;
+  right: -80px;
+  bottom: -120px;
+  opacity: .12;
+  pointer-events: none;
+}
 
 .btn-fonte {
   position: absolute; top: 2.2rem; right: 2rem;
@@ -46,23 +52,30 @@ svg { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round
 .btn-fonte .aa { font-size: .7rem; opacity: .85; }
 .btn-fonte:hover { background: rgba(255,255,255,.24); }
 
-.hero-conteudo { position: relative; z-index: 1; max-width: 30rem; }
+.hero-conteudo { position: relative; z-index: 1; max-width: 36rem; }
 
-.logo { display: flex; align-items: center; gap: .6rem; margin-bottom: 2.2rem; }
-.logo svg { stroke: none; }
-.logo span { font-size: 1.9rem; font-weight: 700; letter-spacing: .25em; }
+.logo { margin-bottom: 2.2rem; }
+.logo .brand-logo { gap: 16px; height: 40px; }
+.logo .brand-icon {
+  width: 40px;
+  height: 40px;
+  padding: 4px 4px;
+  background-color: #FFF;
+  border-radius: 8px;
+}
+.logo .brand-text { width: 161px; height: auto; filter: brightness(0) invert(1); }
 
-h1 { font-size: 2.3rem; line-height: 1.2; margin: 0 0 1rem; font-weight: 700; }
-.sub { margin: 0 0 2rem; line-height: 1.5; max-width: 22rem; }
+h1 { font-size: 3em; line-height: 1.2; margin: 0 0 1rem; font-weight: 700; }
+.sub { margin: 0 0 2rem; line-height: 1.5; max-width: 30rem; font-size: 1.25em; }
 
-.beneficios { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; font-size: .9rem; }
+.beneficios { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; font-size: 1.125em; }
 .beneficios li { display: flex; align-items: center; gap: .9rem; }
 .ico {
-  flex: none; width: 2.1rem; height: 2.1rem; border-radius: .6rem;
+  flex: none; width: 46px; height: 46px; border-radius: .6rem;
   background: rgba(255,255,255,.15);
   display: grid; place-items: center;
 }
-.ico svg { width: 1.1rem; height: 1.1rem; }
+.ico svg { width: 24px; height: 24px; }
 
 .painel { display: grid; place-items: center; padding: 2rem; }
 
