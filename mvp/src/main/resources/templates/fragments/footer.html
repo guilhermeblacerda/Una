@@ -6,23 +6,23 @@
 				<div class="footer__brand">
 					<div class="footer__info">
 						<th:block th:replace="~{fragments/brand :: brand}"></th:block>
-						<p class="footer__description">Sua jornada de saúde, organizada..</p>
+						<p class="footer__description">Sua jornada de saúde, organizada.</p>
 					</div>
 					<div class="footer__socials">
-						<a class="footer__socials-link"><img th:src="@{/images/instagram.svg}" alt="instagram" class="footer__social-icon"></a>
-						<a class="footer__socials-link"><img th:src="@{/images/tiktok.svg}" alt="tiktok" class="footer__social-icon"></a>
-						<a class="footer__socials-link"><img th:src="@{/images/twitter.svg}" alt="twitter" class="footer__social-icon"></a>
+						<a class="footer__socials-link"><img th:src="@{/images/instagram.svg}" alt="Instagram" class="footer__social-icon"></a>
+						<a class="footer__socials-link"><img th:src="@{/images/tiktok.svg}" alt="TikTok" class="footer__social-icon"></a>
+						<a class="footer__socials-link"><img th:src="@{/images/twitter.svg}" alt="X (antigo Twitter)" class="footer__social-icon"></a>
 					</div>
 				</div>
 				<div class="footer__nav">
 					<div class="footer__column">
 						<span class="footer__title"><strong>NAVEGAR</strong></span>
 						<ul class="footer__list">
-							<li class="footer__item"><a class="footer__link">Inicio</a></li>
-							<li class="footer__item"><a class="footer__link">Minha Jornada</a></li>
-							<li class="footer__item"><a class="footer__link">Consulta</a></li>
-							<li class="footer__item"><a class="footer__link">Prevençã</a></li>
-							<li class="footer__item"><a class="footer__link">Unidades</a></li>
+							<li class="footer__item"><a th:href="@{/}" class="footer__link">Início</a></li>
+							<li class="footer__item"><a th:href="@{/jornada}" class="footer__link">Minha jornada</a></li>
+							<li class="footer__item"><a th:href="@{/consultas}" class="footer__link">Consultas</a></li>
+							<li class="footer__item"><a th:href="@{/prevencao}" class="footer__link">Prevenção</a></li>
+							<li class="footer__item"><a th:href="@{/unidades}" class="footer__link">Unidades</a></li>
 						</ul>
 					</div>
 					<div class="footer__column">
@@ -38,7 +38,7 @@
 					<div class="footer__column">
 						<span class="footer__title"><strong>CONTATO</strong></span>
 						<ul class="footer__list">
-							<li class="footer__item"><a class="footer__link">contato@una.com.br</a></li>
+							<li class="footer__item"><a href="mailto:contato@una.com.br" class="footer__link">contato@una.com.br</a></li>
 							<li class="footer__item"><a class="footer__link">Recife, Pernambuco</a></li>
 							<li class="footer__item"><a class="footer__link">Central de ajuda</a></li>
 							<li class="footer__item"><a class="footer__link">Denunciar conteúdo</a></li>
