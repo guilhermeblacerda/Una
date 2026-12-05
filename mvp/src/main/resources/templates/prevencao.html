@@ -1,131 +1,127 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <th:block th:replace="~{fragments/head :: common}"></th:block>
-  <link rel="stylesheet" th:href="@{/css/prevencao.css}">
-  <title>Prevenção · UNA</title>
+	<th:block th:replace="~{fragments/head :: common}"></th:block>
+	<link rel="stylesheet" th:href="@{/css/prevencao.css}">
+	<title>Prevenção · UNA</title>
 </head>
 <body>
+	<th:block th:replace="~{fragments/header :: header}"></th:block>
+	<main class="prevention">
+		<th:block th:replace="~{fragments/page-top :: pageTop(
+			title='Prevenção',
+			subtitle='Cuide da sua saúde: acompanhe campanhas, vacinas e seus próximos cuidados.',
+			back=@{/},
+			actions=~{fragments/page-top :: listen})}"></th:block>
 
-  <header th:replace="~{fragments/header :: header}"></header>
+		<div class="prevention__content">
+			<!-- Campanhas -->
+			<section class="prevention__section" aria-labelledby="campanhas-titulo">
+				<div class="prevention__heading">
+					<h2 class="prevention__title" id="campanhas-titulo">Campanhas ativas</h2>
+					<p class="prevention__subtitle">Veja quando participar, para quem é e onde encontrar atendimento.</p>
+				</div>
+				<div class="campaigns">
+					<article class="campaign" th:each="c : ${campanhas}" data-listen>
+						<h3 class="campaign__title">
+							<img class="campaign__icon" th:src="@{/images/calendar.svg}" alt="">
+							<span th:text="${c.titulo()}">Campanha</span>
+						</h3>
+						<span class="campaign__tag">Campanha ativa</span>
+						<dl class="campaign__data">
+							<div class="campaign__item"><dt>Quando</dt><dd th:text="${c.periodo()}"></dd></div>
+							<div class="campaign__item"><dt>Para quem</dt><dd th:text="${c.paraQuem()}"></dd></div>
+							<div class="campaign__item"><dt>Onde</dt><dd th:text="${c.onde()}"></dd></div>
+						</dl>
+						<a href="#" class="campaign__button">Ver detalhes da campanha</a>
+					</article>
+				</div>
+			</section>
 
-  <main class="prevention">
-    <th:block th:replace="~{fragments/page-top :: pageTop(
-      title='Prevenção',
-      subtitle='Cuide da sua saúde: acompanhe campanhas, vacinas e seus próximos cuidados.',
-      back=@{/},
-      actions=~{fragments/page-top :: listen})}"></th:block>
+			<div class="prevention__columns">
+				<!-- Calendário -->
+				<section class="prevention__section" aria-labelledby="calendario-titulo">
+					<div class="prevention__heading">
+						<h2 class="prevention__title" id="calendario-titulo">Calendário de cuidados</h2>
+						<p class="prevention__subtitle">Veja o que está em dia e o que precisa da sua atenção.</p>
+					</div>
 
-    <div class="prevention__content">
-      <!-- CAMPANHAS -->
-      <section class="prevention__section" aria-labelledby="t-campanhas" data-listen>
-        <div class="prevention__heading">
-          <h2 class="prevention__title" id="t-campanhas">Campanhas ativas</h2>
-          <p class="prevention__subtitle">Veja quando participar, para quem é e onde encontrar atendimento.</p>
-        </div>
+					<div class="calendar" data-listen>
+						<table class="calendar__table">
+							<thead>
+								<tr><th scope="col">Cuidado</th><th scope="col">Quando</th><th scope="col">Situação</th></tr>
+							</thead>
+							<tbody>
+								<tr th:each="c : ${cuidados}">
+									<td>
+										<strong class="calendar__name" th:text="${c.nome()}"></strong>
+										<span class="calendar__description" th:text="${c.descricao()}"></span>
+									</td>
+									<td th:text="${c.quando()}"></td>
+									<td><span class="calendar__status" th:classappend="${c.situacao().css}" th:text="${c.situacao().rotulo}"></span></td>
+								</tr>
+							</tbody>
+						</table>
+						<p class="calendar__note">“Está na hora” indica um cuidado para conversar com sua equipe. A indicação e a frequência são definidas conforme a sua história.</p>
+					</div>
 
-        <div class="campaigns">
-          <article class="campaign" th:each="c : ${campanhas}">
-            <h3 class="campaign__title">
-              <img class="campaign__icon" th:src="@{/images/{icone}(icone=${c.icone()})}" alt="">
-              <span th:text="${c.titulo()}">Campanha</span>
-            </h3>
-            <span class="campaign__tag">Campanha ativa</span>
-            <dl class="campaign__data">
-              <div class="campaign__item"><dt>Quando</dt><dd th:text="${c.periodo()}"></dd></div>
-              <div class="campaign__item"><dt>Para quem</dt><dd th:text="${c.paraQuem()}"></dd></div>
-              <div class="campaign__item"><dt>Onde</dt><dd th:text="${c.onde()}"></dd></div>
-            </dl>
-            <a href="#" class="campaign__button">Ver detalhes da campanha</a>
-          </article>
-        </div>
-      </section>
+					<div class="care-tip" data-listen>
+						<h3 class="care-tip__title">Cada cuidado tem seu tempo</h3>
+						<p class="care-tip__text">Sua idade, seu histórico e suas condições de saúde ajudam a definir quais cuidados você precisa. Confirme as próximas etapas com sua equipe de saúde.</p>
+						<a th:href="@{/consultas}" class="care-tip__button">Ver minhas consultas</a>
+					</div>
+				</section>
 
-      <!-- CALENDÁRIO + LEMBRETE -->
-      <div class="prevention__columns">
-        <section class="prevention__section" aria-labelledby="t-calendario">
-          <div class="prevention__heading">
-            <h2 class="prevention__title" id="t-calendario">Calendário de cuidados</h2>
-            <p class="prevention__subtitle">Veja o que está em dia e o que precisa da sua atenção.</p>
-          </div>
+				<aside class="prevention__sidebar">
+					<!-- Lembrete de vacina -->
+					<form class="reminder" id="form-lembrete" novalidate method="post"
+						th:action="@{/prevencao/lembretes}" th:data-url="@{/prevencao/lembretes}" th:data-avisos-url="@{/avisos}">
+						<h3 class="reminder__title">
+							<img th:src="@{/images/bell.svg}" alt="">Lembrete de vacina
+						</h3>
+						<p class="reminder__text">Escolha a data e quando quer receber um aviso no UNA.</p>
 
-          <div class="calendar">
-            <table class="calendar__table">
-              <thead>
-                <tr>
-                  <th scope="col">Cuidado</th>
-                  <th scope="col">Quando</th>
-                  <th scope="col">Situação</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr th:each="c : ${cuidados}">
-                  <td>
-                    <span class="calendar__name" th:text="${c.nome()}"></span>
-                    <span class="calendar__description" th:text="${c.descricao()}"></span>
-                  </td>
-                  <td th:text="${c.quando()}"></td>
-                  <td><span class="calendar__status" th:classappend="${c.situacao().css}" th:text="${c.situacao().rotulo}"></span></td>
-                </tr>
-              </tbody>
-            </table>
-            <p class="calendar__note">“Está na hora” indica um cuidado para conversar com sua equipe. A indicação e a frequência são definidas conforme a sua história.</p>
-          </div>
+						<div>
+							<label class="reminder__label" for="vacina">Vacina</label>
+							<select class="reminder__field" id="vacina" name="vacina" required>
+								<option th:each="v : ${vacinas}" th:value="${v}" th:text="${v}"></option>
+							</select>
+						</div>
 
-          <div class="care-tip">
-            <h3 class="care-tip__title">Cada cuidado tem seu tempo</h3>
-            <p class="care-tip__text">Sua idade, seu histórico e suas condições de saúde ajudam a definir quais cuidados você precisa. Confirme as próximas etapas com sua equipe de saúde.</p>
-            <a href="#" class="care-tip__button">Ver minhas consultas</a>
-          </div>
+						<div>
+							<label class="reminder__label" for="data">Data planejada da vacinação</label>
+							<input class="reminder__field" type="date" id="data" name="data" value="2026-12-18" required>
+						</div>
 
-          <p class="prevention__disclaimer">Conteúdo demonstrativo · Campanhas, datas e situações ilustrativas.<br>Confirme os detalhes e a disponibilidade na sua unidade de saúde.</p>
-        </section>
+						<fieldset class="reminder__question">
+							<legend class="reminder__label">Quando avisar?</legend>
+							<div class="reminder__options">
+								<label class="reminder__option"><input type="radio" name="antecedencia" value="1-dia" checked> 1 dia antes</label>
+								<label class="reminder__option"><input type="radio" name="antecedencia" value="3-dias"> 3 dias antes</label>
+								<label class="reminder__option"><input type="radio" name="antecedencia" value="1-semana"> 1 semana antes</label>
+							</div>
+						</fieldset>
 
-        <aside class="prevention__sidebar">
-          <form class="reminder" id="form-lembrete" novalidate>
-            <h3 class="reminder__title">
-              <img th:src="@{/images/bell.svg}" alt="">
-              Lembrete de vacina
-            </h3>
-            <p class="reminder__text">Escolha a data e quando quer receber um aviso no UNA.</p>
+						<button type="submit" class="reminder__button">Salvar lembrete</button>
+						<p class="reminder__status" id="aviso-form" role="status" aria-live="polite"></p>
+						<p class="reminder__hint">Você pode alterar ou desativar o lembrete sempre que quiser.</p>
+					</form>
 
-            <label class="reminder__label" for="vacina">Vacina</label>
-            <select class="reminder__field" id="vacina" name="vacina" required>
-              <option th:each="v : ${vacinas}" th:value="${v}" th:text="${v}"></option>
-            </select>
+					<!-- Privacidade -->
+					<section class="privacy">
+						<h3 class="privacy__title">
+							<img th:src="@{/images/lock.svg}" alt="">Sua privacidade vem primeiro
+						</h3>
+						<p class="privacy__text">Na tela bloqueada, o aviso não mostra o nome da vacina nem informações de saúde.</p>
+					</section>
+				</aside>
+			</div>
+		</div>
 
-            <label class="reminder__label" for="data">Data planejada da vacinação</label>
-            <input class="reminder__field" type="date" id="data" name="data" value="2026-12-18" required>
-
-            <fieldset class="reminder__question">
-              <legend class="reminder__label">Quando avisar?</legend>
-              <div class="reminder__options">
-                <label class="reminder__option"><input type="radio" name="antecedencia" value="1-dia" checked> 1 dia antes</label>
-                <label class="reminder__option"><input type="radio" name="antecedencia" value="3-dias"> 3 dias antes</label>
-                <label class="reminder__option"><input type="radio" name="antecedencia" value="1-semana"> 1 semana antes</label>
-              </div>
-            </fieldset>
-
-            <button type="submit" class="reminder__button">Salvar lembrete</button>
-            <p class="reminder__status" id="aviso-form" role="status" aria-live="polite"></p>
-            <p class="reminder__hint">Você pode alterar ou desativar o lembrete sempre que quiser.</p>
-          </form>
-
-          <div class="privacy">
-            <h3 class="privacy__title">
-              <img th:src="@{/images/lock.svg}" alt="" width="14" height="14">
-              Sua privacidade vem primeiro
-            </h3>
-            <p class="privacy__text">Na tela bloqueada, o aviso não mostra o nome da vacina nem informações de saúde.</p>
-          </div>
-        </aside>
-      </div>
-    </div>
-  </main>
-
-  <footer th:replace="~{fragments/footer :: footer}"></footer>
-
-  <script th:src="@{/js/prevencao.js}"></script>
-  <script th:src="@{/js/listen.js}"></script>
+		<p class="prevention__disclaimer">Conteúdo demonstrativo · Campanhas, datas e situações ilustrativas.<br>Confirme os detalhes e a disponibilidade na sua unidade de saúde.</p>
+	</main>
+	<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+	<script th:src="@{/js/prevencao.js}"></script>
+	<script th:src="@{/js/listen.js}"></script>
 </body>
 </html>

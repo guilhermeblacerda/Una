@@ -72,4 +72,7 @@ public class NoticeSession {
 	public boolean isNotifyReferralStage() {
 		return this.notifyReferralStage;
 	}
+	public void add(Notice notice) {
+	    notices.put(notice.id(), notice);
+	}
 }
