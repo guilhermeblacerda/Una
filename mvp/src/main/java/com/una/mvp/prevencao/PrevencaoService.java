@@ -20,7 +20,7 @@ public class PrevencaoService {
         public String getCss() { return css; }
     }
 
-    public record Campanha(String titulo, String periodo, String paraQuem, String onde) {}
+    public record Campanha(String titulo, String icone, String periodo, String paraQuem, String onde) {}
 
     public record Cuidado(String nome, String descricao, String quando, Situacao situacao) {}
 
@@ -31,11 +31,11 @@ public class PrevencaoService {
     // TODO: trocar por repositório/JPA quando houver banco
     public List<Campanha> campanhasAtivas() {
         return List.of(
-            new Campanha("Vacinação contra a gripe",
+            new Campanha("Vacinação contra a gripe", "clipboard.svg",
                 "De 1 a 18 de dezembro de 2026",
                 "Pessoas idosas",
                 "Todas as UBS · Leve seu cartão de vacinação"),
-            new Campanha("Saúde do coração",
+            new Campanha("Saúde do coração", "calendar.svg",
                 "De 1 a 23 de dezembro de 2026",
                 "Pessoas adultas, a partir de 18 anos",
                 "UBS Boa Vista · Das 8h às 16h"));

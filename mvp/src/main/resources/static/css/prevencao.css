@@ -227,6 +227,10 @@
 }
 
 /* Lembrete de vacina */
+.reminder__group {
+  display: flex;
+  flex-direction: column;
+}
 .reminder__label {
   margin-bottom: 16px;
   color: var(--primary-color);
@@ -240,6 +244,7 @@
   background: transparent;
   font-family: inherit;
   font-size: 16px;
+  cursor: pointer;
 }
 .reminder__question {
   border: 0;
@@ -316,5 +321,15 @@
 @media (max-width: 520px) {
   .prevention {
     padding: 16px;
+  }
+  .calendar__name {
+    max-width: 12ch;
+  }
+  .calendar__description {
+    font-size: 10px;
+  }
+  .calendar__status {
+    min-width: 0;
+    align-self: center;
   }
 }

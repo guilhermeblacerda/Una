@@ -24,7 +24,7 @@
 				<div class="campaigns">
 					<article class="campaign" th:each="c : ${campanhas}" data-listen>
 						<h3 class="campaign__title">
-							<img class="campaign__icon" th:src="@{/images/calendar.svg}" alt="">
+							<img class="campaign__icon" th:src="@{/images/{icone}(icone=${c.icone()})}" alt="">
 							<span th:text="${c.titulo()}">Campanha</span>
 						</h3>
 						<span class="campaign__tag">Campanha ativa</span>
@@ -70,6 +70,8 @@
 						<p class="care-tip__text">Sua idade, seu histórico e suas condições de saúde ajudam a definir quais cuidados você precisa. Confirme as próximas etapas com sua equipe de saúde.</p>
 						<a th:href="@{/consultas}" class="care-tip__button">Ver minhas consultas</a>
 					</div>
+
+					<p class="prevention__disclaimer">Conteúdo demonstrativo · Campanhas, datas e situações ilustrativas.<br>Confirme os detalhes e a disponibilidade na sua unidade de saúde.</p>
 				</section>
 
 				<aside class="prevention__sidebar">
@@ -81,14 +83,14 @@
 						</h3>
 						<p class="reminder__text">Escolha a data e quando quer receber um aviso no UNA.</p>
 
-						<div>
+						<div class="reminder__group">
 							<label class="reminder__label" for="vacina">Vacina</label>
 							<select class="reminder__field" id="vacina" name="vacina" required>
 								<option th:each="v : ${vacinas}" th:value="${v}" th:text="${v}"></option>
 							</select>
 						</div>
 
-						<div>
+						<div class="reminder__group">
 							<label class="reminder__label" for="data">Data planejada da vacinação</label>
 							<input class="reminder__field" type="date" id="data" name="data" value="2026-12-18" required>
 						</div>
@@ -110,15 +112,13 @@
 					<!-- Privacidade -->
 					<section class="privacy">
 						<h3 class="privacy__title">
-							<img th:src="@{/images/lock.svg}" alt="">Sua privacidade vem primeiro
+							<img th:src="@{/images/lock.svg}" alt="" width="14" height="14">Sua privacidade vem primeiro
 						</h3>
 						<p class="privacy__text">Na tela bloqueada, o aviso não mostra o nome da vacina nem informações de saúde.</p>
 					</section>
 				</aside>
 			</div>
 		</div>
-
-		<p class="prevention__disclaimer">Conteúdo demonstrativo · Campanhas, datas e situações ilustrativas.<br>Confirme os detalhes e a disponibilidade na sua unidade de saúde.</p>
 	</main>
 	<th:block th:replace="~{fragments/footer :: footer}"></th:block>
 	<script th:src="@{/js/prevencao.js}"></script>
