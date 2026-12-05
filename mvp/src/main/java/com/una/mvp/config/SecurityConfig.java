@@ -11,6 +11,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.provisioning.InMemoryUserDetailsManager;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.authentication.SavedRequestAwareAuthenticationSuccessHandler;
 
 import java.time.Instant;
 
@@ -32,11 +33,13 @@ public class SecurityConfig {
     
     @Bean
     public AuthenticationSuccessHandler successHandler() {
+        SavedRequestAwareAuthenticationSuccessHandler defaultHandler = new SavedRequestAwareAuthenticationSuccessHandler();
+        defaultHandler.setDefaultTargetUrl("/");
         return (request, response, auth) -> {
             	if(request.getParameter("consentimento") != null) {
             		request.getSession().setAttribute("consentimentoEm", Instant.now());
             	}
-            	response.sendRedirect(request.getContextPath() + "/");
+            	defaultHandler.onAuthenticationSuccess(request, response, auth);
         };
     }
 
