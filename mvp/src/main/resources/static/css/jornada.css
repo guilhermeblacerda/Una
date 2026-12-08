@@ -1,0 +1,259 @@
+
+.jornada {
+    padding: 40px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    background: #F7F8FC;
+    min-height: 100%;
+}
+
+.jornada__layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 720px);
+    justify-content: center;
+    gap: 40px;
+    align-items: start;
+}
+
+/* FILTROS */
+.filtros {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #E8EAF1;
+    border-radius: 18px;
+    box-shadow: 0 4px 20px rgba(15, 35, 94, 0.06);
+    color: var(--primary-color);
+    position: sticky;
+    top: 24px;
+}
+
+.filtros a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 14px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: #536078;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.filtros a:hover {
+    background: #F2F5FC;
+    color: var(--primary-color);
+    border-color: #E3E9F7;
+    transform: translateX(3px);
+}
+
+.filtros a.ativo {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(15, 35, 94, 0.18);
+}
+
+.filtros a.ativo span:first-child::before {
+    content: "✓ ";
+}
+
+/* LINHA DO TEMPO */
+.linha,
+.linha section {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.linha h2 {
+    color: var(--primary-color);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.4px;
+    margin: 0;
+}
+
+.linha h2 small {
+    font-size: 13px;
+    font-weight: 500;
+    color: #8A91A2;
+    margin-left: 6px;
+}
+
+.linha ol {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 0;
+    margin: 0;
+}
+
+.vazio {
+    text-align: center;
+    padding: 40px 24px;
+    color: #7B8497;
+    background: #fff;
+    border: 1px dashed #D9DFEA;
+    border-radius: 16px;
+}
+
+/* ITEM DA JORNADA */
+.item {
+    display: flex;
+    gap: 16px;
+    position: relative;
+    align-items: flex-start;
+}
+
+.item:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 19px;
+    top: 46px;
+    bottom: -16px;
+    width: 2px;
+    background: linear-gradient(
+            to bottom,
+            #C8D4EE,
+            #E8ECF5
+    );
+}
+
+/* ÍCONE */
+.item__icone {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    padding: 9px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: #EAF0FC;
+    border: 1px solid #DCE5F7;
+    position: relative;
+    z-index: 1;
+    transition: all 0.2s ease;
+}
+
+/* CARD */
+.item__card {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 24px;
+    background: #fff;
+    border: 1px solid #E9ECF3;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(15, 35, 94, 0.045);
+    font-family: 'Atkinson Hyperlegible', sans-serif;
+    color: var(--text-color);
+    transition: all 0.25s ease;
+}
+
+.item__card:hover {
+    transform: translateY(-3px);
+    border-color: #CDD8EF;
+    box-shadow: 0 8px 24px rgba(15, 35, 94, 0.09);
+}
+
+.item__card h3 {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1C2B4A;
+    margin: 4px 0 6px;
+    line-height: 1.4;
+}
+
+.item__card p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #7B8494;
+    margin: 0;
+}
+
+/* SELOS */
+.selo {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    letter-spacing: 0.2px;
+}
+
+.selo--amarelo {
+    background: #FFF4D9;
+    color: #986000;
+    border: 1px solid #F7E5B6;
+}
+
+.selo--verde {
+    background: #E1F5EA;
+    color: #16734C;
+    border: 1px solid #C9EAD8;
+}
+
+.selo--cinza {
+    background: #F0F2F6;
+    color: #647084;
+    border: 1px solid #E3E6EC;
+}
+
+.selo--vermelho {
+    background: #FDEAEA;
+    color: #B83232;
+    border: 1px solid #F6D3D3;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 900px) {
+    .jornada {
+        padding: 28px 24px;
+    }
+
+    .jornada__layout {
+        grid-template-columns: 230px minmax(0, 1fr);
+        gap: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .jornada {
+        padding: 24px 16px;
+    }
+
+    .jornada__layout {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .filtros {
+        position: static;
+    }
+
+    .item__card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .item__card .selo {
+        align-self: flex-start;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .filtros a,
+    .item__card,
+    .item__icone {
+        transition: none;
+    }
+}

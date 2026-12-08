@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/head :: common}"></th:block>
+    <link rel="stylesheet" th:href="@{/css/jornada.css}">
+    <title>Minha jornada · UNA</title>
+</head>
+<body>
+<th:block th:replace="~{fragments/header :: header}"></th:block>
+<main class="jornada">
+    <th:block th:replace="~{fragments/page-top :: pageTop(
+			title='Minha Jornada',
+			subtitle='Tudo sobre sua saúde em uma só linha do tempo.',
+			back=null,
+			actions=~{fragments/page-top :: listen})}"></th:block>
+    <div class="jornada__layout">
+        <aside>
+            <nav class="filtros" aria-label="Mostrar">
+                <strong>Mostrar</strong>
+                <a th:href="@{/jornada}" th:classappend="${filtro == 'tudo'} ? 'ativo'"><span>Tudo</span><span th:text="${total}"></span></a>
+                <a th:href="@{/jornada(filtro='consultas')}" th:classappend="${filtro == 'consultas'} ? 'ativo'"><span>Consultas</span><span th:text="${totalConsultas}"></span></a>
+                <a th:href="@{/jornada(filtro='encaminhamentos')}" th:classappend="${filtro == 'encaminhamentos'} ? 'ativo'"><span>Encaminhamentos</span><span th:text="${totalEncaminhamentos}"></span></a>
+                <a th:href="@{/jornada(filtro='exames')}" th:classappend="${filtro == 'exames'} ? 'ativo'"><span>Exames</span><span th:text="${totalExames}"></span></a>
+            </nav>
+        </aside>
+        <div class="linha">
+            <section data-listen>
+                <h2>O que vem pela frente <small th:text="|(${futuros.size()})|"></small></h2>
+                <p class="vazio" th:if="${futuros.isEmpty()}">Nada marcado.</p>
+                <ol><th:block th:each="i : ${futuros}"><li th:replace="~{::item(${i})}"></li></th:block></ol>
+            </section>
+            <section data-listen>
+                <h2>O que já aconteceu <small th:text="|(${passados.size()})|"></small></h2>
+                <p class="vazio" th:if="${passados.isEmpty()}">Nada por aqui.</p>
+                <ol><th:block th:each="i : ${passados}"><li th:replace="~{::item(${i})}"></li></th:block></ol>
+            </section>
+        </div>
+    </div>
+</main>
+
+<th:block th:remove="all">
+    <li th:fragment="item(i)" class="item">
+        <img class="item__icone" th:src="@{'/images/' + ${i.icone}}" alt="">
+        <article class="item__card">
+            <div>
+                <small th:text="${i.data}"></small>
+                <h3 th:text="${i.titulo}"></h3>
+                <p th:text="${i.detalhe}"></p>
+            </div>
+            <span class="selo" th:classappend="|selo--${i.cor}|" th:text="${i.status}"></span>
+        </article>
+    </li>
+</th:block>
+
+<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+<script th:src="@{/js/listen.js}"></script>
+</body>
+</html>
