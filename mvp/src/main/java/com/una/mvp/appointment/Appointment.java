@@ -25,4 +25,7 @@ public record Appointment(
 		Appointment withDateTime(LocalDateTime newDateTime) {
 			return new Appointment(this.id,this.specialty,this.professional,newDateTime,this.healthUnit,this.status,this.prescription);
 		}
+	Appointment withStatus(AppointmentStatus newStatus) {
+		return new Appointment(id, specialty, professional, dateTime, healthUnit, newStatus, prescription);
+	}
 }

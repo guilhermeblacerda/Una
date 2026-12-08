@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<th:block th:replace="~{fragments/head :: common}"></th:block>
+	<link rel="stylesheet" th:href="@{/css/inicio.css}">
+	<title>Início · UNA</title>
+</head>
+<body class="home-page">
+	<th:block th:replace="~{fragments/header :: header}"></th:block>
+
+	<main class="home">
+		<h1 data-listen th:text="${user != null ? 'Olá, ' + user.firstName : 'Olá!'}">Olá, Maria</h1>
+
+		<div class="home__intro">
+			<p th:text="${nextAppointment != null ? 'Este é o seu próximo passo.' : 'Acompanhe seus cuidados.'}">Este é o seu próximo passo.</p>
+			<th:block th:replace="~{fragments/page-top :: listen}"></th:block>
+		</div>
+
+		<div class="home__overview">
+			<section class="home-appointment" id="proxima-consulta" aria-labelledby="appointment-title">
+				<div class="home-appointment__content" th:if="${nextAppointment != null}">
+					<div class="home-appointment__intro" data-listen>
+						<span class="home-appointment__label"><img th:src="@{/images/calendar.svg}" alt="">Próxima consulta</span>
+						<h2 id="appointment-title" th:text="${nextAppointment.specialty()}">Clínico geral</h2>
+						<p th:text="${nextAppointment.professional()}">Dra. Ana Lúcia</p>
+						<time th:datetime="${nextAppointment.dateTime()}" th:text="${appointmentDate}">Sexta-feira, 20 de novembro, às 8h30</time>
+						<p class="home-appointment__unit" th:text="${nextAppointment.healthUnit()}">USF Casa Amarela</p>
+					</div>
+
+					<div class="home-appointment__reminder" data-listen>
+						<img th:src="@{/images/lock.svg}" alt="">
+						<div><strong>Leve com você</strong><p>Leve documento com foto e o cartão do SUS.</p></div>
+					</div>
+
+					<div class="home-appointment__actions">
+						<form th:unless="${appointmentConfirmed}" method="post" th:action="@{/inicio/consultas/{id}/confirmar(id=${nextAppointment.id()})}">
+							<button class="home-appointment__button" type="submit"><img th:src="@{/images/ok.svg}" alt="">Sim, eu vou</button>
+						</form>
+						<p th:if="${appointmentConfirmed}" class="home-appointment__button" data-listen><img th:src="@{/images/ok.svg}" alt="">Presença confirmada</p>
+						<details class="home-appointment__details">
+							<summary>Ver detalhes</summary>
+							<p>Situação: <strong th:text="${nextAppointment.status().getLabel()}">Agendada</strong></p>
+							<p>Unidade: <span th:text="${nextAppointment.healthUnit()}"></span></p>
+						</details>
+					</div>
+				</div>
+				<div class="home-appointment__empty" th:if="${nextAppointment == null}" data-listen>
+					<h2 id="appointment-title">Nenhuma consulta agendada</h2>
+					<p>Quando houver uma próxima consulta, ela aparecerá aqui.</p>
+				</div>
+			</section>
+
+			<aside class="home__updates" aria-label="Atualizações de saúde">
+				<section class="home-referral home-card" th:if="${referral != null}">
+					<div data-listen>
+						<div class="home-referral__header">
+							<span><img th:src="@{/images/list.svg}" alt="">Encaminhamento</span>
+							<span class="home-referral__step">Etapa 2 de 4</span>
+						</div>
+						<h2>Cardiologista</h2>
+						<p>Fila de espera: a Secretaria de Saúde está procurando uma vaga.</p>
+					</div>
+					<div class="home-referral__progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+					<details class="home-referral__details">
+						<summary>Ver as etapas <img th:src="@{/images/chevron-right.svg}" alt=""></summary>
+						<ol>
+							<li>Solicitação recebida</li>
+							<li aria-current="step"><strong>Fila de espera</strong></li>
+							<li>Agendamento</li>
+							<li>Atendimento</li>
+						</ol>
+					</details>
+				</section>
+
+				<a class="home-update home-card" th:href="@{/avisos}" data-listen>
+					<span class="home-icon home-icon--notice"><img th:src="@{/images/bell.svg}" alt=""></span>
+					<span class="home-update__copy">
+						<strong th:text="${unreadNotices == 1 ? 'Você tem 1 aviso novo' : (unreadNotices > 1 ? 'Você tem ' + unreadNotices + ' avisos novos' : 'Seus avisos')}">Você tem 2 avisos novos</strong>
+						<small>Ver avisos</small>
+					</span>
+					<img class="home-update__arrow" th:src="@{/images/chevron-right.svg}" alt="">
+				</a>
+
+				<details class="home-exam home-card" th:if="${examResult != null}">
+					<summary class="home-update" data-listen>
+						<span class="home-icon home-icon--green"><img th:src="@{/images/document.svg}" alt=""></span>
+						<span class="home-update__copy">
+							<strong th:text="${examResult.title()}">Resultado de exame pronto</strong>
+							<small>Ver aviso do exame</small>
+						</span>
+						<img class="home-update__arrow" th:src="@{/images/chevron-right.svg}" alt="">
+					</summary>
+					<p th:text="${examResult.description()}"></p>
+				</details>
+			</aside>
+		</div>
+
+		<section class="home-shortcuts" aria-labelledby="shortcuts-title">
+			<h2 id="shortcuts-title">O que você quer fazer?</h2>
+			<ul class="home-shortcuts__grid">
+				<li>
+					<a class="home-shortcut home-card" th:href="@{/jornada}" data-listen>
+						<span class="home-icon"><img th:src="@{/images/sign.svg}" alt=""></span>
+						<strong>Ver minha jornada</strong><small>Tudo o que já aconteceu</small>
+					</a>
+				</li>
+				<li>
+					<a class="home-shortcut home-card" th:href="@{/consultas}" data-listen>
+						<span class="home-icon"><img th:src="@{/images/calendar.svg}" alt=""></span>
+						<strong>Minhas consultas</strong><small>Histórico de atendimento</small>
+					</a>
+				</li>
+				<li>
+					<a class="home-shortcut home-card" th:href="@{/prevencao}" data-listen>
+						<span class="home-icon home-icon--green"><img th:src="@{/images/clipboard.svg}" alt=""></span>
+						<strong>Vacinas e campanhas</strong><small>Cuidados para você</small>
+					</a>
+				</li>
+				<li>
+					<a class="home-shortcut home-card" th:href="@{/unidades}" data-listen>
+						<span class="home-icon home-icon--green"><img th:src="@{/images/pin.svg}" alt=""></span>
+						<strong>Achar uma unidade</strong><small>Endereço e horário</small>
+					</a>
+				</li>
+			</ul>
+		</section>
+	</main>
+
+	<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+	<script th:src="@{/js/listen.js}"></script>
+</body>
+</html>
