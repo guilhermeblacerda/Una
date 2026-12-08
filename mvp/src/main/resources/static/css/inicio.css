@@ -7,86 +7,6 @@
   color: var(--primary-color);
 }
 
-.home-page .header {
-  padding: clamp(12px, 1.7vw, 24px) var(--home-gutter);
-  gap: clamp(12px, 2vw, 32px);
-}
-
-.home-page .header__start,
-.home-page .header__nav,
-.home-page .header__actions {
-  gap: clamp(6px, 1.05vw, 18px);
-}
-
-.home-page .header__link {
-  gap: clamp(4px, 0.55vw, 9px);
-  padding: clamp(6px, 0.85vw, 13px);
-}
-
-.home-page .header__icon,
-.home-page .header__action-icon {
-  width: clamp(13px, 1.7vw, 22px);
-  height: auto;
-}
-
-@media (min-width: 701px) {
-  .home-page .header__nav {
-    position: static;
-    border: 0;
-    padding: 0;
-  }
-
-  .home-page .header__link {
-    flex: none;
-    flex-direction: row;
-  }
-
-  .home-page .header__label,
-  .home-page .header__action-label {
-    position: static;
-    width: auto;
-    height: auto;
-    clip: auto;
-    font-size: clamp(0.59rem, 1.06vw, 1rem);
-  }
-
-  .home-page .header__action {
-    gap: clamp(3px, 0.45vw, 8px);
-  }
-
-  .home-page .header__action--profile {
-    padding: clamp(3px, 0.55vw, 8px) clamp(5px, 0.8vw, 12px);
-    border: 1px solid #f0dfb4;
-  }
-
-  .home-page .header__avatar,
-  .home-page .header__badge {
-    display: grid;
-    place-items: center;
-    padding: 0;
-    width: clamp(17px, 2.05vw, 30px);
-    height: clamp(17px, 2.05vw, 30px);
-    font-size: clamp(0.55rem, 0.85vw, 0.875rem);
-  }
-
-  .home-page .brand-logo {
-    gap: clamp(3px, 0.6vw, 8px);
-  }
-
-  .home-page .brand-icon {
-    width: clamp(18px, 2.5vw, 32px);
-    height: auto;
-  }
-
-  .home-page .brand-text {
-    height: clamp(14px, 1.9vw, 25px);
-  }
-
-  .home-page {
-    padding-bottom: 0;
-  }
-}
-
 .home {
   max-width: 1440px;
   margin-inline: auto;
@@ -493,35 +413,9 @@ a.home-card:hover,
   margin-bottom: clamp(6px, 0.85vw, 12px);
 }
 
-@media (max-width: 900px) and (min-width: 701px) {
-  .home-page .header {
-    gap: 8px;
-  }
-
-  .home-page .header__start,
-  .home-page .header__nav,
-  .home-page .header__actions {
-    gap: 4px;
-  }
-}
-
 @media (max-width: 700px) {
   .home__overview {
     grid-template-columns: 1fr;
-  }
-
-  .home-page .header__nav {
-    gap: 0;
-  }
-
-  .home-page .header__nav .header__label {
-    position: static;
-    width: auto;
-    height: auto;
-    clip: auto;
-    font-size: clamp(0.65rem, 2.4vw, 0.8rem);
-    white-space: normal;
-    text-align: center;
   }
 
   .home-shortcuts__grid {
