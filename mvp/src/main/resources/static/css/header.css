@@ -28,6 +28,11 @@
   gap: 1rem;
   padding: 12px;
   text-decoration: none;
+  border-radius: var(--border-radius);
+}
+.header__link:hover,
+.header__link[aria-current="page"] {
+  background-color: #CFD9F7;
 }
 .header__label {
   color: #1E3578;

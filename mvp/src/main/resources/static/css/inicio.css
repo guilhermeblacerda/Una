@@ -21,12 +21,6 @@
 .home-page .header__link {
   gap: clamp(4px, 0.55vw, 9px);
   padding: clamp(6px, 0.85vw, 13px);
-  border-radius: var(--border-radius);
-}
-
-.home-page .header__link[aria-current="page"],
-.home-page .header__link:hover {
-  background: #cfd9f7;
 }
 
 .home-page .header__icon,

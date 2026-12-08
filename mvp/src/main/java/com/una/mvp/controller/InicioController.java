@@ -33,7 +33,6 @@ public class InicioController {
 
 	@GetMapping("/")
 	public String show(Model model) {
-		model.addAttribute("inicioAtivo", true);
 		appointments.findNext(LocalDateTime.now(RECIFE)).ifPresent(appointment -> {
 			model.addAttribute("nextAppointment", appointment);
 			model.addAttribute("appointmentDate", APPOINTMENT_DATE.format(appointment.dateTime()));

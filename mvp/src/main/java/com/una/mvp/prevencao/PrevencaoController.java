@@ -39,7 +39,6 @@ public class PrevencaoController {
 
     @GetMapping("/prevencao")
     public String prevencao(Model model) {
-        model.addAttribute("paginaAtiva", "prevencao");
         model.addAttribute("campanhas", service.campanhasAtivas());
         model.addAttribute("cuidados", service.cuidados());
         model.addAttribute("vacinas", service.vacinas());
