@@ -1,39 +1,27 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UNA | Perfil e privacidade</title>
-  <link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" th:href="@{/css/base.css}">
-  <link rel="stylesheet" th:href="@{/css/brand.css}">
-  <link rel="stylesheet" th:href="@{/css/header.css}">
-  <link rel="stylesheet" th:href="@{/css/footer.css}">
+  <th:block th:replace="~{fragments/head :: common}"></th:block>
   <link rel="stylesheet" th:href="@{/css/perfil.css}">
+  <title>Perfil e privacidade · UNA</title>
 </head>
 <body>
 <th:block th:replace="~{fragments/header :: header}"></th:block>
 
 <main class="perfil">
-  <div class="perfil__head">
-    <div>
-      <nav class="perfil__crumb" aria-label="Você está em">
-        <a th:href="@{/}">Início</a><span>/</span>Perfil e privacidade
-      </nav>
-      <h1>Perfil e privacidade</h1>
-      <p class="perfil__sub">Seus dados, suas escolhas. Cuide das informações que você compartilha.</p>
-    </div>
-    <button type="button" class="perfil__listen">Ouvir</button>
-  </div>
+  <th:block th:replace="~{fragments/page-top :: pageTop(
+    title='Perfil e privacidade',
+    subtitle='Seus dados, suas escolhas. Cuide das informações que você compartilha.',
+    back=@{/},
+    actions=~{fragments/page-top :: listen})}"></th:block>
 
   <div class="perfil__grid">
     <div class="col">
       <section class="card" aria-labelledby="tDados">
-        <h2 id="tDados">Dados de contato</h2>
-        <p class="card__desc">Mantenha seus contatos atualizados para receber avisos de saúde.</p>
+        <div data-listen>
+          <h2 id="tDados">Dados de contato</h2>
+          <p class="card__desc">Mantenha seus contatos atualizados para receber avisos de saúde.</p>
+        </div>
         <form th:action="@{/perfil/dados}" method="post">
           <div class="fields">
             <div><label for="nome">Nome completo</label>
@@ -53,19 +41,21 @@
       </section>
 
       <section class="card" aria-labelledby="tLgpd">
-        <h2 id="tLgpd">Consentimento por finalidade (LGPD)</h2>
-        <p class="card__desc">Você decide como seus dados podem ser usados. Altere ou retire cada consentimento quando quiser.</p>
-        <div class="info"><b>O seu atendimento continua garantido</b>
+        <div data-listen>
+          <h2 id="tLgpd">Consentimento por finalidade (LGPD)</h2>
+          <p class="card__desc">Você decide como seus dados podem ser usados. Altere ou retire cada consentimento quando quiser.</p>
+        </div>
+        <div class="info" data-listen><b>O seu atendimento continua garantido</b>
           <span>Dados necessários ao cuidado e às obrigações legais seguem as bases legais aplicáveis, independentemente destas escolhas opcionais.</span></div>
 
         <form th:action="@{/perfil/consentimentos}" method="post">
-          <div class="opt"><div><h3 id="c1">Lembretes por WhatsApp</h3><p>Usar meu celular para enviar lembretes de consultas, exames e vacinas.</p></div>
+          <div class="opt" data-listen><div><h3 id="c1">Lembretes por WhatsApp</h3><p>Usar meu celular para enviar lembretes de consultas, exames e vacinas.</p></div>
             <label class="sw"><input type="checkbox" name="whatsapp" aria-labelledby="c1" th:checked="${perfil.whatsappReminders}"><span class="sw__track"></span><span class="sw__state"></span></label></div>
-          <div class="opt"><div><h3 id="c2">Campanhas de prevenção</h3><p>Usar meus contatos para enviar orientações e campanhas de saúde.</p></div>
+          <div class="opt" data-listen><div><h3 id="c2">Campanhas de prevenção</h3><p>Usar meus contatos para enviar orientações e campanhas de saúde.</p></div>
             <label class="sw"><input type="checkbox" name="prevencao" aria-labelledby="c2" th:checked="${perfil.preventionCampaigns}"><span class="sw__track"></span><span class="sw__state"></span></label></div>
-          <div class="opt"><div><h3 id="c3">Pesquisas de satisfação</h3><p>Usar meus contatos para me convidar a avaliar o atendimento.</p></div>
+          <div class="opt" data-listen><div><h3 id="c3">Pesquisas de satisfação</h3><p>Usar meus contatos para me convidar a avaliar o atendimento.</p></div>
             <label class="sw"><input type="checkbox" name="pesquisas" aria-labelledby="c3" th:checked="${perfil.satisfactionSurveys}"><span class="sw__track"></span><span class="sw__state"></span></label></div>
-          <div class="opt"><div><h3 id="c4">Conteúdo personalizado</h3><p>Usar minhas preferências de navegação para sugerir conteúdos de saúde.</p></div>
+          <div class="opt" data-listen><div><h3 id="c4">Conteúdo personalizado</h3><p>Usar minhas preferências de navegação para sugerir conteúdos de saúde.</p></div>
             <label class="sw"><input type="checkbox" name="conteudo" aria-labelledby="c4" th:checked="${perfil.personalizedContent}"><span class="sw__track"></span><span class="sw__state"></span></label></div>
           <div class="row">
             <span class="note">Suas escolhas só mudam ao salvar.</span>
@@ -76,7 +66,7 @@
     </div>
 
     <aside class="col">
-      <section class="card">
+      <section class="card" data-listen>
         <span class="tag">Perfil em uso</span>
         <p class="name" th:text="${perfil.viewingDependent} ? ${dependenteNome} : ${perfil.name}">Maria José da Silva</p>
         <p th:text="${perfil.viewingDependent} ? ${dependenteDescricao} : 'Titular da conta'">Titular da conta</p>
@@ -85,8 +75,10 @@
       </section>
 
       <section class="card">
-        <h2>Cuide de quem você ama</h2>
-        <p class="card__desc">Alterne para um familiar dependente para acompanhar a saúde dele.</p>
+        <div data-listen>
+          <h2>Cuide de quem você ama</h2>
+          <p class="card__desc">Alterne para um familiar dependente para acompanhar a saúde dele.</p>
+        </div>
         <div class="dep">
           <span class="tag">Dependente</span>
           <p class="name" style="font-size:26px" th:text="${dependenteNome}">Pedro da Silva</p>
@@ -96,13 +88,15 @@
                     th:text="${perfil.viewingDependent} ? 'Voltar para ' + ${perfil.firstName} : 'Alternar para Pedro'">Alternar para Pedro</button>
           </form>
         </div>
-        <p class="note" style="margin-bottom:24px">Ao alternar, você verá os dados do familiar. Suas preferências pessoais não serão alteradas.</p>
+        <p class="note" style="margin-bottom:24px" data-listen>Ao alternar, você verá os dados do familiar. Suas preferências pessoais não serão alteradas.</p>
         <a class="btn btn--out" th:href="@{/familiares}">Gerenciar familiares</a>
       </section>
 
       <section class="card">
-        <h2 style="margin-bottom:20px">Sua privacidade importa</h2>
-        <p class="card__desc" style="margin-bottom:20px">Consulte como seus dados são tratados ou faça uma solicitação sobre eles.</p>
+        <div data-listen>
+          <h2 style="margin-bottom:20px">Sua privacidade importa</h2>
+          <p class="card__desc" style="margin-bottom:20px">Consulte como seus dados são tratados ou faça uma solicitação sobre eles.</p>
+        </div>
         <div class="links">
           <a th:href="@{/privacidade}">Ler política de privacidade →</a>
           <a th:href="@{/privacidade/acesso}">Solicitar acesso aos meus dados →</a>
@@ -118,5 +112,6 @@
 <p class="aviso aviso--erro" role="alert" th:if="${param.erro != null}">Informe seu nome completo.</p>
 
 <th:block th:replace="~{fragments/footer :: footer}"></th:block>
+<script th:src="@{/js/listen.js}"></script>
 </body>
 </html>
