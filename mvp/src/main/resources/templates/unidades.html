@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<th:block th:replace="~{fragments/head :: common}"></th:block>
+	<link rel="stylesheet" th:href="@{/css/unidades.css}">
+	<title>Unidades · UNA</title>
+</head>
+<body>
+	<th:block th:replace="~{fragments/header :: header}"></th:block>
+	<main class="units">
+		<nav class="units__breadcrumb" aria-label="Caminho de navegação">
+			<a th:href="@{/}">Início</a>
+			<span aria-hidden="true">/</span>
+			<span aria-current="page">Unidades</span>
+		</nav>
+		<th:block th:replace="~{fragments/page-top :: pageTop(
+			title='Unidades',
+			subtitle='Encontre o cuidado perto de você e saiba como se preparar.',
+			back=null,
+			actions=~{fragments/page-top :: listen})}"></th:block>
+
+		<form class="unit-search" role="search" aria-labelledby="titulo-busca" method="get" th:action="@{/unidades}">
+			<h2 id="titulo-busca">Onde você quer ser atendida?</h2>
+			<label for="bairro-servico">Bairro ou serviço</label>
+			<div class="unit-search__row">
+				<div class="unit-search__field">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+						<circle cx="10" cy="10" r="7"></circle>
+						<path d="m15.5 15.5 5.5 5.5"></path>
+					</svg>
+					<input id="bairro-servico" type="search" name="q" th:value="${q}" placeholder="Ex.: Casa Amarela ou vacinação">
+				</div>
+				<button class="unit-button" type="submit" name="servico" th:value="${servico}">Buscar unidades</button>
+			</div>
+			<fieldset>
+				<legend>Filtrar por serviço</legend>
+				<div class="unit-search__filters">
+					<button class="unit-filter" type="submit" name="servico" value=""
+						th:attr="aria-pressed=${servico.isEmpty()}">Todos os serviços</button>
+					<button class="unit-filter" type="submit" name="servico" th:each="opcao : ${servicos}"
+						th:value="${opcao}" th:text="${opcao}" th:attr="aria-pressed=${opcao == servico}"></button>
+					<a class="units__clear" th:if="${filtrando}" th:href="@{/unidades}">Limpar busca e filtros</a>
+				</div>
+			</fieldset>
+		</form>
+
+		<div class="units__overview">
+			<th:block th:if="${referencia != null}">
+				<th:block th:replace="~{fragments/unidade :: card(${referencia}, true)}"></th:block>
+			</th:block>
+			<th:block th:if="${referencia == null}">
+				<th:block th:replace="~{:: resultados}"></th:block>
+			</th:block>
+
+			<aside class="unit-guide" aria-labelledby="titulo-documentos" data-listen>
+				<h2 id="titulo-documentos">O que levar</h2>
+				<p>Separe os documentos antes de sair.</p>
+				<ul class="unit-guide__list">
+					<li><strong>Documento com foto e CPF</strong><p>RG, CNH ou outro documento oficial.</p></li>
+					<li><strong>Cartão do SUS</strong><p>Pode ser a versão física ou digital.</p></li>
+					<li><strong>Exames, receitas e encaminhamento</strong><p>Leve os que tiver, conforme o serviço.</p></li>
+				</ul>
+				<div class="unit-guide__tip">
+					<strong>Vai fazer um exame?</strong>
+					<p>Confirme com a unidade se precisa de jejum ou outro preparo.</p>
+				</div>
+			</aside>
+		</div>
+
+		<th:block th:if="${referencia != null}">
+			<section th:fragment="resultados" class="units__others" aria-labelledby="titulo-resultados">
+				<div class="units__results-head">
+					<h2 id="titulo-resultados" th:text="${referencia != null ? 'Outras unidades para você' : 'Resultado da busca'}"></h2>
+					<span>Recife, PE</span>
+				</div>
+				<p class="units__count" data-listen
+					th:text="|${outras.size()} ${outras.size() == 1 ? 'unidade' : 'unidades'} · ${servico.isEmpty() ? 'Todos os serviços' : servico}|"></p>
+				<div class="units__grid" th:unless="${outras.isEmpty()}">
+					<th:block th:each="unidade : ${outras}">
+						<th:block th:replace="~{fragments/unidade :: card(${unidade}, false)}"></th:block>
+					</th:block>
+				</div>
+				<div class="units__empty" th:if="${outras.isEmpty()}">
+					<p data-listen th:text="${referencia == null ? 'Nenhuma unidade encontrada. Tente outro bairro ou serviço.' : 'A unidade de referência acima é a única que corresponde à busca.'}"></p>
+					<a th:href="@{/unidades}">Ver todas as unidades</a>
+				</div>
+			</section>
+		</th:block>
+		<p class="units__notice" data-listen>Informações ilustrativas para esta tela. Confirme horários, contatos e serviços antes da visita.</p>
+	</main>
+	<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+	<script th:src="@{/js/listen.js}"></script>
+	<script th:src="@{/js/unidades.js}"></script>
+</body>
+</html>
