@@ -70,17 +70,19 @@
 
 <th:block th:remove="all">
     <li th:fragment="item(i)" class="item">
-        <img class="item__icone" th:src="@{'/images/' + ${i.icone}}" alt="">
+        <span class="item__icone" th:classappend="|item__icone--${i.cor}|"
+              th:style="'--icone: url(' + @{'/images/' + ${i.icone}} + ')'"
+              aria-hidden="true"></span>
         <article class="item__card">
             <div>
                 <small><time th:datetime="${i.dataIso}" th:text="${i.data}"></time></small>
                 <h3 th:text="${i.titulo}"></h3>
                 <p th:text="${i.detalhe}"></p>
-				<a th:if="${i.tipo == 'exames' and i.id != null}"
-				   class="btn-resultado"
-				   th:href="@{/exames/{id}(id=${i.id})}">
-				    Ver resultado
-				</a>
+                <a th:if="${i.tipo == 'exames' and i.id != null and !i.futuro}"
+                   class="btn-resultado"
+                   th:href="@{/exames/{id}(id=${i.id})}">
+                    Ver resultado
+                </a>
             </div>
             <span class="selo" th:classappend="|selo--${i.cor}|" th:text="${i.status}"></span>
         </article>

@@ -13,6 +13,7 @@ import com.una.mvp.appointment.AppointmentSession;
 import com.una.mvp.appointment.AppointmentStatus;
 import com.una.mvp.exame.Exame;
 import com.una.mvp.exame.ExameService;
+import com.una.mvp.exame.Situacao;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -59,12 +60,31 @@ public class JornadaController {
 
         return item(null, "consultas", futuro, a.dateTime(), a.specialty(),
                 HORA.format(a.dateTime()) + " · " + a.healthUnit().name(),
-                status, cor, "calendar.svg");
+                status, cor, "heart-pulse.svg");
     }
 
     private JornadaItem exame(Exame exame, LocalDateTime agora) {
         LocalDateTime quando = exame.liberacao();
         boolean futuro = quando.isAfter(agora);
+
+        long foraDaFaixa = exame.analises().stream()
+                .filter(a -> a.situacao() != Situacao.NA_FAIXA)
+                .count();
+
+        String status;
+        String cor;
+        if (futuro) {
+            status = "Em processamento";
+            cor = "amarelo";
+        } else if (foraDaFaixa == 0) {
+            status = "✓ Tudo normal";
+            cor = "verde";
+        } else {
+            status = foraDaFaixa == 1
+                    ? "⚠ 1 item para conversar"
+                    : "⚠ " + foraDaFaixa + " itens para conversar";
+            cor = "amarelo";
+        }
 
         return item(
                 exame.id(),
@@ -73,10 +93,11 @@ public class JornadaController {
                 quando,
                 "Resultado: " + exame.titulo(),
                 futuro ? "Resultado em processamento" : "Resultado disponível",
-                futuro ? "amarelo" : "verde",
-                "document.svg",
-                null
+                status,
+                cor,
+                "document.svg"
         );
+
     }
 
     private List<JornadaItem> exemplos(LocalDateTime agora) {
@@ -86,7 +107,7 @@ public class JornadaController {
         return List.of(
                 item(null, "exames", !coleta.isBefore(agora), coleta,
                         "Coleta de sangue", "7h00 · Policlínica Centro",
-                        "✓ Presença confirmada", "verde", "document.svg"),
+                        "✓ Presença confirmada", "verde", "droplet.svg"),
 
                 item(null, "encaminhamentos", false, pedido,
                         "Encaminhamento: Oftalmologista", "Consulta marcada",
