@@ -2,9 +2,7 @@ package com.una.mvp.controller;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Locale;
 
 import com.una.mvp.appointment.AppointmentSession;
 import com.una.mvp.appointment.AppointmentStatus;
@@ -20,8 +18,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 @Controller
 public class InicioController {
 	private static final ZoneId RECIFE = ZoneId.of("America/Recife");
-	private static final DateTimeFormatter APPOINTMENT_DATE =
-			DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM, 'às' H'h'mm", Locale.of("pt", "BR"));
 
 	private final AppointmentSession appointments;
 	private final NoticeSession notices;
@@ -35,7 +31,6 @@ public class InicioController {
 	public String show(Model model) {
 		appointments.findNext(LocalDateTime.now(RECIFE)).ifPresent(appointment -> {
 			model.addAttribute("nextAppointment", appointment);
-			model.addAttribute("appointmentDate", APPOINTMENT_DATE.format(appointment.dateTime()));
 			model.addAttribute("appointmentConfirmed", appointment.status() == AppointmentStatus.CONFIRMED);
 		});
 

@@ -23,8 +23,8 @@
 						<span class="home-appointment__label"><img th:src="@{/images/calendar.svg}" alt="">Próxima consulta</span>
 						<h2 id="appointment-title" th:text="${nextAppointment.specialty()}">Clínico geral</h2>
 						<p th:text="${nextAppointment.professional()}">Dra. Ana Lúcia</p>
-						<time th:datetime="${nextAppointment.dateTime()}" th:text="${appointmentDate}">Sexta-feira, 20 de novembro, às 8h30</time>
-						<p class="home-appointment__unit" th:text="${nextAppointment.healthUnit()}">USF Casa Amarela</p>
+						<time th:datetime="${nextAppointment.dateTime()}" th:text="|${@dateLabels.full(nextAppointment.dateTime())}, às ${@dateLabels.time(nextAppointment.dateTime())}|">Sexta-feira, 20 de novembro, às 8h30</time>
+						<p class="home-appointment__unit" th:text="${nextAppointment.healthUnit().name()}">USF Casa Amarela</p>
 					</div>
 
 					<div class="home-appointment__reminder" data-listen>
@@ -40,7 +40,7 @@
 						<details class="home-appointment__details">
 							<summary>Ver detalhes</summary>
 							<p>Situação: <strong th:text="${nextAppointment.status().getLabel()}">Agendada</strong></p>
-							<p>Unidade: <span th:text="${nextAppointment.healthUnit()}"></span></p>
+							<p>Unidade: <span th:text="${nextAppointment.healthUnit().name()}"></span></p>
 						</details>
 					</div>
 				</div>

@@ -1,11 +1,11 @@
 package com.una.mvp.appointment;
 
 public enum AppointmentStatus {
-	SCHEDULED("Agendada"),
+	SCHEDULED("Confirme sua presença"),
 	CONFIRMED("Presença confirmada"),
-	COMPLETED("Atendimento concluído"),
-	CANCELED("Cancelada");
-	
+	COMPLETED("Atendimento feito"),
+	CANCELED("Cancelada por você");
+
 	private final String label;
 
 	private AppointmentStatus(String label) {
@@ -14,5 +14,9 @@ public enum AppointmentStatus {
 
 	public String getLabel() {
 		return this.label;
-	}	
+	}
+
+	public boolean isUpcoming() {
+		return this == SCHEDULED || this == CONFIRMED;
+	}
 }

@@ -29,28 +29,44 @@ public class AppointmentSession {
 	public Optional<Appointment> findById(long id){
 		return Optional.ofNullable(appointments.get(id));
 	}
-	public Appointment schedule(String specialty, String professional, LocalDateTime dateTime, String healthUnit) {
-		Appointment created = new Appointment(specialty, professional, dateTime, healthUnit, AppointmentStatus.SCHEDULED, null);
+	public Appointment schedule(AppointmentType type, String specialty, String professional, LocalDateTime dateTime, HealthUnit healthUnit) {
+		Appointment created = new Appointment(type, specialty, professional, dateTime, healthUnit, AppointmentStatus.SCHEDULED, List.of(), false, null);
 		appointments.put(created.id(),created);
 		return created;
 	}
 	public void cancel(long id) {
-		appointments.remove(id);
+		appointments.computeIfPresent(id, (key, appointment) -> {
+			if (appointment.status().isUpcoming()) {
+				return appointment.withStatus(AppointmentStatus.CANCELED);
+			}
+			return appointment;
+		});
 	}
 	
 	public void reschedule(long id, LocalDateTime newDateTime) {
 		appointments.computeIfPresent(id,(key,a) -> a.withDateTime(newDateTime));
 	}
-	public Optional<Appointment> findLatestWithPrescription() {
+	public Optional<Appointment> findWithPrescription(long id) {
+		return findById(id).filter(a -> a.prescription() != null);
+	}
+
+	public List<Appointment> upcoming() {
 		return getAll().stream()
-				.filter(a -> a.status() == AppointmentStatus.COMPLETED)
-				.filter(a -> a.prescription() != null)
-				.max(Comparator.comparing(Appointment::dateTime));
+				.filter(a -> a.status().isUpcoming())
+				.sorted(Comparator.comparing(Appointment::dateTime))
+				.toList();
+	}
+
+	public List<Appointment> past() {
+		return getAll().stream()
+				.filter(a -> !a.status().isUpcoming())
+				.sorted(Comparator.comparing(Appointment::dateTime).reversed())
+				.toList();
 	}
 
 	public Optional<Appointment> findNext(LocalDateTime now) {
 		return getAll().stream()
-				.filter(a -> a.status() == AppointmentStatus.SCHEDULED || a.status() == AppointmentStatus.CONFIRMED)
+				.filter(a -> a.status().isUpcoming())
 				.filter(a -> !a.dateTime().isBefore(now))
 				.min(Comparator.comparing(Appointment::dateTime).thenComparingLong(Appointment::id));
 	}
