@@ -1,0 +1,346 @@
+.appointments {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 64px 64px;
+}
+
+.appointments__tabs {
+  display: flex;
+  width: fit-content;
+  padding: 4px;
+  background-color: #FFFFFF;
+  border: 1.6px solid #CFC7B1;
+  border-radius: 12px;
+}
+
+.appointments__tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 5px 80px;
+  color: #46526B;
+  text-decoration: none;
+}
+
+.appointments__tab[aria-current="page"] {
+  background-color: #1F3A7A;
+  color: #FFFFFF;
+  border-radius: 12px;
+}
+
+.appointments__tab-count {
+  font-size: 13px;
+}
+
+.appointments__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  padding: 16px 36px;
+  list-style: none;
+}
+
+.appointment {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  background-color: #FFFFFF;
+  border: 1px solid #E3DDCC;
+  border-radius: 20px;
+  color: #1E3578;
+}
+
+.appointment__header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  color: #46526B;
+}
+
+.appointment__meta {
+  display: flex;
+  justify-content: space-between;
+  align-self: stretch;
+}
+
+.appointment__type,
+.appointment__badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.appointment__badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: #7F4C00;
+  background-color: #FFF0D2;
+}
+
+.appointment__badge-clock {
+  filter: brightness(0) saturate(100%) invert(23%) sepia(42%) saturate(4301%) hue-rotate(37deg) brightness(98%) contrast(101%);
+}
+
+.appointment__badge[data-status="confirmed"] {
+  color: #17663F;
+  background-color: #DDF3EC;
+}
+
+.appointment__badge-check {
+  filter: brightness(0) saturate(100%) invert(26%) sepia(87%) saturate(373%) hue-rotate(98deg) brightness(98%) contrast(93%);
+}
+
+.appointment__details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.appointment__detail {
+  display: flex;
+  gap: 12px;
+}
+
+.appointment__detail-icon {
+  padding: 9px;
+  background-color: #E6ECFA;
+  border-radius: 12px;
+}
+
+.appointment__detail-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.appointment__detail-label {
+  color: #46526B;
+  font-size: 15px;
+}
+
+.appointment__prep {
+  display: flex;
+  gap: 10px;
+  padding: 12px;
+  background-color: #FAF8F1;
+  border: 1px solid #CFC7B1;
+  border-radius: 12px;
+}
+
+.appointment__prep-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.appointment__prep-icon {
+  align-self: flex-start;
+}
+
+.appointment__prep-title {
+  font-size: 18px;
+}
+
+.appointment__prep-list {
+  display: flex;
+  flex-direction: column;
+  max-width: 45ch;
+  padding-left: 1em;
+  font-size: 17px;
+  list-style: disc;
+  color: #12203D;
+}
+
+.appointment__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.appointment__actions form {
+  display: flex;
+  flex-direction: column;
+}
+
+.appointment__button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  font: inherit;
+  font-size: 18px;
+  border-radius: 14px;
+  cursor: pointer;
+}
+
+.appointment__button--primary {
+  background-color: #087E73;
+  border: 1px solid #087E73;
+  color: #FFFFFF;
+}
+
+.appointment__button--secondary {
+  background-color: transparent;
+  border: 1px solid #CFC7B1;
+  color: #1F3A7A;
+}
+
+.appointment__button--dark {
+  align-self: flex-start;
+  background-color: #1E3578;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.appointment__progress {
+  display: flex;
+  gap: 4px;
+}
+
+.appointment__progress-bar {
+  flex: 1;
+  height: 10px;
+  background-color: #E3DDCC;
+  border-radius: 999px;
+}
+
+.appointment__progress-bar--done {
+  background-color: #1CB981;
+}
+
+.appointment__progress-bar--current {
+  background-color: transparent;
+  border: 1.6px solid #1CB981;
+}
+
+.appointment__steps {
+  list-style: none;
+}
+
+.appointment__step {
+  position: relative;
+  display: flex;
+  gap: 12px;
+  padding-bottom: 16px;
+}
+
+.appointment__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  bottom: 4px;
+  left: 17px;
+  width: 2px;
+  background-color: #CFC7B1;
+}
+
+.appointment__step--done::before {
+  background-color: #1CB981;
+}
+
+.appointment__step-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background-color: transparent;
+  border: 2.4px solid #CFC7B1;
+  border-radius: 999px;
+  color: #46526B;
+}
+
+.appointment__step--done .appointment__step-marker {
+  background-color: #1CB981;
+  border: 1.6px solid #1CB981;
+}
+
+.appointment__step--current .appointment__step-marker {
+  border: 2.4px solid #B4EBD8;
+  color: #1CB981;
+}
+
+.appointment__note {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  font-size: 16.5px;
+  background-color: #E6ECFA;
+  border-radius: 12px;
+}
+
+.appointment__note-title {
+  font-size: 16.5px;
+}
+
+.appointment__notify {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 0.8px solid #E3DDCC;
+}
+
+.appointment__notify-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.appointment__notify-title {
+  font-size: 18px;
+}
+
+.appointment__notify-text {
+  font-size: 15.5px;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: transparent;
+  border: none;
+  color: #737373;
+  cursor: pointer;
+}
+
+.switch__track {
+  display: flex;
+  align-items: center;
+  width: 58px;
+  height: 34px;
+  background-color: #CBD5E1;
+  border: 2px solid #CBD5E1;
+  border-radius: 17px;
+  transition: background-color 0.2s;
+}
+
+.switch__thumb {
+  width: 24px;
+  height: 24px;
+  background-color: #FFF;
+  border-radius: 50%;
+  box-shadow: 0px 1px 3px 0px #0000004D;
+  transition: transform 0.2s;
+}
+
+.switch__label {
+  min-width: 9ch;
+  text-align: left;
+}
+
+.switch--on {
+  color: #087E73;
+}
+
+.switch--on .switch__track {
+  background-color: #087E73;
+  border-color: #087E73;
+}
+
+.switch--on .switch__thumb {
+  transform: translateX(24px);
+}
