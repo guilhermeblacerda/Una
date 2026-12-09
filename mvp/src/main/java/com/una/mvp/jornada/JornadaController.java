@@ -45,7 +45,7 @@ public class JornadaController {
             case CANCELED -> "vermelho";
         };
         return item("consultas", futuro, a.dateTime(), a.specialty(),
-                HORA.format(a.dateTime()) + " · " + a.healthUnit(), status, cor, "calendar.svg");
+                HORA.format(a.dateTime()) + " · " + a.healthUnit().name(), status, cor, "calendar.svg");
     }
 
     private List<JornadaItem> exemplos(LocalDateTime agora) {
