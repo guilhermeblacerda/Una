@@ -80,8 +80,9 @@
                 <p th:text="${i.detalhe}"></p>
                 <a th:if="${i.tipo == 'exames' and i.id != null and !i.futuro}"
                    class="btn-resultado"
-                   th:href="@{/exames/{id}(id=${i.id})}">
-                    Ver resultado
+                   th:href="@{/exames/{id}(id=${i.id})}"
+                   th:attr="aria-label='Abrir ' + ${i.titulo}">
+                    Abrir <span class="btn-resultado__seta" aria-hidden="true"></span>
                 </a>
             </div>
             <span class="selo" th:classappend="|selo--${i.cor}|" th:text="${i.status}"></span>

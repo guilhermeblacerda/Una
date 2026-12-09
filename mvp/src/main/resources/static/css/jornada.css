@@ -157,17 +157,26 @@
 .btn-resultado {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    padding: .6rem 1.1rem;
-    border-radius: 999px;
-    background: #12225a;
-    color: #fff;
-    font-weight: 600;
-    font-size: .85rem;
+    gap: 4px;
+    margin-top: 10px;
+    color: var(--primary-color);
+    font-weight: 700;
+    font-size: 14px;
     text-decoration: none;
 }
-.btn-resultado:hover { background: #0d1a4a; }
-.btn-resultado:focus-visible { outline: 3px solid #19c3b1; outline-offset: 2px; }
+
+.btn-resultado__seta {
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: url("../images/chevron-right.svg") center / contain no-repeat;
+    mask: url("../images/chevron-right.svg") center / contain no-repeat;
+    transition: transform 0.2s ease;
+}
+
+.btn-resultado:hover { text-decoration: underline; }
+.btn-resultado:hover .btn-resultado__seta { transform: translateX(3px); }
+.btn-resultado:focus-visible { outline: 3px solid #19c3b1; outline-offset: 2px; border-radius: 4px; }
 
 /* CARD */
 .item__card {
