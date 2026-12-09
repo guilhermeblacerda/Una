@@ -141,6 +141,21 @@
     transition: all 0.2s ease;
 }
 
+.btn-resultado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: .6rem 1.1rem;
+  border-radius: 999px;
+  background: #12225a;
+  color: #fff;
+  font-weight: 600;
+  font-size: .85rem;
+  text-decoration: none;
+}
+.btn-resultado:hover { background: #0d1a4a; }
+.btn-resultado:focus-visible { outline: 3px solid #19c3b1; outline-offset: 2px; }
+
 /* CARD */
 .item__card {
     flex: 1;

@@ -28,7 +28,6 @@ public class PrevencaoService {
 
     private final List<Lembrete> lembretes = new CopyOnWriteArrayList<>();
 
-    // TODO: trocar por repositório/JPA quando houver banco
     public List<Campanha> campanhasAtivas() {
         return List.of(
             new Campanha("Vacinação contra a gripe", "clipboard.svg",

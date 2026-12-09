@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Resultado de exame · UNA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+	<link rel="stylesheet" th:href="@{/css/header.css}">
+	<link rel="stylesheet" th:href="@{/css/footer.css}">
+	<link rel="stylesheet" th:href="@{/css/exame.css}">
+</head>
+
+<body>
+
+<a class="skip" href="#conteudo">Ir para o conteúdo</a>
+
+<!-- HEADER -->
+<th:block th:replace="~{fragments/header :: header}"></th:block>
+
+<main id="conteudo" class="pagina">
+
+    <a class="voltar" th:href="@{/jornada}">‹ Voltar à minha jornada</a>
+
+    <div class="titulo-linha">
+        <div>
+            <h1>Resultado de exame</h1>
+            <p class="sub">Confira seu resultado e leve-o à sua próxima consulta.</p>
+        </div>
+
+        <button type="button" class="btn btn--contorno btn--pequeno"
+                id="btnOuvir"
+                th:data-texto="${exame.textoParaLeitura}"
+                aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14">
+                <path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/>
+            </svg>
+            <span>Ouvir</span>
+        </button>
+    </div>
+
+    <!-- CARTÃO DO EXAME -->
+    <section class="exame-card" aria-labelledby="exameTitulo">
+
+        <span class="exame-card__icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20">
+                <path d="M6 3h9l4 4v14H6z"/>
+                <path d="M9 13h6M9 17h6M9 9h3"/>
+            </svg>
+        </span>
+
+        <div class="exame-card__info">
+            <h2 id="exameTitulo" th:text="${exame.titulo}">Hemograma completo</h2>
+
+            <p>
+                <span th:text="${exame.paciente}">Maria</span> ·
+                <span th:text="${exame.tipo}">Exame de sangue</span>
+            </p>
+
+            <p class="mini">
+                Coleta em
+                <span th:text="${exame.coletaFormatada}">14/10/2026, às 7h40</span> ·
+                <span th:text="${exame.unidadeSaude}">UBS Boa Vista</span>
+            </p>
+        </div>
+
+        <div class="exame-card__status">
+            <span class="selo">Resultado disponível</span>
+
+            <p class="mini">
+                Liberado em
+                <span th:text="${exame.liberacaoFormatada}">16/10/2026, às 9h</span>
+            </p>
+
+            <p class="mini">
+                Protocolo:
+                <span th:text="${exame.protocolo}">UNA-2026-10482</span>
+            </p>
+        </div>
+
+    </section>
+
+    <div class="grade">
+
+        <!-- COLUNA ESQUERDA -->
+        <div class="coluna-principal">
+
+            <section class="caixa" aria-labelledby="resTitulo">
+
+                <h3 id="resTitulo">Seus resultados</h3>
+
+                <p class="mini">
+                    Compare os valores com a referência do laboratório.
+                </p>
+
+                <div class="tabela-wrap">
+
+                    <table class="tabela">
+                        <thead>
+                            <tr>
+                                <th>Análise</th>
+                                <th>Resultado</th>
+                                <th>Referência</th>
+                                <th>Situação</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr th:each="a : ${exame.analises}">
+                                <th scope="row" th:text="${a.nome}">Hemácias</th>
+
+                                <td th:text="${a.resultado}">
+                                    4,50 milhões/µL
+                                </td>
+
+                                <td th:text="${a.referencia}">
+                                    3,80 a 5,20 milhões/µL
+                                </td>
+
+                                <td>
+                                    <span class="situacao"
+                                          th:classappend="${'situacao--' + a.situacao.css}"
+                                          th:text="${a.situacao.rotulo}">
+                                        Na faixa
+                                    </span>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <p class="nota">
+                    Valores de referência para adultos, conforme o laboratório.<br>
+                    Consulte o laudo completo para ver todas as análises.
+                </p>
+
+            </section>
+
+            <div class="aviso-diag">
+                <strong>O resultado não é um diagnóstico.</strong>
+
+                <p>
+                    A avaliação deve ser feita por um profissional de saúde,
+                    considerando seu histórico e os demais exames.
+                </p>
+
+                <p class="mini">Exemplo ilustrativo · Dados e valores fictícios.</p>
+            </div>
+
+        </div>
+
+        <!-- COLUNA DIREITA -->
+        <aside class="coluna-lateral">
+
+            <section class="caixa" aria-labelledby="agoraTitulo">
+
+                <h3 id="agoraTitulo">
+                    <svg viewBox="0 0 24 24" width="16" height="16">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 8v5M12 16h.01"/>
+                    </svg>
+                    O que fazer agora?
+                </h3>
+
+                <p class="mini">
+                    Confira os passos abaixo para receber seu resultado.
+                </p>
+
+                <ol class="passos">
+                    <li>
+                        <strong>1. Confira seus resultados</strong>
+                        <span>
+                            Veja os valores encontrados e compare com as referências indicadas no exame.
+                        </span>
+                    </li>
+
+                    <li>
+                        <strong>2. Converse com seu médico</strong>
+                        <span>
+                            Leve o resultado à sua próxima consulta para entender o que ele significa.
+                        </span>
+                    </li>
+
+                    <li>
+                        <strong>3. Tire suas dúvidas</strong>
+                        <span>
+                            Pergunte sobre os resultados e se é necessário realizar algum acompanhamento.
+                        </span>
+                    </li>
+
+                    <li>
+                        <strong>4. Guarde seu exame</strong>
+                        <span>
+                            Salve o laudo para consultar depois ou apresentar em futuras consultas.
+                        </span>
+                    </li>
+                </ol>
+
+                <div class="importante">
+                    <strong>Importante</strong>
+
+                    <p>
+                        Este resumo é apenas informativo e não substitui a avaliação
+                        de um profissional de saúde. Somente seu médico pode interpretar
+                        seus resultados considerando seu histórico e suas condições de saúde.
+                    </p>
+                </div>
+
+                <a class="btn btn--contorno btn--bloco" th:href="@{/consultas}">
+                    Ver minhas consultas
+                </a>
+
+            </section>
+
+            <section class="caixa" aria-labelledby="laudoTitulo">
+
+                <h3 id="laudoTitulo">
+                    <svg viewBox="0 0 24 24" width="16" height="16">
+                        <path d="M6 3h9l4 4v14H6z"/>
+                    </svg>
+                    Laudo completo
+                </h3>
+
+                <p class="mini">
+                    Guarde uma cópia para consultar ou apresentar ao profissional de saúde.
+                </p>
+
+                <button type="button" class="btn btn--cheio btn--bloco" id="btnPdf">
+                    Baixar laudo em PDF
+                </button>
+
+                <p class="mini mini--centro">
+                    PDF · Inclui todas as análises do exame
+                </p>
+
+            </section>
+
+            <p class="protegido">
+                <svg viewBox="0 0 24 24" width="16" height="16">
+                    <rect x="5" y="11" width="14" height="10" rx="2"/>
+                    <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+                </svg>
+
+                <strong>Seus dados estão protegidos</strong><br>
+
+                <span class="mini">
+                    Este resultado é pessoal. Compartilhe apenas com quem cuida da sua saúde.
+                </span>
+            </p>
+
+        </aside>
+
+    </div>
+
+</main>
+
+<!-- FOOTER -->
+<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+<script th:src="@{/js/exame.js}"></script>
+
+</body>
+</html>
