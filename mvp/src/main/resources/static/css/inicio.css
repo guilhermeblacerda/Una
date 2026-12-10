@@ -280,12 +280,12 @@ a.home-card:hover,
   background: #e7e7e7;
 }
 
-.home-referral__progress span:first-child {
+.home-referral__progress span[data-state="done"] {
   border-color: #13a879;
   background: #13a879;
 }
 
-.home-referral__progress span:nth-child(2) {
+.home-referral__progress span[data-state="current"] {
   border-color: #13a879;
   background: #fff;
 }

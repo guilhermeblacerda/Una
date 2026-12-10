@@ -51,13 +51,16 @@
 					<div data-listen>
 						<div class="home-referral__header">
 							<span><img th:src="@{/images/list.svg}" alt="">Encaminhamento</span>
-							<span class="home-referral__step">Etapa 2 de 4</span>
+							<span class="home-referral__step" th:text="|Etapa ${referral.stage().number} de ${referral.totalStages()}|">Etapa 2 de 4</span>
 						</div>
-						<h2>Cardiologista</h2>
-						<p>Fila de espera: a Secretaria de Saúde está procurando uma vaga.</p>
+						<h2 th:text="${referral.specialty()}">Cardiologista</h2>
+						<p th:text="|${referral.stage().title}. ${referral.stage().text}|">Fila de espera. A Secretaria de Saúde está procurando uma vaga.</p>
 					</div>
-					<div class="home-referral__progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-					<a class="home-referral__details" th:href="@{/consultas/fila} + '#encaminhamento-cardiologista'">Ver as etapas <img th:src="@{/images/chevron-right.svg}" alt=""></a>
+					<div class="home-referral__progress" aria-hidden="true">
+						<span th:each="s : ${referral.allStages()}"
+							  th:data-state="${referral.isDone(s) ? 'done' : (referral.isCurrent(s) ? 'current' : null)}"></span>
+					</div>
+					<a class="home-referral__details" th:href="@{/consultas/fila} + '#encaminhamento-' + ${referral.slug()}">Ver as etapas <img th:src="@{/images/chevron-right.svg}" alt=""></a>
 				</section>
 
 				<a class="home-update home-card" th:href="@{/avisos}" data-listen>

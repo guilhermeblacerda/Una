@@ -6,6 +6,7 @@ import java.util.List;
 
 import com.una.mvp.appointment.AppointmentSession;
 import com.una.mvp.appointment.AppointmentStatus;
+import com.una.mvp.appointment.ReferralSession;
 import com.una.mvp.notice.Notice;
 import com.una.mvp.notice.NoticeSession;
 import com.una.mvp.notice.NoticeType;
@@ -21,10 +22,12 @@ public class InicioController {
 
 	private final AppointmentSession appointments;
 	private final NoticeSession notices;
+	private final ReferralSession referrals;
 
-	public InicioController(AppointmentSession appointments, NoticeSession notices) {
+	public InicioController(AppointmentSession appointments, NoticeSession notices, ReferralSession referrals) {
 		this.appointments = appointments;
 		this.notices = notices;
+		this.referrals = referrals;
 	}
 
 	@GetMapping("/")
@@ -34,9 +37,10 @@ public class InicioController {
 			model.addAttribute("appointmentConfirmed", appointment.status() == AppointmentStatus.CONFIRMED);
 		});
 
+		referrals.getAll().stream().findFirst()
+				.ifPresent(referral -> model.addAttribute("referral", referral));
+
 		List<Notice> allNotices = notices.getAll();
-		allNotices.stream().filter(notice -> notice.type() == NoticeType.REFERRAL)
-				.findFirst().ifPresent(notice -> model.addAttribute("referral", notice));
 		allNotices.stream().filter(notice -> notice.type() == NoticeType.EXAM_RESULT)
 				.findFirst().ifPresent(notice -> model.addAttribute("examResult", notice));
 		return "inicio";

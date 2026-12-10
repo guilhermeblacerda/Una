@@ -44,7 +44,6 @@ public class AppointmentController {
 		model.addAttribute("upcoming", appointments.upcoming());
 		model.addAttribute("past", appointments.past());
 		model.addAttribute("referrals", referrals.getAll());
-		model.addAttribute("stages", ReferralStage.values());
 		return "consultas";
 	}
 

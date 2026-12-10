@@ -47,8 +47,7 @@
 									<span th:text="${a.type().label}">Consulta</span>
 								</span>
 							<span class="appointment__badge" th:data-status="${#strings.toLowerCase(a.status().name())}">
-									<img th:if="${a.status().name() == 'SCHEDULED'}" class="appointment__badge-clock" th:src="@{/images/clock.svg}" alt="">
-									<img th:if="${a.status().name() == 'CONFIRMED'}" class="appointment__badge-check" th:src="@{/images/check.svg}" alt="">
+									<span class="appointment__badge-icon" th:style="'--icon: url(' + @{'/images/' + ${a.status().icon}} + ')'" aria-hidden="true"></span>
 									<span th:text="${a.status().label}">Confirme sua presença</span>
 								</span>
 						</div>
@@ -127,8 +126,8 @@
 									<span>Encaminhamento</span>
 								</span>
 							<span class="appointment__badge" data-status="waiting">
-									<img class="appointment__badge-clock" th:src="@{/images/clock.svg}" alt="">
-									<span th:text="|Etapa ${r.stage().number} de ${stages.length}|">Etapa 2 de 4</span>
+									<span class="appointment__badge-icon" th:style="'--icon: url(' + @{/images/clock.svg} + ')'" aria-hidden="true"></span>
+									<span th:text="|Etapa ${r.stage().number} de ${r.totalStages()}|">Etapa 2 de 4</span>
 								</span>
 						</div>
 						<div class="appointment__heading">
@@ -139,12 +138,12 @@
 					</header>
 
 					<div class="appointment__progress" aria-hidden="true">
-						<span th:each="s : ${stages}" class="appointment__progress-bar"
+						<span th:each="s : ${r.allStages()}" class="appointment__progress-bar"
 							  th:classappend="${r.isDone(s)} ? 'appointment\_\_progress-bar--done' : (${r.isCurrent(s)} ? 'appointment\_\_progress-bar--current')"></span>
 					</div>
 
 					<ol class="appointment__steps">
-						<li th:each="s : ${stages}" class="appointment__step"
+						<li th:each="s : ${r.allStages()}" class="appointment__step"
 							th:classappend="${r.isDone(s)} ? 'appointment\_\_step--done' : (${r.isCurrent(s)} ? 'appointment\_\_step--current')"
 							th:attr="aria-current=${r.isCurrent(s)} ? 'step' : null">
 							<span class="appointment__step-marker">
@@ -197,8 +196,7 @@
 									<span th:text="${a.type().label}">Consulta</span>
 								</span>
 							<span class="appointment__badge" th:data-status="${#strings.toLowerCase(a.status().name())}">
-									<img th:if="${a.status().name() == 'COMPLETED'}" class="appointment__badge-done" th:src="@{/images/check.svg}" alt="">
-									<img th:if="${a.status().name() == 'CANCELED'}" class="appointment__badge-canceled" th:src="@{/images/x.svg}" alt="">
+									<span class="appointment__badge-icon" th:style="'--icon: url(' + @{'/images/' + ${a.status().icon}} + ')'" aria-hidden="true"></span>
 									<span th:text="${a.status().label}">Atendimento feito</span>
 								</span>
 						</div>
@@ -211,8 +209,7 @@
 
 					<a th:if="${a.prescription() != null}"
 					   th:href="@{/consultas/{id}/receita(id=${a.id()})}"
-					   class="appointment__button appointment__button--dark">Acessar receita</a>
-				</article>
+					   class="appointment__button appointment__button--dark">Acessar receita</a>				</article>
 			</li>
 		</ul>
 	</th:block>

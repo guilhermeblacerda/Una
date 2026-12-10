@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.context.annotation.SessionScope;
 
 import com.una.mvp.appointment.AppointmentSession;
+import com.una.mvp.appointment.ReferralSession;
 import com.una.mvp.format.DateLabels;
 
 @Component
@@ -23,8 +24,9 @@ public class NoticeSession {
 	private boolean remindSameDay = true;
 	private boolean notifyReferralStage = true;
 	
-	public NoticeSession(AppointmentSession appointments, DateLabels dateLabels) {
-		NoticeSeed.initial(appointments.findNext(LocalDateTime.now(ZoneId.of("America/Recife"))), dateLabels)
+	public NoticeSession(AppointmentSession appointments, ReferralSession referrals, DateLabels dateLabels) {
+		NoticeSeed.initial(appointments.findNext(LocalDateTime.now(ZoneId.of("America/Recife"))),
+				referrals.getAll(), appointments.withExamResults(), dateLabels)
 				.forEach(n -> notices.put(n.id(), n));
 	}
 	

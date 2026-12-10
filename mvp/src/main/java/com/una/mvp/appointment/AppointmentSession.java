@@ -9,6 +9,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
+import com.una.mvp.exame.ExamResult;
+
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.annotation.SessionScope;
 
@@ -30,7 +32,7 @@ public class AppointmentSession {
 		return Optional.ofNullable(appointments.get(id));
 	}
 	public Appointment schedule(AppointmentType type, String specialty, String professional, LocalDateTime dateTime, HealthUnit healthUnit) {
-		Appointment created = new Appointment(type, specialty, professional, dateTime, healthUnit, AppointmentStatus.SCHEDULED, List.of(), false, null);
+		Appointment created = new Appointment(type, specialty, professional, dateTime, healthUnit, AppointmentStatus.SCHEDULED, List.of(), false, null, List.of());
 		appointments.put(created.id(),created);
 		return created;
 	}
@@ -46,6 +48,24 @@ public class AppointmentSession {
 	public void reschedule(long id, LocalDateTime newDateTime) {
 		appointments.computeIfPresent(id,(key,a) -> a.withDateTime(newDateTime));
 	}
+	public Optional<Appointment> findByExamResult(String resultId) {
+		return getAll().stream()
+				.filter(a -> a.findExamResult(resultId).isPresent())
+				.findFirst();
+	}
+
+	public List<Appointment> withExamResults() {
+		return getAll().stream()
+				.filter(a -> !a.examResults().isEmpty())
+				.toList();
+	}
+
+	public List<ExamResult> examResults() {
+		return getAll().stream()
+				.flatMap(a -> a.examResults().stream())
+				.toList();
+	}
+
 	public Optional<Appointment> findWithPrescription(long id) {
 		return findById(id).filter(a -> a.prescription() != null);
 	}

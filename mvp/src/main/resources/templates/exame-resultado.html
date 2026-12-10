@@ -39,7 +39,7 @@
 
         <button type="button" class="btn btn--contorno btn--pequeno"
                 id="btnOuvir"
-                th:data-texto="${exame.textoParaLeitura}"
+                th:data-texto="${exame.textoParaLeitura()}"
                 aria-pressed="false">
             <svg viewBox="0 0 24 24" width="14" height="14">
                 <path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8"/>
@@ -59,17 +59,17 @@
         </span>
 
         <div class="exame-card__info">
-            <h2 id="exameTitulo" th:text="${exame.titulo}">Hemograma completo</h2>
+            <h2 id="exameTitulo" th:text="${exame.titulo()}">Hemograma completo</h2>
 
             <p>
-                <span th:text="${exame.paciente}">Maria</span> ·
-                <span th:text="${exame.tipo}">Exame de sangue</span>
+                <span th:text="${user.name}">Maria</span> ·
+                <span th:text="${exame.tipo()}">Exame de sangue</span>
             </p>
 
             <p class="mini">
                 Coleta em
-                <span th:text="${exame.coletaFormatada}">14/10/2026, às 7h40</span> ·
-                <span th:text="${exame.unidadeSaude}">UBS Boa Vista</span>
+                <span th:text="${@dateLabels.numericWithTime(collection.dateTime())}">14/10/2026, às 7h40</span> ·
+                <span th:text="${collection.healthUnit().name()}">Policlínica Centro</span>
             </p>
         </div>
 
@@ -78,12 +78,12 @@
 
             <p class="mini">
                 Liberado em
-                <span th:text="${exame.liberacaoFormatada}">16/10/2026, às 9h</span>
+                <span th:text="${@dateLabels.numericWithTime(exame.liberacao())}">16/10/2026, às 9h</span>
             </p>
 
             <p class="mini">
                 Protocolo:
-                <span th:text="${exame.protocolo}">UNA-2026-10482</span>
+                <span th:text="${exame.protocolo()}">UNA-2026-10482</span>
             </p>
         </div>
 
@@ -115,21 +115,21 @@
                         </thead>
 
                         <tbody>
-                            <tr th:each="a : ${exame.analises}">
-                                <th scope="row" th:text="${a.nome}">Hemácias</th>
+                            <tr th:each="a : ${exame.analises()}">
+                                <th scope="row" th:text="${a.nome()}">Hemácias</th>
 
-                                <td th:text="${a.resultado}">
+                                <td th:text="${a.valorFormatado()}">
                                     4,50 milhões/µL
                                 </td>
 
-                                <td th:text="${a.referencia}">
+                                <td th:text="${a.referenciaFormatada()}">
                                     3,80 a 5,20 milhões/µL
                                 </td>
 
                                 <td>
                                     <span class="situacao"
-                                          th:classappend="${'situacao--' + a.situacao.css}"
-                                          th:text="${a.situacao.rotulo}">
+                                          th:classappend="${'situacao--' + a.situacao().css}"
+                                          th:text="${a.situacao().rotulo}">
                                         Na faixa
                                     </span>
                                 </td>

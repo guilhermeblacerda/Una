@@ -44,21 +44,21 @@
 
         <div class="linha">
             <section data-listen aria-labelledby="futurosTitulo">
-                <h2 id="futurosTitulo">O que vem pela frente <small th:text="|(${futuros.size()})|"></small></h2>
+                <h2 id="futurosTitulo"><span class="linha__icone" th:style="'--icone: url(' + @{/images/clock.svg} + ')'" aria-hidden="true"></span>O que vem pela frente <small th:text="|(${futuros.size()})|"></small></h2>
                 <p class="vazio" th:if="${futuros.isEmpty()}">Nada marcado.</p>
                 <ol th:unless="${futuros.isEmpty()}">
-                    <th:block th:each="i : ${futuros}">
-                        <li th:replace="~{::item(${i})}"></li>
+                    <th:block th:each="e : ${futuros}">
+                        <th:block th:replace="~{::event(${e})}"></th:block>
                     </th:block>
                 </ol>
             </section>
 
             <section data-listen aria-labelledby="passadosTitulo">
-                <h2 id="passadosTitulo">O que já aconteceu <small th:text="|(${passados.size()})|"></small></h2>
+                <h2 id="passadosTitulo"><span class="linha__icone" th:style="'--icone: url(' + @{/images/check.svg} + ')'" aria-hidden="true"></span>O que já aconteceu <small th:text="|(${passados.size()})|"></small></h2>
                 <p class="vazio" th:if="${passados.isEmpty()}">Nada por aqui.</p>
                 <ol th:unless="${passados.isEmpty()}">
-                    <th:block th:each="i : ${passados}">
-                        <li th:replace="~{::item(${i})}"></li>
+                    <th:block th:each="e : ${passados}">
+                        <th:block th:replace="~{::event(${e})}"></th:block>
                     </th:block>
                 </ol>
             </section>
@@ -69,23 +69,69 @@
 <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 
 <th:block th:remove="all">
-    <li th:fragment="item(i)" class="item">
-        <span class="item__icone" th:classappend="|item__icone--${i.cor}|"
-              th:style="'--icone: url(' + @{'/images/' + ${i.icone}} + ')'"
+    <th:block th:fragment="event(e)">
+        <th:block th:if="${e instanceof T(com.una.mvp.appointment.Appointment)}"
+                  th:with="missed=${e.isMissed(now)},
+                           status=${missed ? 'missed' : #strings.toLowerCase(e.status().name())},
+                           icon=${e.type().icon},
+                           when=${e.when()},
+                           title=${e.specialty()},
+                           detail=|${@dateLabels.time(e.dateTime())} · ${e.healthUnit().name()}|,
+                           link=|${e.status().upcoming ? '/consultas' : '/consultas/anteriores'}#consulta-${e.id()}|,
+                           statusIcon=${missed ? 'clock.svg' : e.status().icon},
+                           statusLabel=${missed ? 'Não confirmada' : e.status().label}">
+            <li th:replace="~{::item(${status}, ${icon}, ${when}, ${title}, ${detail}, ${link}, ${statusIcon}, ${statusLabel})}"></li>
+        </th:block>
+
+        <th:block th:if="${e instanceof T(com.una.mvp.appointment.Referral)}"
+                  th:with="status='waiting',
+                           icon='list.svg',
+                           when=${e.when()},
+                           title=|Encaminhamento: ${e.specialty()}|,
+                           detail=${e.stage().title},
+                           link=|/consultas/fila#encaminhamento-${e.slug()}|,
+                           statusIcon='clock.svg',
+                           statusLabel=|Etapa ${e.stage().number} de ${e.totalStages()}|">
+            <li th:replace="~{::item(${status}, ${icon}, ${when}, ${title}, ${detail}, ${link}, ${statusIcon}, ${statusLabel})}"></li>
+        </th:block>
+
+        <th:block th:if="${e instanceof T(com.una.mvp.exame.ExamResult)}"
+                  th:with="ahead=${e.isAhead(now)},
+                           outOfRange=${e.quantidadeForaDaFaixa()},
+                           status=${ahead ? 'processing' : (outOfRange == 0 ? 'normal' : 'attention')},
+                           icon='document.svg',
+                           when=${e.when()},
+                           title=|Resultado: ${e.titulo()}|,
+                           detail=${ahead ? 'Resultado em processamento' : 'Resultado disponível'},
+                           link=|/exames/${e.id()}|,
+                           statusIcon=${ahead ? 'clock.svg' : (outOfRange == 0 ? 'check.svg' : 'alert.svg')},
+                           statusLabel=${ahead ? 'Em processamento' : (outOfRange == 0 ? 'Tudo normal' : (outOfRange == 1 ? '1 item para conversar' : outOfRange + ' itens para conversar'))}">
+            <li th:replace="~{::item(${status}, ${icon}, ${when}, ${title}, ${detail}, ${link}, ${statusIcon}, ${statusLabel})}"></li>
+        </th:block>
+    </th:block>
+
+    <li th:fragment="item(status, icon, when, title, detail, link, statusIcon, statusLabel)"
+        class="item" th:data-status="${status}">
+        <span class="item__icone"
+              th:style="'--icone: url(' + @{'/images/' + ${icon}} + ')'"
               aria-hidden="true"></span>
         <article class="item__card">
             <div>
-                <small><time th:datetime="${i.dataIso}" th:text="${i.data}"></time></small>
-                <h3 th:text="${i.titulo}"></h3>
-                <p th:text="${i.detalhe}"></p>
-                <a th:if="${i.link != null}"
-                   class="btn-resultado"
-                   th:href="@{${i.link}}"
-                   th:attr="aria-label='Abrir ' + ${i.titulo}">
+                <small><time th:datetime="${when}" th:text="${@dateLabels.full(when)}"></time></small>
+                <h3 th:text="${title}"></h3>
+                <p th:text="${detail}"></p>
+                <a class="btn-resultado"
+                   th:href="@{${link}}"
+                   th:attr="aria-label='Abrir ' + ${title}">
                     Abrir <span class="btn-resultado__seta" aria-hidden="true"></span>
                 </a>
             </div>
-            <span class="selo" th:classappend="|selo--${i.cor}|" th:text="${i.status}"></span>
+            <span class="selo">
+                <span class="selo__icone"
+                      th:style="'--icone: url(' + @{'/images/' + ${statusIcon}} + ')'"
+                      aria-hidden="true"></span>
+                <span th:text="${statusLabel}"></span>
+            </span>
         </article>
     </li>
 </th:block>

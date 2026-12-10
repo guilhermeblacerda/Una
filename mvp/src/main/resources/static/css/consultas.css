@@ -87,17 +87,9 @@ body {
   background-color: #FFF0D2;
 }
 
-.appointment__badge-clock {
-  filter: brightness(0) saturate(100%) invert(23%) sepia(42%) saturate(4301%) hue-rotate(37deg) brightness(98%) contrast(101%);
-}
-
 .appointment__badge[data-status="confirmed"] {
   color: #17663F;
   background-color: #DDF3EC;
-}
-
-.appointment__badge-check {
-  filter: brightness(0) saturate(100%) invert(26%) sepia(87%) saturate(373%) hue-rotate(98deg) brightness(98%) contrast(93%);
 }
 
 .appointment__badge[data-status="completed"] {
@@ -110,22 +102,13 @@ body {
   background-color: #FCE8EB;
 }
 
-.appointment__badge-done,
-.appointment__badge-canceled {
-  width: 16px;
-  height: 16px;
-  object-position: -9999px 0;
+.appointment__badge-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
   background-color: currentColor;
-}
-
-.appointment__badge-done {
-  -webkit-mask: url("../images/check.svg") center / contain no-repeat;
-  mask: url("../images/check.svg") center / contain no-repeat;
-}
-
-.appointment__badge-canceled {
-  -webkit-mask: url("../images/x.svg") center / contain no-repeat;
-  mask: url("../images/x.svg") center / contain no-repeat;
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
 }
 
 .appointment__details {
@@ -452,22 +435,4 @@ html[class*="paleta-"] .appointment__badge[data-status="completed"] {
 html[class*="paleta-"] .appointment__badge[data-status="canceled"] {
   color: var(--status-erro);
   background-color: var(--status-erro-bg);
-}
-
-/* Ícones pintados com a cor do texto do selo */
-html[class*="paleta-"] .appointment__badge-clock,
-html[class*="paleta-"] .appointment__badge-check {
-  filter: none;
-  object-position: -9999px 0;
-  background-color: currentColor;
-}
-
-html[class*="paleta-"] .appointment__badge-clock {
-  -webkit-mask: url("../images/clock.svg") center / contain no-repeat;
-  mask: url("../images/clock.svg") center / contain no-repeat;
-}
-
-html[class*="paleta-"] .appointment__badge-check {
-  -webkit-mask: url("../images/check.svg") center / contain no-repeat;
-  mask: url("../images/check.svg") center / contain no-repeat;
 }

@@ -42,6 +42,10 @@ public class DateLabels {
 		return dateTime.format(TIME);
 	}
 
+	public String numericWithTime(LocalDateTime dateTime) {
+		return numeric(dateTime.toLocalDate()) + ", às " + time(dateTime);
+	}
+
 	public String weekdayAndDay(LocalDateTime dateTime) {
 		return dateTime.format(WEEKDAY_AND_DAY);
 	}
