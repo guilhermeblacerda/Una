@@ -1,5 +1,7 @@
 package com.una.mvp.notice;
 
+import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Comparator;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -8,6 +10,9 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.annotation.SessionScope;
+
+import com.una.mvp.appointment.AppointmentSession;
+import com.una.mvp.format.DateLabels;
 
 @Component
 @SessionScope
@@ -18,8 +23,9 @@ public class NoticeSession {
 	private boolean remindSameDay = true;
 	private boolean notifyReferralStage = true;
 	
-	public NoticeSession() {
-		NoticeSeed.initial().forEach(n -> notices.put(n.id(), n));
+	public NoticeSession(AppointmentSession appointments, DateLabels dateLabels) {
+		NoticeSeed.initial(appointments.findNext(LocalDateTime.now(ZoneId.of("America/Recife"))), dateLabels)
+				.forEach(n -> notices.put(n.id(), n));
 	}
 	
 	public List<Notice> getAll(){

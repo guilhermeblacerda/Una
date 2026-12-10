@@ -37,11 +37,7 @@
 							<button class="home-appointment__button" type="submit"><img th:src="@{/images/ok.svg}" alt="">Sim, eu vou</button>
 						</form>
 						<p th:if="${appointmentConfirmed}" class="home-appointment__button" data-listen><img th:src="@{/images/ok.svg}" alt="">Presença confirmada</p>
-						<details class="home-appointment__details">
-							<summary>Ver detalhes</summary>
-							<p>Situação: <strong th:text="${nextAppointment.status().getLabel()}">Agendada</strong></p>
-							<p>Unidade: <span th:text="${nextAppointment.healthUnit().name()}"></span></p>
-						</details>
+						<a class="home-appointment__details" th:href="@{/consultas} + '#consulta-' + ${nextAppointment.id()}">Ver detalhes</a>
 					</div>
 				</div>
 				<div class="home-appointment__empty" th:if="${nextAppointment == null}" data-listen>
@@ -61,15 +57,7 @@
 						<p>Fila de espera: a Secretaria de Saúde está procurando uma vaga.</p>
 					</div>
 					<div class="home-referral__progress" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-					<details class="home-referral__details">
-						<summary>Ver as etapas <img th:src="@{/images/chevron-right.svg}" alt=""></summary>
-						<ol>
-							<li>Solicitação recebida</li>
-							<li aria-current="step"><strong>Fila de espera</strong></li>
-							<li>Agendamento</li>
-							<li>Atendimento</li>
-						</ol>
-					</details>
+					<a class="home-referral__details" th:href="@{/consultas/fila} + '#encaminhamento-cardiologista'">Ver as etapas <img th:src="@{/images/chevron-right.svg}" alt=""></a>
 				</section>
 
 				<a class="home-update home-card" th:href="@{/avisos}" data-listen>

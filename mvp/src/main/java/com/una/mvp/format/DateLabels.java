@@ -12,6 +12,7 @@ public class DateLabels {
 	private static final DateTimeFormatter FULL_DATE = DateTimeFormatter.ofPattern("EEEE, d 'de' MMMM", PT_BR);
 	private static final DateTimeFormatter SHORT_DATE = DateTimeFormatter.ofPattern("d 'de' MMMM", PT_BR);
 	private static final DateTimeFormatter TIME = DateTimeFormatter.ofPattern("H'h'mm");
+	private static final DateTimeFormatter WEEKDAY_AND_DAY = DateTimeFormatter.ofPattern("EEEE '('dd/MM')'", PT_BR);
 
 	public String full(LocalDateTime dateTime) {
 		String date = dateTime.format(FULL_DATE);
@@ -24,5 +25,9 @@ public class DateLabels {
 
 	public String time(LocalDateTime dateTime) {
 		return dateTime.format(TIME);
+	}
+
+	public String weekdayAndDay(LocalDateTime dateTime) {
+		return dateTime.format(WEEKDAY_AND_DAY);
 	}
 }

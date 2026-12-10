@@ -152,7 +152,7 @@
 }
 
 .home-appointment__button,
-.home-appointment__details summary {
+.home-appointment__details {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -181,14 +181,11 @@ button.home-appointment__button:hover {
   background: #edf2ff;
 }
 
-.home-appointment__details summary {
+.home-appointment__details {
   border-color: rgb(255 255 255 / 75%);
   background: rgb(0 36 72 / 23%);
   color: #fff;
-}
-
-.home-appointment__details p {
-  margin-block: 8px 0;
+  text-decoration: none;
 }
 
 .home-appointment :focus-visible {
@@ -293,10 +290,6 @@ a.home-card:hover,
   background: #fff;
 }
 
-.home-referral__details {
-  font-size: var(--home-small);
-}
-
 .home summary {
   list-style: none;
 }
@@ -305,24 +298,22 @@ a.home-card:hover,
   display: none;
 }
 
-.home-referral__details summary {
+.home-referral__details {
   display: flex;
+  font-size: var(--home-small);
   align-items: center;
   gap: 7px;
   font-weight: 600;
+  color: inherit;
+  text-decoration: none;
 }
 
-.home-referral__details summary img {
+.home-referral__details img {
   width: 0.6em;
 }
 
-.home-referral__details[open] summary img,
 .home-exam[open] .home-update__arrow {
   transform: rotate(90deg);
-}
-
-.home-referral__details ol {
-  margin: 8px 0 0 1.4em;
 }
 
 .home-update {

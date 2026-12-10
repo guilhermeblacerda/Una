@@ -18,7 +18,7 @@ public final class AppointmentSeed {
 
     	return List.of(
     			new Appointment(AppointmentType.CONSULTATION, "Clínico geral", "Dra. Ana Lúcia",
-    					today.plusDays(3).atTime(8, 30), USF_CASA_AMARELA,
+    					today.plusDays(1).atTime(8, 30), USF_CASA_AMARELA,
     					AppointmentStatus.SCHEDULED,
     					List.of("Leve documento com foto e o cartão do SUS.",
     							"Leve a lista ou as caixas dos remédios que você toma.",
