@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<th:block th:replace="~{fragments/head :: common}"></th:block>
+	<link rel="stylesheet" th:href="@{/css/em-breve.css}">
+	<title>Em breve · UNA</title>
+</head>
+<body>
+<th:block th:replace="~{fragments/header :: header}"></th:block>
+<main class="coming-soon">
+	<th:block th:replace="~{fragments/page-top :: pageTop(
+			title=${secao != null and !#strings.isEmpty(secao)} ? ${secao} : 'Em breve',
+			subtitle='Esta parte do UNA ainda está sendo construída.',
+			back='javascript:history.back()',
+			actions=~{fragments/page-top :: listen})}"></th:block>
+
+	<section class="coming-soon__card" data-listen>
+		<img class="coming-soon__icon" th:src="@{/images/clock.svg}" alt="">
+		<h2 class="coming-soon__title">Em breve</h2>
+		<p class="coming-soon__text">Esta seção está em desenvolvimento. Enquanto isso, você pode continuar usando as outras partes do UNA.</p>
+		<a class="coming-soon__button" th:href="@{/}">Voltar para o início</a>
+	</section>
+</main>
+<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+<script th:src="@{/js/listen.js}"></script>
+</body>
+</html>

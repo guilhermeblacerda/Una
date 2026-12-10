@@ -9,9 +9,9 @@
 						<p class="footer__description">Sua jornada de saúde, organizada.</p>
 					</div>
 					<div class="footer__socials">
-						<a class="footer__socials-link"><img th:src="@{/images/instagram.svg}" alt="Instagram" class="footer__social-icon"></a>
-						<a class="footer__socials-link"><img th:src="@{/images/tiktok.svg}" alt="TikTok" class="footer__social-icon"></a>
-						<a class="footer__socials-link"><img th:src="@{/images/twitter.svg}" alt="X (antigo Twitter)" class="footer__social-icon"></a>
+						<a class="footer__socials-link" th:href="@{/em-breve(secao='Instagram do UNA')}"><img th:src="@{/images/instagram.svg}" alt="Instagram" class="footer__social-icon"></a>
+						<a class="footer__socials-link" th:href="@{/em-breve(secao='TikTok do UNA')}"><img th:src="@{/images/tiktok.svg}" alt="TikTok" class="footer__social-icon"></a>
+						<a class="footer__socials-link" th:href="@{/em-breve(secao='X do UNA')}"><img th:src="@{/images/twitter.svg}" alt="X (antigo Twitter)" class="footer__social-icon"></a>
 					</div>
 				</div>
 				<div class="footer__nav">
@@ -28,20 +28,19 @@
 					<div class="footer__column">
 						<span class="footer__title"><strong>UNA</strong></span>
 						<ul class="footer__list">
-							<li class="footer__item"><a class="footer__link">Sobre o UNA</a></li>
-							<li class="footer__item"><a class="footer__link">Ajuda e FAQ</a></li>
-							<li class="footer__item"><a class="footer__link">Privacidade</a></li>
-							<li class="footer__item"><a class="footer__link">Termos de uso</a></li>
-							<li class="footer__item"><a class="footer__link">Busca</a></li>
+							<li class="footer__item"><a th:href="@{/em-breve(secao='Sobre o UNA')}" class="footer__link">Sobre o UNA</a></li>
+							<li class="footer__item"><a th:href="@{/em-breve(secao='Ajuda e FAQ')}" class="footer__link">Ajuda e FAQ</a></li>
+							<li class="footer__item"><a th:href="@{/em-breve(secao='Privacidade')}" class="footer__link">Privacidade</a></li>
+							<li class="footer__item"><a th:href="@{/em-breve(secao='Termos de uso')}" class="footer__link">Termos de uso</a></li>
+							<li class="footer__item"><a th:href="@{/em-breve(secao='Busca')}" class="footer__link">Busca</a></li>
 						</ul>
 					</div>
 					<div class="footer__column">
 						<span class="footer__title"><strong>CONTATO</strong></span>
 						<ul class="footer__list">
-							<li class="footer__item"><a href="mailto:contato@una.com.br" class="footer__link">contato@una.com.br</a></li>
-							<li class="footer__item"><a class="footer__link">Recife, Pernambuco</a></li>
-							<li class="footer__item"><a class="footer__link">Central de ajuda</a></li>
-							<li class="footer__item"><a class="footer__link">Denunciar conteúdo</a></li>
+							<li class="footer__item"><span class="footer__link">Recife, Pernambuco</span></li>
+							<li class="footer__item"><a th:href="@{/em-breve(secao='Central de ajuda')}" class="footer__link">Central de ajuda</a></li>
+							<li class="footer__item"><a th:href="@{/em-breve(secao='Denunciar conteúdo')}" class="footer__link">Denunciar conteúdo</a></li>
 						</ul>
 					</div>
 				</div>

@@ -89,7 +89,7 @@
           </form>
         </div>
         <p class="note" style="margin-bottom:24px" data-listen>Ao alternar, você verá os dados do familiar. Suas preferências pessoais não serão alteradas.</p>
-        <a class="btn btn--out" th:href="@{/familiares}">Gerenciar familiares</a>
+        <a class="btn btn--out" th:href="@{/em-breve(secao='Familiares')}">Gerenciar familiares</a>
       </section>
 
       <section class="card">
@@ -98,9 +98,9 @@
           <p class="card__desc" style="margin-bottom:20px">Consulte como seus dados são tratados ou faça uma solicitação sobre eles.</p>
         </div>
         <div class="links">
-          <a th:href="@{/privacidade}">Ler política de privacidade →</a>
-          <a th:href="@{/privacidade/acesso}">Solicitar acesso aos meus dados →</a>
-          <a th:href="@{/privacidade/dpo}">Falar com o encarregado (DPO) →</a>
+          <a th:href="@{/em-breve(secao='Política de privacidade')}">Ler política de privacidade →</a>
+          <a th:href="@{/em-breve(secao='Acesso aos seus dados')}">Solicitar acesso aos meus dados →</a>
+          <a th:href="@{/em-breve(secao='Encarregado de dados (DPO)')}">Falar com o encarregado (DPO) →</a>
         </div>
       </section>
     </aside>

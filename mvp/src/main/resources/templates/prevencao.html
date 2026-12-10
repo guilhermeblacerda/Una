@@ -33,7 +33,7 @@
 							<div class="campaign__item"><dt>Para quem</dt><dd th:text="${c.paraQuem()}"></dd></div>
 							<div class="campaign__item"><dt>Onde</dt><dd th:text="${c.onde()}"></dd></div>
 						</dl>
-						<a href="#" class="campaign__button">Ver detalhes da campanha</a>
+						<a th:href="@{/em-breve(secao='Detalhes da campanha')}" class="campaign__button">Ver detalhes da campanha</a>
 					</article>
 				</div>
 			</section>
