@@ -354,3 +354,82 @@
   border-color: #1E3578;
   box-shadow: 0 0 0 3px rgba(30, 53, 120, 0.2);
 }
+
+/* consultas.css | http://localhost:8080/css/consultas.css */
+
+@media (max-width: 320px) {
+  .appointments__tabs {
+    width: auto;
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 320px) {
+  .appointments__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 320px) {
+  .appointments__tab {
+    padding: 0;
+  }
+}
+
+.appointments__tab {
+  /* padding: 5px 80px; */
+}
+
+@media (max-width: 320px) {
+  .appointments__tabs {
+    width: auto;
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 320px) {
+  .appointments {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 920px) {
+  .appointments {
+    /* padding: 32px; */
+  }
+}
+
+@media (max-width: 920px) {
+  .appointments__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 920px) {
+  .appointments__tabs {
+    width: auto;
+    justify-content: space-evenly;
+  }
+}
+
+@media (max-width: 920px) {
+  .appointments__tab {
+    align-self: stretch;
+  }
+}
+
+@media (max-width: 920px) {
+  .appointments__tab {
+    flex: 1;
+  }
+}
+
+.appointments__tab {
+  padding: 5px 80px;
+}
+
+@media (max-width: 920px) {
+  .appointments__tab {
+    padding: 0;
+  }
+}
