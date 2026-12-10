@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<meta charset="UTF-8"/>
+	<title th:text="|Receita · ${appointment.specialty()}|">Receita</title>
+	<style>
+		@page {
+			size: A4;
+			margin: 24mm 20mm;
+		}
+
+		body {
+			font-family: Helvetica, Arial, sans-serif;
+			font-size: 11pt;
+			color: #1E293B;
+		}
+
+		.document__header {
+			padding-bottom: 12pt;
+			border-bottom: 2pt solid #1E3578;
+		}
+
+		.document__brand {
+			margin: 0;
+			font-size: 10pt;
+			font-weight: bold;
+			letter-spacing: 1pt;
+			color: #1E3578;
+		}
+
+		.document__title {
+			margin: 4pt 0 0;
+			font-size: 20pt;
+			color: #1E3578;
+		}
+
+		.document__info {
+			width: 100%;
+			margin: 16pt 0;
+			border-collapse: collapse;
+		}
+
+		.document__info td {
+			padding: 4pt 0;
+			vertical-align: top;
+		}
+
+		.document__label {
+			display: block;
+			font-size: 8pt;
+			text-transform: uppercase;
+			color: #737373;
+		}
+
+		.document__section-title {
+			margin: 8pt 0;
+			font-size: 13pt;
+			color: #1E3578;
+		}
+
+		.medication {
+			margin-bottom: 12pt;
+			padding: 10pt 12pt;
+			border: 1pt solid #E3DDCC;
+			border-radius: 6pt;
+			page-break-inside: avoid;
+		}
+
+		.medication__name {
+			margin: 0;
+			font-size: 12pt;
+			color: #1E3578;
+		}
+
+		.medication__dosage {
+			margin: 2pt 0 8pt;
+			color: #737373;
+		}
+
+		.medication__usage {
+			margin: 0 0 8pt;
+		}
+
+		.medication__details {
+			width: 100%;
+			border-collapse: collapse;
+		}
+
+		.medication__details td {
+			width: 33%;
+			vertical-align: top;
+		}
+
+		.document__signature {
+			margin-top: 48pt;
+			width: 60%;
+			padding-top: 6pt;
+			border-top: 1pt solid #1E293B;
+		}
+
+		.document__note {
+			margin-top: 32pt;
+			font-size: 8pt;
+			color: #737373;
+		}
+	</style>
+</head>
+<body th:with="p=${appointment.prescription()}">
+	<div class="document__header">
+		<p class="document__brand">UNA · SAÚDE PÚBLICA DO RECIFE</p>
+		<h1 class="document__title">Receita médica</h1>
+	</div>
+
+	<table class="document__info">
+		<tr>
+			<td>
+				<span class="document__label">Paciente</span>
+				<span th:text="${patientName}">Maria José da Silva</span>
+			</td>
+			<td>
+				<span class="document__label">Emitida em</span>
+				<span th:text="${dates.numeric(p.issuedAt())}">20/11/2026</span>
+			</td>
+		</tr>
+		<tr>
+			<td>
+				<span class="document__label">Profissional</span>
+				<span th:text="|${appointment.professional()} · ${appointment.specialty()}|">Dra. Ana Lúcia · Clínico geral</span>
+			</td>
+			<td>
+				<span class="document__label">Unidade</span>
+				<span th:text="${appointment.healthUnit().name()}">USF Casa Amarela</span>
+				<br/>
+				<span th:text="${appointment.healthUnit().address()}">Rua das Mangueiras, 120 · Casa Amarela</span>
+			</td>
+		</tr>
+	</table>
+
+	<h2 class="document__section-title">Medicamentos prescritos</h2>
+
+	<div class="medication" th:each="m, i : ${p.medications()}">
+		<h3 class="medication__name" th:text="|${i.count}. ${m.name()}|">1. Losartana potássica</h3>
+		<p class="medication__dosage" th:text="|${m.dosage()} · ${m.form()}|">50 mg · Comprimido</p>
+		<p class="medication__usage" th:text="${m.instructions()}">Tomar 1 comprimido ao dia, no mesmo horário.</p>
+		<table class="medication__details">
+			<tr>
+				<td>
+					<span class="document__label">Duração do tratamento</span>
+					<span th:text="${m.duration()}">Uso contínuo</span>
+				</td>
+				<td>
+					<span class="document__label">Quantidade prescrita</span>
+					<span th:text="${m.quantity()}">30 comprimidos</span>
+				</td>
+				<td>
+					<span class="document__label">Via de administração</span>
+					<span th:text="${m.route()}">Oral</span>
+				</td>
+			</tr>
+		</table>
+	</div>
+
+	<p class="document__signature" th:text="${appointment.professional()}">Dra. Ana Lúcia</p>
+
+	<p class="document__note">Dados ilustrativos. Não utilizar como prescrição médica. Documento gerado pelo UNA.</p>
+</body>
+</html>

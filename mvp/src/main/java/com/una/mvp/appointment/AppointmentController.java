@@ -1,16 +1,24 @@
 package com.una.mvp.appointment;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.ZoneId;
 
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
+
+import com.una.mvp.session.UserSession;
 
 @Controller
 @RequestMapping("/consultas")
@@ -18,9 +26,13 @@ public class AppointmentController {
 	private static final ZoneId RECIFE = ZoneId.of("America/Recife");
 
 	private final AppointmentSession appointments;
+	private final PrescriptionPdf prescriptionPdf;
+	private final UserSession user;
 
-	public AppointmentController(AppointmentSession appointments) {
+	public AppointmentController(AppointmentSession appointments, PrescriptionPdf prescriptionPdf, UserSession user) {
 		this.appointments = appointments;
+		this.prescriptionPdf = prescriptionPdf;
+		this.user = user;
 	}
 
 	@GetMapping({"", "/{tab:fila|anteriores}"})
@@ -37,6 +49,21 @@ public class AppointmentController {
 				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
 		model.addAttribute("appointment", appointment);
 		return "receita";
+	}
+
+	@GetMapping("/{id}/receita/pdf")
+	public ResponseEntity<byte[]> prescriptionPdf(@PathVariable long id,
+			@RequestParam(defaultValue = "false") boolean baixar) throws IOException {
+		Appointment appointment = appointments.findWithPrescription(id)
+				.orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+		byte[] pdf = prescriptionPdf.render(appointment, user.getName());
+		ContentDisposition disposition = (baixar ? ContentDisposition.attachment() : ContentDisposition.inline())
+				.filename("receita-" + appointment.prescription().issuedAt() + ".pdf")
+				.build();
+		return ResponseEntity.ok()
+				.contentType(MediaType.APPLICATION_PDF)
+				.header(HttpHeaders.CONTENT_DISPOSITION, disposition.toString())
+				.body(pdf);
 	}
 
 	@PostMapping("/{id}/confirmar")
