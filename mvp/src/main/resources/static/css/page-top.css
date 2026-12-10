@@ -1,6 +1,7 @@
 .page-top {
   display: flex;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: 12px;
 }
 .page-top__intro {
   display: flex;
@@ -16,15 +17,23 @@
   color: var(--primary-color);
 }
 .page-top__title {
+  font-size: clamp(2rem, 1.854rem + 0.624vw, 2.375rem);
   color: var(--primary-color);
 }
+.page-top__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+}
 .page-top__subtitle {
+  font-size: 1rem;
   color: #737373;
 }
 .page-top__actions {
-  align-self: flex-end;
   display: flex;
   gap: 8px;
+  margin-left: auto;
 }
 .page-top__listen {
   display: inline-flex;
@@ -58,14 +67,4 @@
 .page-top__listen:focus-visible {
   outline: 2px solid var(--primary-color);
   outline-offset: 2px;
-}
-
-@media (max-width: 768px) {
-  .page-top {
-    flex-direction: column;
-    gap: 16px;
-  }
-  .page-top__actions {
-    align-self: flex-start;
-  }
 }
