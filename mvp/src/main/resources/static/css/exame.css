@@ -132,3 +132,12 @@ h1 { font-size: 1.9rem; font-weight: 600; color: var(--navy); line-height: 1.15;
   .grade { grid-template-columns: 1fr; }
   .exame-card { box-shadow: none; }
 }
+/* ---------- Perfis de daltonismo (tela Letras e cores) ---------- */
+/* Só vale quando um perfil está ativo; no padrão, as cores acima continuam iguais. */
+
+html[class*="paleta-"] {
+  --verde: var(--status-ok);
+  --verde-fundo: var(--status-ok-bg);
+  --alerta: var(--status-atencao);
+  --alerta-fundo: var(--status-atencao-bg);
+}

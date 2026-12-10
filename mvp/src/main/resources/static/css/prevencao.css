@@ -333,3 +333,19 @@
     align-self: center;
   }
 }
+
+/* ---------- Perfis de daltonismo (tela Letras e cores) ---------- */
+/* Só vale quando um perfil está ativo; no padrão, as cores acima continuam iguais. */
+
+html[class*="paleta-"] .calendar__status--ok {
+  background: var(--status-ok-bg);
+  color: var(--status-ok);
+}
+
+html[class*="paleta-"] .reminder__status--ok {
+  color: var(--status-ok);
+}
+
+html[class*="paleta-"] .reminder__status--error {
+  color: var(--status-erro);
+}
