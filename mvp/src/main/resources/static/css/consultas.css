@@ -100,6 +100,34 @@ body {
   filter: brightness(0) saturate(100%) invert(26%) sepia(87%) saturate(373%) hue-rotate(98deg) brightness(98%) contrast(93%);
 }
 
+.appointment__badge[data-status="completed"] {
+  color: #46526B;
+  background-color: #E8EBF0;
+}
+
+.appointment__badge[data-status="canceled"] {
+  color: #B42335;
+  background-color: #FCE8EB;
+}
+
+.appointment__badge-done,
+.appointment__badge-canceled {
+  width: 16px;
+  height: 16px;
+  object-position: -9999px 0;
+  background-color: currentColor;
+}
+
+.appointment__badge-done {
+  -webkit-mask: url("../images/check.svg") center / contain no-repeat;
+  mask: url("../images/check.svg") center / contain no-repeat;
+}
+
+.appointment__badge-canceled {
+  -webkit-mask: url("../images/x.svg") center / contain no-repeat;
+  mask: url("../images/x.svg") center / contain no-repeat;
+}
+
 .appointment__details {
   display: flex;
   flex-direction: column;
@@ -108,6 +136,7 @@ body {
 
 .appointment__detail {
   display: flex;
+  align-items: center;
   gap: 12px;
 }
 
@@ -362,70 +391,43 @@ body {
   box-shadow: 0 0 0 3px rgba(30, 53, 120, 0.2);
 }
 
-@media (max-width: 320px) {
-  .appointments__tabs {
-    width: auto;
-    align-self: stretch;
-  }
-}
-
-@media (max-width: 320px) {
-  .appointments__grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 320px) {
-  .appointments__tab {
-    padding: 0;
-  }
-}
-
-@media (max-width: 320px) {
-  .appointments__tabs {
-    width: auto;
-    align-self: stretch;
-  }
-}
-
-@media (max-width: 320px) {
-  .appointments {
-    padding: 32px;
-  }
-}
-
-@media (max-width: 920px) {
-  .appointments__grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 @media (max-width: 920px) {
   .appointments__tabs {
     width: auto;
-    justify-content: space-evenly;
   }
-}
 
-@media (max-width: 920px) {
-  .appointments__tab {
-    align-self: stretch;
-  }
-}
-
-@media (max-width: 920px) {
   .appointments__tab {
     flex: 1;
+    padding: 6px 8px;
+  }
+
+  .appointments__grid {
+    display: flex;
+    flex-direction: column;
   }
 }
 
-.appointments__tab {
-  padding: 5px 80px;
-}
+@media (max-width: 768px) {
+  .appointments {
+    padding: 24px 16px 40px;
+  }
 
-@media (max-width: 920px) {
-  .appointments__tab {
-    padding: 0;
+  .appointments__grid {
+    padding: 8px 0;
+  }
+
+  .appointments__tab-title,
+  .appointments__tab-count {
+    white-space: nowrap;
+  }
+
+  .appointment__meta {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .appointment__badge {
+    white-space: nowrap;
   }
 }
 
@@ -440,6 +442,16 @@ html[class*="paleta-"] .appointment__badge {
 html[class*="paleta-"] .appointment__badge[data-status="confirmed"] {
   color: var(--status-ok);
   background-color: var(--status-ok-bg);
+}
+
+html[class*="paleta-"] .appointment__badge[data-status="completed"] {
+  color: #46526B;
+  background-color: #E8EBF0;
+}
+
+html[class*="paleta-"] .appointment__badge[data-status="canceled"] {
+  color: var(--status-erro);
+  background-color: var(--status-erro-bg);
 }
 
 /* Ícones pintados com a cor do texto do selo */

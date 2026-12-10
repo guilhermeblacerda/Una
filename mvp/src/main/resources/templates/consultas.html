@@ -24,7 +24,8 @@
 		<a th:href="@{/consultas/fila}" class="appointments__tab"
 		   th:attr="aria-current=${tab == 'fila'} ? 'page' : null">
 			<strong class="appointments__tab-title">Na fila</strong>
-			<span class="appointments__tab-count">1 item</span>
+			<span class="appointments__tab-count"
+				  th:text="${referrals.size()} + (${referrals.size() == 1} ? ' item' : ' itens')">1 item</span>
 		</a>
 		<a th:href="@{/consultas/anteriores}" class="appointments__tab"
 		   th:attr="aria-current=${tab == 'anteriores'} ? 'page' : null">
@@ -115,9 +116,10 @@
 	</th:block>
 
 	<th:block th:if="${tab == 'fila'}">
-		<ul class="appointments__grid">
-			<li>
-				<article class="appointment" data-listen id="encaminhamento-cardiologista">
+		<p class="appointments__empty" th:if="${referrals.isEmpty()}">Você não tem encaminhamentos na fila.</p>
+		<ul class="appointments__grid" th:unless="${referrals.isEmpty()}">
+			<li th:each="r : ${referrals}">
+				<article class="appointment" data-listen th:id="|encaminhamento-${r.slug()}|">
 					<header class="appointment__header">
 						<div class="appointment__meta">
 								<span class="appointment__type">
@@ -126,70 +128,57 @@
 								</span>
 							<span class="appointment__badge" data-status="waiting">
 									<img class="appointment__badge-clock" th:src="@{/images/clock.svg}" alt="">
-									<span>Etapa 2 de 4</span>
+									<span th:text="|Etapa ${r.stage().number} de ${stages.length}|">Etapa 2 de 4</span>
 								</span>
 						</div>
 						<div class="appointment__heading">
-							<h2 class="appointment__title">Cardiologista</h2>
-							<p class="appointment__subtitle">Avaliar o coração · pedido por Dra. Ana Lúcia em 9 de outubro</p>
+							<h2 class="appointment__title" th:text="${r.specialty()}">Cardiologista</h2>
+							<p class="appointment__subtitle"
+							   th:text="|${r.reason()} · pedido por ${r.requestedBy()} em ${@dateLabels.shortDate(r.requestedAt())}|">Avaliar o coração · pedido por Dra. Ana Lúcia em 9 de outubro</p>
 						</div>
 					</header>
 
 					<div class="appointment__progress" aria-hidden="true">
-						<span class="appointment__progress-bar appointment__progress-bar--done"></span>
-						<span class="appointment__progress-bar appointment__progress-bar--current"></span>
-						<span class="appointment__progress-bar"></span>
-						<span class="appointment__progress-bar"></span>
+						<span th:each="s : ${stages}" class="appointment__progress-bar"
+							  th:classappend="${r.isDone(s)} ? 'appointment\_\_progress-bar--done' : (${r.isCurrent(s)} ? 'appointment\_\_progress-bar--current')"></span>
 					</div>
 
 					<ol class="appointment__steps">
-						<li class="appointment__step appointment__step--done">
-							<span class="appointment__step-marker"><img th:src="@{/images/check.svg}" alt=""></span>
+						<li th:each="s : ${stages}" class="appointment__step"
+							th:classappend="${r.isDone(s)} ? 'appointment\_\_step--done' : (${r.isCurrent(s)} ? 'appointment\_\_step--current')"
+							th:attr="aria-current=${r.isCurrent(s)} ? 'step' : null">
+							<span class="appointment__step-marker">
+								<img th:if="${r.isDone(s)}" th:src="@{/images/check.svg}" alt="">
+								<th:block th:unless="${r.isDone(s)}" th:text="${s.number}">2</th:block>
+							</span>
 							<div class="appointment__step-info">
-								<strong class="appointment__step-title">Pedido do médico</strong>
-								<p class="appointment__step-text">A médica pediu a consulta com o especialista.</p>
-							</div>
-						</li>
-						<li class="appointment__step appointment__step--current" aria-current="step">
-							<span class="appointment__step-marker">2</span>
-							<div class="appointment__step-info">
-								<strong class="appointment__step-title">Fila de espera</strong>
-								<p class="appointment__step-text">A Secretaria de Saúde está procurando uma vaga.</p>
-								<span class="appointment__step-here">Você está aqui</span>
-							</div>
-						</li>
-						<li class="appointment__step">
-							<span class="appointment__step-marker">3</span>
-							<div class="appointment__step-info">
-								<strong class="appointment__step-title">Vaga encontrada</strong>
-								<p class="appointment__step-text">A vaga existe. Falta marcar dia e hora.</p>
-							</div>
-						</li>
-						<li class="appointment__step">
-							<span class="appointment__step-marker">4</span>
-							<div class="appointment__step-info">
-								<strong class="appointment__step-title">Consulta marcada</strong>
-								<p class="appointment__step-text">Dia, hora e local definidos.</p>
+								<strong class="appointment__step-title" th:text="${s.title}">Fila de espera</strong>
+								<p class="appointment__step-text" th:text="${s.text}">A Secretaria de Saúde está procurando uma vaga.</p>
+								<span class="appointment__step-here" th:if="${r.isCurrent(s)}">Você está aqui</span>
 							</div>
 						</li>
 					</ol>
 
 					<div class="appointment__note">
 						<strong class="appointment__note-title">Você não precisa fazer nada agora.</strong>
-						<p class="appointment__note-text">Tempo de espera: cerca de 45 dias (estimativa).</p>
+						<p class="appointment__note-text" th:text="|Tempo de espera: ${r.estimatedWait()} (estimativa).|">Tempo de espera: cerca de 45 dias (estimativa).</p>
 					</div>
 
 					<div class="appointment__notify">
 						<div class="appointment__notify-info">
 							<strong class="appointment__notify-title">Me avisar quando houver vaga</strong>
-							<p class="appointment__notify-text" id="notify-cardiologista">Você recebe um aviso no celular.</p>
+							<p class="appointment__notify-text" th:id="|notify-${r.slug()}|">Você recebe um aviso no celular.</p>
 						</div>
-						<button type="button" class="switch switch--on" role="switch" aria-checked="true"
-								aria-label="Me avisar quando houver vaga"
-								aria-describedby="notify-cardiologista">
-							<span class="switch__track"><span class="switch__thumb"></span></span>
-							<strong class="switch__label">Ligado</strong>
-						</button>
+						<form th:action="@{/consultas/encaminhamentos/{id}/notificacao(id=${r.id()})}" method="post">
+							<input type="hidden" name="on" th:value="${!r.notification()}">
+							<button type="submit" class="switch" role="switch"
+									aria-label="Me avisar quando houver vaga"
+									th:attr="aria-checked=${r.notification()}, aria-describedby=|notify-${r.slug()}|"
+									th:classappend="${r.notification()} ? 'switch--on'">
+								<span class="switch__track"><span class="switch__thumb"></span></span>
+								<strong class="switch__label" th:text="${r.notification()} ? 'Ligado' : 'Desligado'">Ligado</strong>
+							</button>
+						</form>
 					</div>
 				</article>
 			</li>
@@ -207,8 +196,11 @@
 									<img th:src="@{'/images/' + ${a.type().icon}}" alt="">
 									<span th:text="${a.type().label}">Consulta</span>
 								</span>
-							<span class="appointment__badge" th:data-status="${#strings.toLowerCase(a.status().name())}"
-								  th:text="${a.status().label}">Atendimento feito</span>
+							<span class="appointment__badge" th:data-status="${#strings.toLowerCase(a.status().name())}">
+									<img th:if="${a.status().name() == 'COMPLETED'}" class="appointment__badge-done" th:src="@{/images/check.svg}" alt="">
+									<img th:if="${a.status().name() == 'CANCELED'}" class="appointment__badge-canceled" th:src="@{/images/x.svg}" alt="">
+									<span th:text="${a.status().label}">Atendimento feito</span>
+								</span>
 						</div>
 						<div class="appointment__heading">
 							<h2 class="appointment__title" th:text="${a.specialty()}">Clínico geral</h2>
@@ -227,5 +219,6 @@
 </main>
 <th:block th:replace="~{fragments/footer :: footer}"></th:block>
 <script th:src="@{/js/listen.js}"></script>
+<script th:src="@{/js/consultas.js}"></script>
 </body>
 </html>
