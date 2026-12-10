@@ -26,6 +26,10 @@ public class DateLabels {
 		return dateTime.format(SHORT_DATE);
 	}
 
+	public String shortDate(LocalDate date) {
+		return date.format(SHORT_DATE);
+	}
+
 	public String dateWithYear(LocalDateTime dateTime) {
 		return dateTime.format(DATE_WITH_YEAR);
 	}

@@ -26,11 +26,14 @@ public class AppointmentController {
 	private static final ZoneId RECIFE = ZoneId.of("America/Recife");
 
 	private final AppointmentSession appointments;
+	private final ReferralSession referrals;
 	private final PrescriptionPdf prescriptionPdf;
 	private final UserSession user;
 
-	public AppointmentController(AppointmentSession appointments, PrescriptionPdf prescriptionPdf, UserSession user) {
+	public AppointmentController(AppointmentSession appointments, ReferralSession referrals,
+			PrescriptionPdf prescriptionPdf, UserSession user) {
 		this.appointments = appointments;
+		this.referrals = referrals;
 		this.prescriptionPdf = prescriptionPdf;
 		this.user = user;
 	}
@@ -40,6 +43,8 @@ public class AppointmentController {
 		model.addAttribute("tab", tab == null ? "marcadas" : tab);
 		model.addAttribute("upcoming", appointments.upcoming());
 		model.addAttribute("past", appointments.past());
+		model.addAttribute("referrals", referrals.getAll());
+		model.addAttribute("stages", ReferralStage.values());
 		return "consultas";
 	}
 
@@ -76,6 +81,18 @@ public class AppointmentController {
 	public String cancel(@PathVariable long id) {
 		appointments.cancel(id);
 		return "redirect:/consultas";
+	}
+
+	@PostMapping("/encaminhamentos/{id}/notificacao")
+	public String setNotification(@PathVariable long id, @RequestParam boolean on) {
+		referrals.setNotification(id, on);
+		return "redirect:/consultas/fila";
+	}
+
+	@PostMapping(value = "/encaminhamentos/{id}/notificacao", produces = MediaType.APPLICATION_JSON_VALUE)
+	public ResponseEntity<Void> setNotificationJson(@PathVariable long id, @RequestParam boolean on) {
+		referrals.setNotification(id, on);
+		return ResponseEntity.noContent().build();
 	}
 
 }
