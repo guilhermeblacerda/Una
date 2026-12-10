@@ -2,13 +2,133 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
 	<th:block th:replace="~{fragments/head :: common}"></th:block>
-	<title>Consultas</title>
+	<link rel="stylesheet" th:href="@{/css/receita.css}">
+	<title>Receita · UNA</title>
 </head>
 <body>
 	<th:block th:replace="~{fragments/header :: header}"></th:block>
-	<main>
-		
+	<main class="prescription" th:with="p=${appointment.prescription()}, count=${appointment.prescription().medications().size()}">
+		<th:block th:replace="~{fragments/page-top :: pageTop(
+			title='Receitas e medicamentos',
+			subtitle='Veja o que foi prescrito na sua consulta e acesse a receita completa.',
+			back=@{/consultas/anteriores},
+			actions=~{fragments/page-top :: listen})}"></th:block>
+
+		<section class="prescription__summary" aria-labelledby="prescription-appointment" data-listen>
+			<div class="prescription__appointment">
+				<img class="prescription__appointment-icon" th:src="@{/images/calendar.svg}" alt="">
+				<div class="prescription__appointment-info">
+					<h2 class="prescription__appointment-title" id="prescription-appointment"
+						th:text="|Consulta com ${#strings.toLowerCase(appointment.specialty())}|">Consulta com clínico geral</h2>
+					<p class="prescription__appointment-when"
+						th:text="|${@dateLabels.dateWithYear(appointment.dateTime())}, às ${@dateLabels.time(appointment.dateTime())} · ${appointment.healthUnit().name()}|">20 de novembro de 2026, às 8h30 · USF Casa Amarela</p>
+					<p class="prescription__appointment-people"
+						th:text="|${appointment.professional()} · Paciente: ${user.firstName}|">Dra. Ana Lúcia · Paciente: Maria</p>
+				</div>
+			</div>
+			<div class="prescription__status">
+				<span class="prescription__badge">Receita disponível</span>
+				<p class="prescription__issued" th:text="|Emitida em ${@dateLabels.numeric(p.issuedAt())}|">Emitida em 20/11/2026</p>
+				<p class="prescription__origin" th:text="|Consulta anterior · ${appointment.status().label}|">Consulta anterior · Atendimento feito</p>
+			</div>
+		</section>
+
+		<div class="prescription__layout">
+			<section class="prescription__medications" aria-labelledby="prescription-medications">
+				<div class="prescription__heading" data-listen>
+					<h2 class="prescription__title" id="prescription-medications">Medicamentos prescritos</h2>
+					<p class="prescription__subtitle"
+						th:text="|${count} ${count == 1 ? 'medicamento' : 'medicamentos'} nesta receita. Confira como usar cada um.|">2 medicamentos nesta receita. Confira como usar cada um.</p>
+				</div>
+
+				<ol class="prescription__list">
+					<li th:each="m, i : ${p.medications()}">
+						<article class="medication" data-listen>
+							<header class="medication__header">
+								<span class="medication__number" th:text="${i.count}">1</span>
+								<div class="medication__heading">
+									<h3 class="medication__name" th:text="${m.name()}">Losartana potássica</h3>
+									<p class="medication__dosage" th:text="|${m.dosage()} · ${m.form()}|">50 mg · Comprimido</p>
+								</div>
+							</header>
+
+							<div class="medication__usage">
+								<h4 class="medication__usage-title">Como tomar</h4>
+								<p class="medication__usage-text" th:text="${m.instructions()}">Tomar 1 comprimido ao dia, no mesmo horário.</p>
+							</div>
+
+							<dl class="medication__details">
+								<div class="medication__detail">
+									<dt class="medication__detail-label">Duração do tratamento</dt>
+									<dd class="medication__detail-value" th:text="${m.duration()}">Uso contínuo</dd>
+								</div>
+								<div class="medication__detail">
+									<dt class="medication__detail-label">Quantidade prescrita</dt>
+									<dd class="medication__detail-value" th:text="${m.quantity()}">30 comprimidos</dd>
+								</div>
+								<div class="medication__detail">
+									<dt class="medication__detail-label">Via de administração</dt>
+									<dd class="medication__detail-value" th:text="${m.route()}">Oral</dd>
+								</div>
+							</dl>
+						</article>
+					</li>
+				</ol>
+
+				<div class="prescription__notes">
+					<p>Dados ilustrativos. Não utilizar como prescrição médica.</p>
+					<p>A receita completa reúne as orientações registradas pelo profissional na consulta.</p>
+				</div>
+			</section>
+
+			<aside class="prescription__side">
+				<section class="prescription__card" aria-labelledby="prescription-document" data-listen>
+					<h2 class="prescription__card-title" id="prescription-document">
+						<img th:src="@{/images/document.svg}" alt="">Sua receita
+					</h2>
+					<h3 class="prescription__document-title">Receita médica</h3>
+					<p class="prescription__document-text">Documento emitido nesta consulta com os medicamentos e as orientações do médico.</p>
+					<p class="prescription__document-meta"
+						th:text="|${@dateLabels.numeric(p.issuedAt())} · ${count} ${count == 1 ? 'medicamento' : 'medicamentos'}|">20/11/2026 · 2 medicamentos</p>
+					<div class="prescription__actions">
+						<a class="prescription__button prescription__button--primary"
+							th:href="@{/consultas/{id}/receita/pdf(id=${appointment.id()}, baixar=true)}">Baixar receita em PDF</a>
+						<a class="prescription__button prescription__button--secondary" target="_blank"
+							th:href="@{/consultas/{id}/receita/pdf(id=${appointment.id()})}">Imprimir receita</a>
+					</div>
+					<p class="prescription__document-note">Confira a validade e as informações no documento completo.</p>
+				</section>
+
+				<section class="prescription__card" aria-labelledby="prescription-tips" data-listen>
+					<h2 class="prescription__card-title" id="prescription-tips">
+						<img th:src="@{/images/clipboard.svg}" alt="">Antes de tomar
+					</h2>
+					<ul class="prescription__tips">
+						<li class="prescription__tip">
+							<h3 class="prescription__tip-title">Siga a receita</h3>
+							<p class="prescription__tip-text">Respeite a dose, os horários e o tempo de uso indicados pelo médico.</p>
+						</li>
+						<li class="prescription__tip">
+							<h3 class="prescription__tip-title">Não mude por conta própria</h3>
+							<p class="prescription__tip-text">Não altere nem interrompa o tratamento sem orientação profissional.</p>
+						</li>
+						<li class="prescription__tip">
+							<h3 class="prescription__tip-title">Ficou com alguma dúvida?</h3>
+							<p class="prescription__tip-text">Converse com sua equipe de saúde ou com o farmacêutico.</p>
+						</li>
+					</ul>
+				</section>
+
+				<section class="prescription__privacy" aria-labelledby="prescription-privacy" data-listen>
+					<h2 class="prescription__privacy-title" id="prescription-privacy">
+						<img th:src="@{/images/lock.svg}" alt="">Seus dados estão protegidos
+					</h2>
+					<p class="prescription__privacy-text">Sua receita é pessoal. Compartilhe apenas com quem participa do seu cuidado.</p>
+				</section>
+			</aside>
+		</div>
 	</main>
 	<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+	<script th:src="@{/js/listen.js}"></script>
 </body>
 </html>

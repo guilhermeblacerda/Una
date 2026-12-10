@@ -1,0 +1,348 @@
+.prescription {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 32px 64px;
+}
+
+.prescription__summary {
+  display: flex;
+  justify-content: space-between;
+  padding: 24px 28px;
+  background-color: #FFFFFF;
+  border: 1px solid #F0DFB4;
+  border-radius: 16px;
+  box-shadow: 0px 4px 12.8px 0px #0F235E40;
+}
+
+.prescription__appointment {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.prescription__appointment-icon {
+  padding: 14px;
+  background-color: #CFDAF8;
+  border-radius: 12px;
+}
+
+.prescription__appointment-info {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prescription__appointment-title {
+  color: #1E3578;
+  font-size: 28px;
+}
+
+.prescription__appointment-when {
+  color: #737373;
+}
+
+.prescription__appointment-people {
+  color: #000C30;
+}
+
+.prescription__status {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.prescription__badge {
+  padding: 8px;
+  background-color: #EEF8F2;
+  border-radius: 20px;
+  color: #06895A;
+  font-size: 14px;
+}
+
+.prescription__issued {
+  color: #737373;
+}
+
+.prescription__origin {
+  color: #404040;
+  font-size: 14px;
+}
+
+.prescription__layout {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.prescription__medications {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.prescription__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prescription__title {
+  color: #1E3578;
+  font-size: 20px;
+}
+
+.prescription__subtitle {
+  color: #737373;
+}
+
+.prescription__list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  list-style: none;
+}
+
+.medication {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+  background-color: #FFFFFF;
+  border: 1px solid #F0DFB4;
+  border-radius: 16px;
+  box-shadow: 0px 2px 12px 0px #0F235E12;
+}
+
+.medication__header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.medication__number {
+  padding: 8px;
+  background-color: #FFFCF3;
+  border-radius: 12px;
+  color: #1E3578;
+  font-size: 18px;
+}
+
+.medication__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.medication__name {
+  color: #1E3578;
+  font-size: 20px;
+}
+
+.medication__dosage {
+  color: #737373;
+}
+
+.medication__usage {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background-color: #FFFCF3;
+  border-radius: 12px;
+}
+
+.medication__usage-title {
+  color: #1E3578;
+  font-size: 18px;
+}
+
+.medication__usage-text {
+  color: #000C30;
+}
+
+.medication__details {
+  display: flex;
+  gap: 24px;
+}
+
+.medication__detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.medication__detail-label {
+  color: #404040;
+  font-size: 14px;
+}
+
+.medication__detail-value {
+  color: #1E3578;
+  font-size: 18px;
+}
+
+.prescription__notes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #404040;
+  font-size: 14px;
+}
+
+.prescription__side {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.prescription__card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background-color: #FFFFFF;
+  border: 1px solid #F0DFB4;
+  border-radius: 16px;
+  box-shadow: 0px 2px 12px 0px #0F235E12;
+}
+
+.prescription__card-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #1E3578;
+  font-size: 20px;
+}
+
+.prescription__document-text {
+  max-width: 31ch;
+  color: #737373;
+}
+
+.prescription__document-meta {
+  padding-top: 16px;
+  border-top: 1px solid #F0DFB4;
+  color: #404040;
+}
+
+.prescription__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.prescription__button {
+  display: flex;
+  align-items: center;
+  padding: 16px;
+  border-radius: 28px;
+  font: inherit;
+  font-size: 18px;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.prescription__button--primary {
+  background-color: #1E3578;
+  border: none;
+  color: #FFFFFF;
+}
+
+.prescription__button--secondary {
+  background-color: #FFFFFF;
+  border: 1px solid #1E3578;
+  color: #1E3578;
+}
+
+.prescription__document-note {
+  max-width: 40ch;
+  color: #404040;
+}
+
+.prescription__tips {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+}
+
+.prescription__tip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.prescription__tip-title {
+  color: #000C30;
+  font-size: 18px;
+}
+
+.prescription__tip-text {
+  max-width: 36ch;
+  color: #737373;
+}
+
+.prescription__privacy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.prescription__privacy-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #1E3578;
+  font-size: 18px;
+}
+
+.prescription__privacy-text {
+  max-width: 40ch;
+  color: #737373;
+}
+
+@media (max-width: 1024px) {
+  .prescription__layout {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .prescription {
+    gap: 24px;
+    padding: 24px 16px;
+  }
+
+  .prescription__summary {
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+  }
+
+  .prescription__appointment {
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .prescription__appointment-title {
+    font-size: 22px;
+  }
+
+  .medication {
+    padding: 16px;
+  }
+
+  .medication__details {
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .medication__detail {
+    flex: 1 1 140px;
+  }
+}
