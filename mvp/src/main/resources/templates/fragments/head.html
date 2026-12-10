@@ -13,6 +13,11 @@
 			<link rel="stylesheet" th:href="@{/css/header.css}">
 			<link rel="stylesheet" th:href="@{/css/footer.css}">
 			<link rel="stylesheet" th:href="@{/css/page-top.css}">
+			<link rel="stylesheet" th:href="@{/css/preferencias.css}">
+			<!-- Aplica as preferências salvas em /acessibilidade (tamanho do texto, contraste e cores) -->
+			<script th:inline="javascript">
+				document.documentElement.className = /*[[${a11yClasses}]]*/ '' || '';
+			</script>
 		</th:block>
 	</head>
 </html>

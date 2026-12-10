@@ -1,0 +1,65 @@
+/* Preferências de acessibilidade aplicadas em todas as páginas.
+   As classes são colocadas no <html> por fragments/head.html,
+   a partir do que o usuário salvou em /acessibilidade. */
+
+/* ---------- Cores de status (use estas variáveis nas páginas) ---------- */
+
+:root,
+.paleta-padrao {
+  --status-ok: #17734A;
+  --status-ok-bg: #E6F4EC;
+  --status-atencao: #9A5B00;
+  --status-atencao-bg: #FFF3D6;
+  --status-erro: #B42335;
+  --status-erro-bg: #FCE8EB;
+}
+
+html.paleta-protanopia,
+.paleta-protanopia {
+  --status-ok: #1F63B0;
+  --status-ok-bg: #E5EEF9;
+  --status-atencao: #926000;
+  --status-atencao-bg: #FFF3D6;
+  --status-erro: #7E3CA8;
+  --status-erro-bg: #F2E8F8;
+}
+
+html.paleta-deuteranopia,
+.paleta-deuteranopia {
+  --status-ok: #1D5FA8;
+  --status-ok-bg: #E5EEF9;
+  --status-atencao: #A35200;
+  --status-atencao-bg: #FFEEDD;
+  --status-erro: #74389C;
+  --status-erro-bg: #F1E7F7;
+}
+
+html.paleta-tritanopia,
+.paleta-tritanopia {
+  --status-ok: #0B7380;
+  --status-ok-bg: #E0F3F4;
+  --status-atencao: #8F4A1C;
+  --status-atencao-bg: #F7EADF;
+  --status-erro: #9E2F72;
+  --status-erro-bg: #F8E5F0;
+}
+
+/* ---------- Tamanho do texto ---------- */
+/* As páginas usam tamanhos em px, então ampliamos a página inteira. */
+
+html.texto-grande body {
+  zoom: 1.125;
+}
+
+html.texto-extra body {
+  zoom: 1.25;
+}
+
+/* ---------- Alto contraste ---------- */
+
+html.alto-contraste {
+  --primary-color: #0A1A4F;
+  --text-color: #000000;
+  --background-color: #FFFFFF;
+  filter: contrast(1.3);
+}

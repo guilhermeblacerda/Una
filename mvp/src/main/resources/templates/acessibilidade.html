@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+	<th:block th:replace="~{fragments/head :: common}"></th:block>
+	<link rel="stylesheet" th:href="@{/css/acessibilidade.css}">
+	<title>Acessibilidade · UNA</title>
+</head>
+<body>
+	<th:block th:replace="~{fragments/header :: header}"></th:block>
+	<main class="a11y">
+		<nav class="a11y__breadcrumb" aria-label="Você está em">
+			<a th:href="@{/}">Início</a>
+			<span aria-hidden="true">/</span>
+			<span aria-current="page">Acessibilidade</span>
+		</nav>
+
+		<th:block th:replace="~{fragments/page-top :: pageTop(
+			title='Acessibilidade',
+			subtitle='Ajuste a leitura e as cores para usar o UNA do seu jeito.',
+			back=null,
+			actions=~{fragments/page-top :: listen})}"></th:block>
+
+		<form class="a11y__form" id="formAcessibilidade" method="post" th:action="@{/acessibilidade}">
+			<div class="a11y__grid">
+				<div class="a11y__col">
+
+					<!-- Tamanho do texto -->
+					<fieldset class="a11y-card" data-listen>
+						<legend class="a11y-card__title">Tamanho do texto</legend>
+						<p class="a11y-card__desc">Escolha o tamanho mais confortável para sua leitura.</p>
+
+						<div class="choices choices--3">
+							<label class="choice">
+								<span class="choice__head">
+									<input type="radio" name="texto" value="padrao" th:checked="${prefs.texto == 'padrao'}">
+									<strong>Padrão</strong>
+								</span>
+								<span class="choice__sample choice__sample--padrao">Seu cuidado, mais perto.</span>
+							</label>
+							<label class="choice">
+								<span class="choice__head">
+									<input type="radio" name="texto" value="grande" th:checked="${prefs.texto == 'grande'}">
+									<strong>Grande</strong>
+								</span>
+								<span class="choice__sample choice__sample--grande">Seu cuidado, mais perto.</span>
+							</label>
+							<label class="choice">
+								<span class="choice__head">
+									<input type="radio" name="texto" value="extra" th:checked="${prefs.texto == 'extra'}">
+									<strong>Extra grande</strong>
+								</span>
+								<span class="choice__sample choice__sample--extra">Seu cuidado, mais perto.</span>
+							</label>
+						</div>
+						<p class="a11y-card__note">O exemplo mostra como os textos de leitura serão exibidos.</p>
+					</fieldset>
+
+					<!-- Alto contraste -->
+					<section class="a11y-card" aria-labelledby="tContraste" data-listen>
+						<div class="a11y-card__row">
+							<div>
+								<h2 class="a11y-card__title" id="tContraste">Alto contraste</h2>
+								<p class="a11y-card__desc">Aumente a diferença entre textos, botões e fundos.</p>
+							</div>
+							<label class="switch">
+								<span class="switch__state" aria-hidden="true"></span>
+								<input type="checkbox" name="contraste" id="contraste" role="switch"
+									aria-labelledby="tContraste" th:checked="${prefs.altoContraste}">
+								<span class="switch__track" aria-hidden="true"></span>
+							</label>
+						</div>
+
+						<div class="contrast-examples">
+							<div class="contrast-example">
+								<span class="contrast-example__tag">Visual padrão</span>
+								<strong>Sua próxima consulta</strong>
+								<span>Sexta-feira, às 8h30</span>
+							</div>
+							<div class="contrast-example contrast-example--high">
+								<span class="contrast-example__tag">Exemplo em alto contraste</span>
+								<strong>Sua próxima consulta</strong>
+								<span>Sexta-feira, às 8h30</span>
+							</div>
+						</div>
+					</section>
+
+					<!-- Perfis de daltonismo -->
+					<fieldset class="a11y-card" data-listen>
+						<legend class="a11y-card__title">Perfis de daltonismo</legend>
+						<p class="a11y-card__desc">Escolha a paleta que ajuda você a distinguir os status.</p>
+						<p class="a11y-card__note a11y-card__note--top">Amostras, na ordem: confirmado, atenção e cancelado.</p>
+
+						<div class="choices choices--2">
+							<label class="choice paleta-padrao">
+								<span class="choice__head">
+									<input type="radio" name="daltonismo" value="padrao" th:checked="${prefs.daltonismo == 'padrao'}">
+									<strong>Padrão</strong>
+								</span>
+								<span class="choice__hint">Cores originais da UNA.</span>
+								<span class="swatches" aria-hidden="true"><i class="ok"></i><i class="atencao"></i><i class="erro"></i></span>
+							</label>
+							<label class="choice paleta-protanopia">
+								<span class="choice__head">
+									<input type="radio" name="daltonismo" value="protanopia" th:checked="${prefs.daltonismo == 'protanopia'}">
+									<strong>Protanopia</strong>
+								</span>
+								<span class="choice__hint">Menor percepção de vermelho.</span>
+								<span class="swatches" aria-hidden="true"><i class="ok"></i><i class="atencao"></i><i class="erro"></i></span>
+							</label>
+							<label class="choice paleta-deuteranopia">
+								<span class="choice__head">
+									<input type="radio" name="daltonismo" value="deuteranopia" th:checked="${prefs.daltonismo == 'deuteranopia'}">
+									<strong>Deuteranopia</strong>
+								</span>
+								<span class="choice__hint">Menor percepção de verde.</span>
+								<span class="swatches" aria-hidden="true"><i class="ok"></i><i class="atencao"></i><i class="erro"></i></span>
+							</label>
+							<label class="choice paleta-tritanopia">
+								<span class="choice__head">
+									<input type="radio" name="daltonismo" value="tritanopia" th:checked="${prefs.daltonismo == 'tritanopia'}">
+									<strong>Tritanopia</strong>
+								</span>
+								<span class="choice__hint">Menor percepção de azul.</span>
+								<span class="swatches" aria-hidden="true"><i class="ok"></i><i class="atencao"></i><i class="erro"></i></span>
+							</label>
+						</div>
+					</fieldset>
+				</div>
+
+				<!-- Coluna lateral: prévia -->
+				<aside class="a11y__col">
+					<section class="a11y-card preview" id="preview" aria-labelledby="tPreview" aria-live="polite">
+						<span class="preview__tag">Prévia das preferências</span>
+						<h2 class="a11y-card__title" id="tPreview">Assim fica para você</h2>
+						<p class="preview__summary">
+							<span id="resumoLeitura">Texto padrão · Contraste padrão</span><br>
+							<span id="resumoCores">Perfil de cores: Padrão</span>
+						</p>
+
+						<div class="preview__box">
+							<strong class="preview__heading">Seu cuidado, mais perto.</strong>
+							<p class="preview__text">Aqui você acompanha suas consultas, recebe orientações e cuida da sua saúde com mais tranquilidade.</p>
+							<a th:href="@{/consultas}" class="preview__button">Ver minhas consultas</a>
+						</div>
+
+						<h3 class="preview__subtitle">Cores de status</h3>
+						<ul class="status-list">
+							<li class="status status--ok">
+								<span class="status__icon" aria-hidden="true">✓</span>
+								<span><strong>Confirmado</strong><span>Sua consulta está agendada.</span></span>
+							</li>
+							<li class="status status--atencao">
+								<span class="status__icon" aria-hidden="true">!</span>
+								<span><strong>Atenção</strong><span>Há uma informação para revisar.</span></span>
+							</li>
+							<li class="status status--erro">
+								<span class="status__icon" aria-hidden="true">×</span>
+								<span><strong>Cancelado</strong><span>Este agendamento foi cancelado.</span></span>
+							</li>
+						</ul>
+					</section>
+
+					<section class="a11y-card" aria-labelledby="tCor" data-listen>
+						<h2 class="a11y-card__title" id="tCor">A informação não depende só da cor</h2>
+						<p class="a11y-card__desc">Os status também têm símbolos e nomes. Assim, você pode reconhecer cada situação sem precisar distinguir as cores.</p>
+						<div class="tip">
+							<strong>Prefere ouvir?</strong>
+							<span>Use o botão “Ouvir” no início da página para escutar a leitura em voz alta.</span>
+						</div>
+					</section>
+				</aside>
+			</div>
+
+			<div class="a11y__actions">
+				<p class="a11y__actions-text">
+					<strong>Suas preferências, do seu jeito.</strong>
+					<span>As alterações só são aplicadas ao salvar.</span>
+				</p>
+				<div class="a11y__buttons">
+					<button type="button" class="btn-a11y btn-a11y--out" id="btnRestaurar">Restaurar padrão</button>
+					<button type="submit" class="btn-a11y">Salvar preferências</button>
+				</div>
+			</div>
+		</form>
+
+		<p class="a11y__toast" role="status" th:if="${param.salvo != null}">Preferências salvas.</p>
+	</main>
+	<th:block th:replace="~{fragments/footer :: footer}"></th:block>
+	<script th:src="@{/js/acessibilidade.js}"></script>
+	<script th:src="@{/js/listen.js}"></script>
+</body>
+</html>

@@ -28,7 +28,7 @@
 				</nav>
 			</div>
 			 <div class="header__actions">
-				<a th:href="@{/edit}" class="header__action">
+				<a th:href="@{/acessibilidade}" class="header__action" th:attr="aria-current=${#strings.startsWith(currentPath, '/acessibilidade') ? 'page' : null}">
 					<img th:src="@{/images/alphabet.svg}" alt="" class="header__action-icon">
 					<span class="header__action-label"><strong>Letras e cores</strong></span>
 				</a>

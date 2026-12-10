@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 
@@ -14,6 +13,11 @@
 	<link rel="stylesheet" th:href="@{/css/header.css}">
 	<link rel="stylesheet" th:href="@{/css/footer.css}">
 	<link rel="stylesheet" th:href="@{/css/exame.css}">
+	<!-- Preferências salvas em Letras e cores (tamanho do texto, contraste e cores) -->
+	<link rel="stylesheet" th:href="@{/css/preferencias.css}">
+	<script th:inline="javascript">
+		document.documentElement.className = /*[[${a11yClasses}]]*/ '' || '';
+	</script>
 </head>
 
 <body>
