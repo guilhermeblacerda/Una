@@ -7,6 +7,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 import com.una.mvp.exame.ExamResult;
 import com.una.mvp.timeline.TimelineEvent;
+import com.una.mvp.unidades.HealthUnit;
 
 public record Appointment(
 		long id,

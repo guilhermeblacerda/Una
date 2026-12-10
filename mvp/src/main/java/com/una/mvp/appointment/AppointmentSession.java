@@ -10,6 +10,9 @@ import java.util.Map;
 import java.util.Optional;
 
 import com.una.mvp.exame.ExamResult;
+import com.una.mvp.session.UserSession;
+import com.una.mvp.unidades.HealthUnit;
+import com.una.mvp.unidades.HealthUnitDirectory;
 
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.annotation.SessionScope;
@@ -19,8 +22,9 @@ import org.springframework.web.context.annotation.SessionScope;
 public class AppointmentSession {
 	private final Map<Long,Appointment> appointments = Collections.synchronizedMap(new LinkedHashMap<>());
 	
-	public AppointmentSession() {
-		AppointmentSeed.initial().forEach(a -> appointments.put(a.id(),a));
+	public AppointmentSession(HealthUnitDirectory units, UserSession user) {
+		AppointmentSeed.initial(units.referenceFor(user.getHome()), units.get("policlinica-centro"))
+				.forEach(a -> appointments.put(a.id(),a));
 	}
 	
 	public Collection<Appointment> getAll(){

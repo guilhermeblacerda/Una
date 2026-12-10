@@ -1,5 +1,7 @@
 package com.una.mvp.session;
 
+import com.una.mvp.unidades.Coordinates;
+
 import org.springframework.stereotype.Component;
 import org.springframework.web.context.annotation.SessionScope;
 
@@ -10,6 +12,7 @@ public class UserSession {
 	private String birthDate = "12/05/1968";
 	private String phone = "(81) 99999-1234";
 	private String email = "maria.jose@email.com";
+	private Coordinates home = new Coordinates(-8.0286, -34.9183);
 
 	// Consentimentos LGPD (opcionais)
 	private boolean whatsappReminders = true;
@@ -36,6 +39,7 @@ public class UserSession {
 	public void setPhone(String phone) { this.phone = phone; }
 	public String getEmail() { return email; }
 	public void setEmail(String email) { this.email = email; }
+	public Coordinates getHome() { return home; }
 
 	public boolean isWhatsappReminders() { return whatsappReminders; }
 	public void setWhatsappReminders(boolean v) { this.whatsappReminders = v; }

@@ -32,6 +32,17 @@
 				</div>
 				<button class="unit-button" type="submit" name="servico" th:value="${servico}">Buscar unidades</button>
 			</div>
+			<input type="hidden" name="lat" th:value="${lat}" th:disabled="${!pertoDeVoce}" data-location-lat>
+			<input type="hidden" name="lng" th:value="${lng}" th:disabled="${!pertoDeVoce}" data-location-lng>
+			<div class="unit-search__location">
+				<button class="unit-search__locate" type="button" data-locate hidden>
+					<img th:src="@{/images/pin.svg}" alt="">Ver unidades perto de onde estou
+				</button>
+				<a class="unit-search__locate" th:if="${pertoDeVoce}" th:href="@{/unidades(q=${q},servico=${servico})}">
+					<img th:src="@{/images/home.svg}" alt="">Ver unidades perto de casa
+				</a>
+				<p class="unit-search__status" role="status" data-locate-status></p>
+			</div>
 			<fieldset>
 				<legend>Filtrar por serviço</legend>
 				<div class="unit-search__filters">
@@ -71,22 +82,32 @@
 			<section th:fragment="resultados" class="units__others" aria-labelledby="titulo-resultados">
 				<div class="units__results-head">
 					<h2 id="titulo-resultados" th:text="${referencia != null ? 'Outras unidades para você' : 'Resultado da busca'}"></h2>
-					<span>Recife, PE</span>
+					<span th:text="${pertoDeVoce} ? 'Mais perto de onde você está' : 'Mais perto da sua casa'">Mais perto da sua casa</span>
 				</div>
 				<p class="units__count" data-listen
-					th:text="|${outras.size()} ${outras.size() == 1 ? 'unidade' : 'unidades'} · ${servico.isEmpty() ? 'Todos os serviços' : servico}|"></p>
+					th:text="|${total} ${total == 1 ? 'unidade' : 'unidades'} · ${servico.isEmpty() ? 'Todos os serviços' : servico}|"></p>
 				<div class="units__grid" th:unless="${outras.isEmpty()}">
 					<th:block th:each="unidade : ${outras}">
 						<th:block th:replace="~{fragments/unidade :: card(${unidade}, false)}"></th:block>
 					</th:block>
 				</div>
+				<form class="units__more" method="get" th:if="${proxima != null}"
+					th:action="@{/unidades} + '#unidade-' + ${proxima.id()}">
+					<input type="hidden" name="q" th:value="${q}">
+					<input type="hidden" name="servico" th:value="${servico}">
+					<input type="hidden" name="lat" th:if="${pertoDeVoce}" th:value="${lat}">
+					<input type="hidden" name="lng" th:if="${pertoDeVoce}" th:value="${lng}">
+					<input type="hidden" name="quantidade" th:value="${quantidade}">
+					<p class="units__count" th:text="|Mostrando ${outras.size()} de ${total}.|">Mostrando 6 de 172.</p>
+					<button class="unit-button unit-button--outline" type="submit">Mostrar mais unidades</button>
+				</form>
 				<div class="units__empty" th:if="${outras.isEmpty()}">
 					<p data-listen th:text="${referencia == null ? 'Nenhuma unidade encontrada. Tente outro bairro ou serviço.' : 'A unidade de referência acima é a única que corresponde à busca.'}"></p>
 					<a th:href="@{/unidades}">Ver todas as unidades</a>
 				</div>
 			</section>
 		</th:block>
-		<p class="units__notice" data-listen>Informações ilustrativas para esta tela. Confirme horários, contatos e serviços antes da visita.</p>
+		<p class="units__notice" data-listen>Lista da rede municipal de saúde, do Portal de Dados Abertos da Prefeitura do Recife. Confirme horários, contatos e serviços antes da visita.</p>
 	</main>
 	<th:block th:replace="~{fragments/footer :: footer}"></th:block>
 	<script th:src="@{/js/listen.js}"></script>

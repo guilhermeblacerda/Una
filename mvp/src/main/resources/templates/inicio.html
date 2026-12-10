@@ -24,7 +24,7 @@
 						<h2 id="appointment-title" th:text="${nextAppointment.specialty()}">Clínico geral</h2>
 						<p th:text="${nextAppointment.professional()}">Dra. Ana Lúcia</p>
 						<time th:datetime="${nextAppointment.dateTime()}" th:text="|${@dateLabels.full(nextAppointment.dateTime())}, às ${@dateLabels.time(nextAppointment.dateTime())}|">Sexta-feira, 20 de novembro, às 8h30</time>
-						<p class="home-appointment__unit" th:text="${nextAppointment.healthUnit().name()}">USF Casa Amarela</p>
+						<p class="home-appointment__unit" th:text="${nextAppointment.healthUnit().name()}">Centro de Saúde Francisco Pignatari</p>
 					</div>
 
 					<div class="home-appointment__reminder" data-listen>

@@ -1,56 +1,67 @@
 <!DOCTYPE html>
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <body>
-	<article th:fragment="card(unidade, destaque)" class="unit-card" th:classappend="${destaque ? 'unit-card--reference' : ''}"
-		th:attr="aria-labelledby=|titulo-${unidade.id}|">
+	<article th:fragment="card(perto, destaque)" th:with="unidade=${perto.unit()}" class="unit-card"
+		th:classappend="${destaque ? 'unit-card--reference' : ''}"
+		th:id="|unidade-${unidade.id()}|" th:attr="aria-labelledby=|titulo-${unidade.id()}|">
 		<div data-listen>
 			<th:block th:if="${destaque}">
 				<span class="unit-card__badge">Sua unidade de referência</span>
-				<h2 th:id="|titulo-${unidade.id}|" th:text="${unidade.nome}"></h2>
-				<p class="unit-card__intro">Seu primeiro lugar de cuidado, perto de casa.</p>
+				<h2 th:id="|titulo-${unidade.id()}|" th:text="${unidade.name()}"></h2>
+				<p class="unit-card__intro" th:text="|${unidade.kind().label} a ${perto.distance()} da sua casa.|"></p>
 			</th:block>
 			<th:block th:unless="${destaque}">
-				<p class="unit-card__kind" th:text="${unidade.tipo}"></p>
-				<h3 th:id="|titulo-${unidade.id}|" th:text="${unidade.nome}"></h3>
+				<p class="unit-card__kind" th:text="|${unidade.kind().label} · a ${perto.distance()}|"></p>
+				<h3 th:id="|titulo-${unidade.id()}|" th:text="${unidade.name()}"></h3>
 			</th:block>
 			<dl class="unit-card__facts" th:fragment="ficha(unidade, destaque)">
 				<div class="unit-card__address">
 					<dt>Endereço</dt>
-					<dd th:text="${unidade.endereco}"></dd>
+					<dd th:text="${unidade.fullAddress()}"></dd>
 				</div>
 				<div>
 					<dt th:text="${destaque ? 'Horário de funcionamento' : 'Horário'}"></dt>
-					<dd th:text="${unidade.horario}"></dd>
+					<dd th:text="${unidade.hours()}"></dd>
 				</div>
-				<div>
+				<div th:if="${unidade.hasPhone()}">
 					<dt>Telefone</dt>
-					<dd><a th:href="${unidade.telefoneUri()}" th:text="${unidade.telefone}"></a></dd>
+					<dd><a th:href="${unidade.phoneUri()}" th:text="${unidade.phone()}"></a></dd>
 				</div>
-				<div class="unit-card__services">
+				<div class="unit-card__services" th:unless="${unidade.services().isEmpty()}">
 					<dt>Serviços disponíveis</dt>
 					<dd>
 						<ul class="unit-tags">
-							<li th:each="item : ${unidade.servicos}" th:text="${item}"></li>
+							<li th:each="item : ${unidade.services()}" th:text="${item}"></li>
 						</ul>
 					</dd>
 				</div>
 			</dl>
 		</div>
 		<div class="unit-card__actions">
-			<a class="unit-button" th:href="${unidade.mapaUrl()}" th:attr="aria-label=|Como chegar a ${unidade.nome}|">Como chegar</a>
+			<a class="unit-button" th:href="${unidade.directionsUrl()}" th:attr="aria-label=|Como chegar a ${unidade.name()}|">Como chegar</a>
 			<button type="button" class="unit-button unit-button--outline" aria-haspopup="dialog"
-				th:attr="aria-controls=|detalhes-${unidade.id}|,aria-label=|Ver detalhes de ${unidade.nome}|"
+				th:attr="aria-controls=|detalhes-${unidade.id()}|,aria-label=|Ver detalhes de ${unidade.name()}|"
 				th:text="${destaque ? 'Ver detalhes da unidade' : 'Ver detalhes'}"></button>
 		</div>
-		<dialog class="unit-dialog" th:id="|detalhes-${unidade.id}|" th:attr="aria-labelledby=|detalhe-titulo-${unidade.id}|">
-			<p class="unit-card__kind" th:text="${unidade.tipo}"></p>
+		<dialog class="unit-dialog" th:id="|detalhes-${unidade.id()}|" th:attr="aria-labelledby=|detalhe-titulo-${unidade.id()}|">
+			<p class="unit-card__kind" th:text="${unidade.kind().label}"></p>
 			<div class="unit-dialog__heading">
-				<h2 th:id="|detalhe-titulo-${unidade.id}|" th:text="${unidade.nome}"></h2>
+				<h2 th:id="|detalhe-titulo-${unidade.id()}|" th:text="${unidade.name()}"></h2>
 				<form method="dialog"><button type="submit" class="unit-dialog__close" autofocus>Fechar</button></form>
 			</div>
 			<dl th:replace="~{fragments/unidade :: ficha(${unidade}, true)}"></dl>
-			<p class="units__notice">Dados ilustrativos. Confirme horários e serviços antes da visita.</p>
-			<a class="unit-button" th:href="${unidade.mapaUrl()}">Como chegar</a>
+			<dl class="unit-dialog__more">
+				<div>
+					<dt>Como ser atendida</dt>
+					<dd th:text="${unidade.access()}"></dd>
+				</div>
+				<div th:unless="${unidade.specialties().isEmpty()}">
+					<dt>Especialidades e cuidados</dt>
+					<dd th:text="${unidade.specialtiesText()}"></dd>
+				</div>
+			</dl>
+			<p class="units__notice">Dados da Prefeitura do Recife. Confirme horários e serviços antes da visita.</p>
+			<a class="unit-button" th:href="${unidade.directionsUrl()}">Como chegar</a>
 		</dialog>
 	</article>
 </body>

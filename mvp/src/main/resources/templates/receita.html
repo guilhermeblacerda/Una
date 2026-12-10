@@ -21,7 +21,7 @@
 					<h2 class="prescription__appointment-title" id="prescription-appointment"
 						th:text="|Consulta com ${#strings.toLowerCase(appointment.specialty())}|">Consulta com clínico geral</h2>
 					<p class="prescription__appointment-when"
-						th:text="|${@dateLabels.dateWithYear(appointment.dateTime())}, às ${@dateLabels.time(appointment.dateTime())} · ${appointment.healthUnit().name()}|">20 de novembro de 2026, às 8h30 · USF Casa Amarela</p>
+						th:text="|${@dateLabels.dateWithYear(appointment.dateTime())}, às ${@dateLabels.time(appointment.dateTime())} · ${appointment.healthUnit().name()}|">20 de novembro de 2026, às 8h30 · Centro de Saúde Francisco Pignatari</p>
 					<p class="prescription__appointment-people"
 						th:text="|${appointment.professional()} · Paciente: ${user.firstName}|">Dra. Ana Lúcia · Paciente: Maria</p>
 				</div>
