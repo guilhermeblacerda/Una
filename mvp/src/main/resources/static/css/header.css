@@ -119,16 +119,37 @@
     gap: 0;
     background-color: #FFF;
     border-top: 1px solid #F0DFB4;
-    padding: 4px 0;
+    padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
   }
   .header__link {
     flex: 1;
     flex-direction: column;
-    gap: 4px;
-    padding: 6px 2px;
+    justify-content: center;
+    gap: 2px;
+    height: 52px;
+    padding: 2px 0;
     min-width: 0;
   }
+  .header__link .header__label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: hidden;
+    clip: auto;
+    max-width: 100%;
+    font-size: 10.5px;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    white-space: normal;
+    text-align: center;
+  }
+  .header__link .header__label strong {
+    font-weight: 500;
+  }
+  .header__link[aria-current="page"] .header__label strong {
+    font-weight: 700;
+  }
   body {
-    padding-bottom: 72px;
+    padding-bottom: calc(65px + env(safe-area-inset-bottom));
   }
 }
