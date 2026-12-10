@@ -11,6 +11,7 @@ import java.util.Locale;
 import com.una.mvp.appointment.Appointment;
 import com.una.mvp.appointment.AppointmentSession;
 import com.una.mvp.appointment.AppointmentStatus;
+import com.una.mvp.appointment.AppointmentType;
 import com.una.mvp.exame.Exame;
 import com.una.mvp.exame.ExameService;
 import com.una.mvp.exame.Situacao;
@@ -38,6 +39,12 @@ public class JornadaController {
         this.exames = exames;
     }
 
+    // Leva à aba onde a consulta está (Marcadas ou Anteriores), já rolando até o cartão
+    private static String linkConsulta(Appointment a) {
+        String aba = a.status().isUpcoming() ? "/consultas" : "/consultas/anteriores";
+        return aba + "#consulta-" + a.id();
+    }
+
     private JornadaItem consulta(Appointment a, LocalDateTime agora) {
         boolean ativa = a.status() == AppointmentStatus.SCHEDULED
                 || a.status() == AppointmentStatus.CONFIRMED;
@@ -58,9 +65,12 @@ public class JornadaController {
             case CANCELED -> "vermelho";
         };
 
-        return item(null, "consultas", futuro, a.dateTime(), a.specialty(),
+        boolean ehExame = a.type() == AppointmentType.EXAM;
+
+        return item(null, ehExame ? "exames" : "consultas", futuro, a.dateTime(), a.specialty(),
                 HORA.format(a.dateTime()) + " · " + a.healthUnit().name(),
-                status, cor, "heart-pulse.svg");
+                status, cor, ehExame ? "droplet.svg" : "heart-pulse.svg",
+                linkConsulta(a));
     }
 
     private JornadaItem exame(Exame exame, LocalDateTime agora) {
@@ -95,27 +105,20 @@ public class JornadaController {
                 futuro ? "Resultado em processamento" : "Resultado disponível",
                 status,
                 cor,
-                "document.svg"
+                "document.svg",
+                "/exames/" + exame.id()
         );
-
     }
 
+    // Encaminhamentos: exemplo do protótipo 
     private List<JornadaItem> exemplos(LocalDateTime agora) {
-        LocalDateTime coleta = LocalDateTime.of(2026, 12, 2, 7, 0);
         LocalDateTime pedido = LocalDateTime.of(2026, 10, 9, 0, 0);
 
         return List.of(
-                item(null, "exames", !coleta.isBefore(agora), coleta,
-                        "Coleta de sangue", "7h00 · Policlínica Centro",
-                        "✓ Presença confirmada", "verde", "droplet.svg"),
-
-                item(null, "encaminhamentos", false, pedido,
-                        "Encaminhamento: Oftalmologista", "Consulta marcada",
-                        "✓ Consulta marcada", "verde", "list.svg"),
-
                 item(null, "encaminhamentos", false, pedido,
                         "Encaminhamento: Cardiologista", "Fila de espera",
-                        "Etapa 2 de 4", "amarelo", "list.svg")
+                        "Etapa 2 de 4", "amarelo", "list.svg",
+                        "/consultas/fila#encaminhamento-cardiologista")
         );
     }
 
@@ -128,11 +131,12 @@ public class JornadaController {
             String detalhe,
             String status,
             String cor,
-            String icone) {
+            String icone,
+            String link) {
 
         return new JornadaItem(
                 id, tipo, futuro, quando, DATA.format(quando),
-                titulo, detalhe, status, cor, icone, null
+                titulo, detalhe, status, cor, icone, link
         );
     }
 

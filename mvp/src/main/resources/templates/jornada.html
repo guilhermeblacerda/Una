@@ -78,9 +78,9 @@
                 <small><time th:datetime="${i.dataIso}" th:text="${i.data}"></time></small>
                 <h3 th:text="${i.titulo}"></h3>
                 <p th:text="${i.detalhe}"></p>
-                <a th:if="${i.tipo == 'exames' and i.id != null and !i.futuro}"
+                <a th:if="${i.link != null}"
                    class="btn-resultado"
-                   th:href="@{/exames/{id}(id=${i.id})}"
+                   th:href="@{${i.link}}"
                    th:attr="aria-label='Abrir ' + ${i.titulo}">
                     Abrir <span class="btn-resultado__seta" aria-hidden="true"></span>
                 </a>

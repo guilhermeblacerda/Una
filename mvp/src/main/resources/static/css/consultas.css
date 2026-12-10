@@ -344,3 +344,13 @@
 .switch--on .switch__thumb {
   transform: translateX(24px);
 }
+
+/* Destaque do cartão aberto pela Minha jornada */
+.appointment {
+  scroll-margin-top: 24px;
+}
+
+.appointment:target {
+  border-color: #1E3578;
+  box-shadow: 0 0 0 3px rgba(30, 53, 120, 0.2);
+}
